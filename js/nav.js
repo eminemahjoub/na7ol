@@ -69,10 +69,11 @@ export function init() {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           navLinks.forEach((link) => {
-            link.classList.toggle(
-              'is-active',
-              link.getAttribute('href') === `#${entry.target.id}`
-            );
+            const active =
+              link.getAttribute('href') === `#${entry.target.id}`;
+            link.classList.toggle('is-active', active);
+            if (active) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
           });
         });
       },
