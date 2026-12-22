@@ -179,3 +179,10 @@
     margin-top: clamp(3rem, 8vh, 5rem);
   }
 }
+
+/* Préchargement LCP : la photo du hero est prioritaire */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__media img {
+    will-change: transform;
+  }
+}
