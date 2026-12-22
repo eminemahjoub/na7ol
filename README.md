@@ -114,3 +114,15 @@ WhatsApp fixe.
 ## Licence
 
 Contenu et assets : Bee Clean — tous droits réservés.
+
+## Qualité
+
+```bash
+npm run check       # ressources, ancres, imbrication HTML, CSS, JSON-LD
+npm run check:js    # syntaxe de tous les modules
+npm test            # test de fumée jsdom : devis, faq, comparateurs, contact…
+```
+
+Le test de fumée exécute les vrais modules sur le vrai `index.html` :
+composition d'un devis ligne par ligne, total animé, lien WhatsApp pré-rempli,
+accordéon, curseur clavier, état de succès du formulaire, compteurs.
