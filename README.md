@@ -54,7 +54,7 @@ sitemap.xml robots.txt site.webmanifest
 2. **La carte des prestations** — carte de restaurant, prix fermes, sélecteurs +/−
 3. **Avant / Après** — 4 comparateurs glissants (canapé, matelas, voiture, chantier)
 4. **L'atelier** — 3 panneaux : résidentiel · bureaux & commerces · après travaux
-5. **Nos engagements** — 4 principes numérotés sur fond vert forêt
+5. **Nos engagements** — 4 principes numérotés sur fond noir d'abeille
 6. **La chronique** — 4 actes épinglés au défilement
 7. Témoignages — notes manuscrites, prénom + quartier
 8. FAQ — 8 questions, accordéon accessible
