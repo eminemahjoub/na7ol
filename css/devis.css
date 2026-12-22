@@ -141,11 +141,27 @@
 .devis__line {
   display: grid;
   grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'text qty'
+    'from qty';
   align-items: center;
-  gap: 0.35rem 0.8rem;
+  gap: 0.15rem 0.8rem;
   padding: 0.7rem 0.15rem;
   border-bottom: var(--rule);
   animation: line-in 0.5s var(--ease-out) both;
+}
+
+.devis__line-text {
+  grid-area: text;
+}
+
+.devis__line-from {
+  grid-area: from;
+}
+
+.devis__line-qty {
+  grid-area: qty;
+  align-self: center;
 }
 
 @keyframes line-in {
@@ -296,6 +312,10 @@
   gap: 0.9rem;
   justify-items: center;
   padding-block: 2rem;
+}
+
+.devis__success[hidden] {
+  display: none;
 }
 
 .devis__success-mark {
