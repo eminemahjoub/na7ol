@@ -70,7 +70,41 @@ for (const src of [...html.matchAll(/src="(js\/[^"]+)"/g)].map((m) => m[1])) {
   if (!(await exists(src))) errors.push('module manquant : ' + src);
 }
 
-/* 8 · Avertissements mineurs */
+/* 8 · Imbrication HTML (balises non fermées, fermetures parasites) */
+const VOID_TAGS = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta',
+  'param', 'source', 'track', 'wbr', 'path', 'circle', 'rect', 'text', 'g',
+  'use', 'stop', 'line', 'polyline', 'polygon', 'ellipse'
+]);
+{
+  const stack = [];
+  const tagRe = /<(\/)?([a-zA-Z][\w-]*)[^>]*?(\/)?>/g;
+  let match;
+  while ((match = tagRe.exec(html))) {
+    const [, closing, tag, selfClose] = match;
+    if (VOID_TAGS.has(tag.toLowerCase()) || selfClose) continue;
+    if (!closing) {
+      stack.push(tag);
+    } else if (stack.length && stack[stack.length - 1] === tag) {
+      stack.pop();
+    } else {
+      errors.push(`imbrication HTML : </${tag}> alors que <${stack.at(-1) ?? 'vide'}> est ouvert`);
+      break;
+    }
+  }
+  for (const open of stack) errors.push(`balise non fermée : <${open}>`);
+}
+
+/* 9 · Équilibre des accolades CSS */
+const cssFiles = [...html.matchAll(/href="(css\/[^"]+)"/g)].map((m) => m[1]);
+for (const file of cssFiles) {
+  if (!(await exists(file))) continue;
+  const css = (await readFile(resolve(root, file), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
+  const balance = [...css].reduce((n, ch) => n + (ch === '{' ? 1 : ch === '}' ? -1 : 0), 0);
+  if (balance !== 0) errors.push(`accolades déséquilibrées : ${file} (${balance})`);
+}
+
+/* 10 · Avertissements mineurs */
 if (imgs.length < 8) warnings.push(`peu d'images (${imgs.length})`);
 if (!/og:image/.test(html)) warnings.push('balise og:image absente');
 
