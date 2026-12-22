@@ -137,6 +137,10 @@
 }
 
 /* — Message de succès — */
+.contact__side[hidden] {
+  display: none !important;
+}
+
 .contact__side[data-contact-success] {
   display: grid;
   gap: var(--space-s);
