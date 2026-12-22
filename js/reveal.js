@@ -8,7 +8,23 @@ function revealAll(root) {
   });
 }
 
+const AUTO_REVEAL = [
+  '.section-head',
+  '.carte__item',
+  '.compare',
+  '.faq__item',
+  '.atelier__custom'
+];
+
 export function init() {
+  // Les éléments de mise en page récurrents héritent de la révélation
+  // sans devoir coller data-reveal partout dans le HTML.
+  AUTO_REVEAL.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', '');
+    });
+  });
+
   const targets = [...document.querySelectorAll('[data-reveal], .honeycomb-rule')];
   if (!targets.length) return;
 
