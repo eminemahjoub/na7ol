@@ -4,12 +4,12 @@
 
 .hero {
   position: relative;
+  isolation: isolate;
   min-height: 100svh;
   display: flex;
   align-items: flex-end;
   color: var(--paper);
   padding-top: var(--header-h);
-  overflow: clip;
 }
 
 /* — Photographie + voile vert — */
@@ -17,6 +17,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: clip;
 }
 
 .hero__media img {
