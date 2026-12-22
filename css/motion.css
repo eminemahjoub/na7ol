@@ -150,3 +150,22 @@ html.js .honeycomb-rule.is-revealed {
     color: #555;
   }
 }
+
+/* Lisibilité après aplatissement des fonds verts à l'impression */
+@media print {
+  .section--green .section-lede,
+  .section--green .engagements__text p,
+  .section--green .contact__channels li,
+  .site-footer p,
+  .site-footer li,
+  .site-footer__tagline {
+    color: #333 !important;
+  }
+
+  .section--green .kicker,
+  .site-footer__title,
+  .site-footer__badges li {
+    color: #8a6a1f !important;
+    border-color: #8a6a1f !important;
+  }
+}
