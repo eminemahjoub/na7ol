@@ -1,1 +1,203 @@
-/* Bee Clean — styles : chronique */
+/* =========================================================
+   Bee Clean — La chronique : scroll épinglé en 4 actes
+   Mode repli (sans JS) : liste statique, tout visible.
+   ========================================================= */
+
+.chronique {
+  background: var(--paper-dim);
+  padding-block: var(--space-xl);
+}
+
+.chronique__stage {
+  position: relative;
+}
+
+.chronique__head {
+  margin-bottom: var(--space-m);
+}
+
+/* — Actes : mode statique — */
+.chronique__acts {
+  display: grid;
+  gap: 0;
+  border-top: var(--rule);
+}
+
+.chronique__act {
+  padding: clamp(1.3rem, 3vw, 2rem) 0;
+  border-bottom: var(--rule);
+}
+
+.chronique__label {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.chronique__act h3 {
+  margin-top: 0.4rem;
+  font-size: var(--step-2);
+  font-weight: 550;
+}
+
+.chronique__text {
+  margin-top: 0.55em;
+  max-width: 40rem;
+  color: var(--ink-70);
+}
+
+.chronique__roman,
+.chronique__rail,
+.chronique__counter {
+  display: none;
+}
+
+/* =========================================================
+   Mode épinglé (activé par JS : .is-pinned)
+   ========================================================= */
+
+.chronique.is-pinned {
+  height: 420vh;
+  padding-block: 0;
+}
+
+.chronique.is-pinned .chronique__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+}
+
+.chronique.is-pinned .chronique__stage {
+  width: min(100% - clamp(2.4rem, 6vw, 5rem), var(--container));
+}
+
+.chronique.is-pinned .chronique__head {
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+}
+
+/* Cadre : les actes se superposent */
+.chronique.is-pinned .chronique__frame {
+  position: relative;
+  display: grid;
+  min-height: clamp(19rem, 46vh, 26rem);
+}
+
+.chronique.is-pinned .chronique__acts {
+  display: grid;
+  border-top: none;
+}
+
+.chronique.is-pinned .chronique__act {
+  grid-area: 1 / 1;
+  align-self: center;
+  padding: 0;
+  border-bottom: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.4rem);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    visibility var(--dur);
+}
+
+.chronique.is-pinned .chronique__act.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.chronique.is-pinned .chronique__act h3 {
+  font-size: var(--step-3);
+  max-width: 20ch;
+}
+
+.chronique.is-pinned .chronique__text {
+  font-size: var(--step-1);
+  max-width: 36rem;
+}
+
+/* Chiffre romain fantôme */
+.chronique.is-pinned .chronique__roman {
+  display: block;
+  position: absolute;
+  right: clamp(0.5rem, 6vw, 4rem);
+  top: 50%;
+  translate: 0 -54%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(9rem, 24vw, 19rem);
+  font-weight: 320;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(27, 67, 50, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Rail de progression */
+.chronique.is-pinned .chronique__rail {
+  display: grid;
+  position: absolute;
+  left: -1.6rem;
+  top: 0;
+  bottom: 0;
+  justify-items: center;
+  align-content: space-between;
+  padding-block: 0.4rem;
+}
+
+.chronique.is-pinned .chronique__rail::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 1px;
+  background: var(--ink-12);
+}
+
+.chronique__rail-fill {
+  position: absolute;
+  top: 0.4rem;
+  width: 1px;
+  height: calc((100% - 0.8rem) * var(--progress, 0));
+  background: var(--gold);
+  transition: height var(--dur) var(--ease-out);
+}
+
+.chronique__rail i {
+  position: relative;
+  width: 0.55rem;
+  height: 0.63rem;
+  background: var(--ink-30);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.chronique__rail i.is-on {
+  background: var(--gold);
+  transform: scale(1.5);
+}
+
+/* Compteur d'actes */
+.chronique.is-pinned .chronique__counter {
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: -1.5rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--step-1);
+  color: var(--ink-50);
+  font-variant-numeric: tabular-nums;
+}
+
+.chronique__counter span {
+  color: var(--gold-deep);
+  font-weight: 620;
+}
