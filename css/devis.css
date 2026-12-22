@@ -505,3 +505,8 @@
     display: none;
   }
 }
+
+/* Verrou de défilement quand la feuille mobile est ouverte */
+body.devis-sheet-open {
+  overflow: hidden;
+}
