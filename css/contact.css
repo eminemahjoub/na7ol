@@ -257,3 +257,26 @@
     grid-template-columns: 1.05fr 0.95fr;
   }
 }
+
+/* — Survol des points de la carte — */
+.map-point {
+  cursor: default;
+}
+
+.map-point circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.map-point:hover circle {
+  transform: scale(1.6);
+}
+
+.map-point text {
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+
+.map-point:hover text {
+  fill: var(--gold-bright);
+}
