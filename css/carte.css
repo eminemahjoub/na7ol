@@ -209,3 +209,36 @@
     justify-content: space-between;
   }
 }
+
+/* — Affordance : la ligne invite au geste — */
+.carte__item::after {
+  content: '＋';
+  position: absolute;
+  right: 0.15rem;
+  bottom: 1rem;
+  font-size: 1rem;
+  color: var(--gold-deep);
+  opacity: 0;
+  transform: translateY(0.3rem);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.carte__item:hover::after {
+  opacity: 0.7;
+  transform: translateY(0);
+}
+
+.carte__item.is-active::after {
+  content: '✓';
+  opacity: 0.9;
+  transform: none;
+}
+
+@media (min-width: 60rem) {
+  .carte__item {
+    padding-right: 1.8rem;
+  }
+}
