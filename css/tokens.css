@@ -106,9 +106,9 @@
 
   /* — Z-index — */
   --z-header: 60;
-  --z-devis: 70;
-  --z-pill: 75;
+  --z-pill: 78;
   --z-stickybar: 80;
+  --z-devis: 85;
   --z-nav-mobile: 90;
 
   /* — Mesures — */
