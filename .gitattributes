@@ -1,0 +1,10 @@
+# Texte en LF, détecté automatiquement
+* text=auto eol=lf
+
+# Binaire : jamais de diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.ico binary

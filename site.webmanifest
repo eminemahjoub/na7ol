@@ -1,0 +1,25 @@
+{
+  "name": "Bee Clean — L'atelier de la propreté",
+  "short_name": "Bee Clean",
+  "description": "Nettoyage professionnel à Tunis : canapés, matelas, bureaux, fin de chantier. Prix affichés, devis ferme.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#1B4332",
+  "lang": "fr-TN",
+  "icons": [
+    {
+      "src": "assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/logo-black.png",
+      "sizes": "734x735",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

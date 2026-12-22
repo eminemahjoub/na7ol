@@ -1,0 +1,282 @@
+/* =========================================================
+   Bee Clean — Contact : déclaration finale sur vert
+   ========================================================= */
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+  align-items: start;
+}
+
+/* — Champs — */
+.field {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: var(--space-s);
+}
+
+.field > span {
+  font-size: 0.75rem;
+  font-weight: 620;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-50);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.9em 1.1em;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--ink-12);
+  border-radius: var(--radius-s);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-30);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(217, 164, 65, 0.18);
+}
+
+.field.is-invalid input {
+  border-color: #c0563f;
+  background: #fff6f3;
+}
+
+/* Version claire (sur fond vert) */
+.field--light > span {
+  color: var(--white-45);
+}
+
+.field--light input,
+.field--light select,
+.field--light textarea {
+  background: rgba(250, 248, 244, 0.08);
+  border-color: var(--white-18);
+  color: var(--paper);
+}
+
+.field--light input::placeholder,
+.field--light textarea::placeholder {
+  color: rgba(250, 248, 244, 0.4);
+}
+
+.field--light select option {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.field--light input:focus,
+.field--light select:focus,
+.field--light textarea:focus {
+  background: rgba(250, 248, 244, 0.14);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(217, 164, 65, 0.22);
+}
+
+.contact__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--space-s);
+}
+
+@media (min-width: 34rem) {
+  .contact__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.contact__submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  margin-top: var(--space-xs);
+}
+
+.contact__promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.contact__promise-hex {
+  width: 0.8rem;
+  height: 0.92rem;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.contact__error {
+  margin-top: var(--space-xs);
+  font-size: var(--step--1);
+  color: #ffb4a3;
+}
+
+/* — Message de succès — */
+.contact__side[hidden] {
+  display: none !important;
+}
+
+.contact__side[data-contact-success] {
+  display: grid;
+  gap: var(--space-s);
+  align-content: start;
+  padding: clamp(1.8rem, 4vw, 2.6rem);
+  background: rgba(250, 248, 244, 0.07);
+  border: 1px solid rgba(217, 164, 65, 0.4);
+  border-radius: var(--radius-l);
+}
+
+.contact__success-mark {
+  width: 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--green-deep);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.contact__side[data-contact-success] h3 {
+  font-size: var(--step-2);
+}
+
+.contact__side[data-contact-success] p {
+  color: var(--white-70);
+  max-width: 30rem;
+}
+
+/* — Voies directes — */
+.contact__channels {
+  display: grid;
+  gap: 0;
+  border-top: var(--rule-light);
+}
+
+.contact__channels li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.95rem;
+  border-bottom: var(--rule-light);
+  font-size: var(--step-0);
+}
+
+.contact__channel-label {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.contact__channels a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.contact__channels a:hover {
+  border-color: var(--gold);
+}
+
+/* — Carte — */
+.contact__map {
+  margin: var(--space-m) 0 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  background: rgba(18, 48, 31, 0.55);
+  border: 1px solid var(--white-18);
+  border-radius: var(--radius-m);
+}
+
+.contact__map svg {
+  width: 100%;
+  height: auto;
+}
+
+.map-sea {
+  fill: rgba(217, 164, 65, 0.75);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.map-point circle {
+  fill: var(--gold);
+  stroke: rgba(250, 248, 244, 0.9);
+  stroke-width: 1.2;
+  transition: r var(--dur-fast) var(--ease-out);
+}
+
+.map-point text {
+  fill: var(--paper);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 560;
+  letter-spacing: 0.04em;
+}
+
+.contact__map figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--white-45);
+  text-align: center;
+}
+
+@media (min-width: 62rem) {
+  .contact__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* — Survol des points de la carte — */
+.map-point {
+  cursor: default;
+}
+
+.map-point circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.map-point:hover circle {
+  transform: scale(1.6);
+}
+
+.map-point text {
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+
+.map-point:hover text {
+  fill: var(--gold-bright);
+}

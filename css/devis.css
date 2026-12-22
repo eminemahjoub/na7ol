@@ -1,0 +1,553 @@
+/* =========================================================
+   Bee Clean — Le Devis vivant
+   Desktop : panneau latéral docké · Mobile : feuille basse
+   ========================================================= */
+
+.devis {
+  position: fixed;
+  z-index: var(--z-devis);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid rgba(34, 38, 31, 0.1);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur) var(--ease-out),
+    visibility var(--dur);
+}
+
+/* — États — */
+.devis[data-state='docked-out'] {
+  transform: translateY(calc(100% + 2rem));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.devis[data-state='docked'] {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.devis[data-state='minimized'] .devis__view {
+  display: none;
+}
+
+/* — Chrome (en-tête) — */
+.devis__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  background: var(--green);
+  color: var(--paper);
+}
+
+.devis__ident {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.devis__bee {
+  color: var(--gold-bright);
+  display: grid;
+  place-items: center;
+}
+
+.devis__title {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 590;
+  line-height: 1.1;
+}
+
+.devis__subtitle {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white-45);
+}
+
+.devis__toggle {
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--white-45);
+  border-radius: 50%;
+  color: var(--paper);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.devis__toggle:hover {
+  background: var(--white-18);
+}
+
+.devis__toggle svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.devis__toggle[aria-expanded='false'] svg {
+  transform: rotate(90deg);
+}
+
+/* — Vues — */
+.devis__view {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.devis__view[hidden] {
+  display: none;
+}
+
+/* — Corps : lignes — */
+.devis__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 1.1rem 0.4rem;
+  scrollbar-width: thin;
+}
+
+.devis__empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 1.4rem 1rem 1.6rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-50);
+  text-align: center;
+  border: 1px dashed var(--ink-12);
+  border-radius: var(--radius-m);
+}
+
+.devis__empty[hidden] {
+  display: none;
+}
+
+.devis__mascot {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 20px rgba(27, 67, 50, 0.18);
+}
+
+.devis__empty a {
+  color: var(--green-soft);
+}
+
+.devis__lines {
+  display: grid;
+}
+
+.devis__line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'text qty'
+    'from qty';
+  align-items: center;
+  gap: 0.15rem 0.8rem;
+  padding: 0.7rem 0.15rem;
+  border-bottom: var(--rule);
+  animation: line-in 0.5s var(--ease-out) both;
+}
+
+.devis__line-text {
+  grid-area: text;
+}
+
+.devis__line-from {
+  grid-area: from;
+}
+
+.devis__line-qty {
+  grid-area: qty;
+  align-self: center;
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+.devis__line-text {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Le curseur pendant la frappe */
+.devis__line-text.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--gold-deep);
+  animation: caret-blink 0.8s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+.devis__line-from {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* Mini-stepper dans la ligne */
+.devis__line-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.devis__line-qty button {
+  width: 1.7rem;
+  height: 1.7rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: var(--rule);
+  font-size: 0.95rem;
+  color: var(--ink-70);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.devis__line-qty button:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+}
+
+.devis__line-qty span {
+  min-width: 1.2rem;
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 620;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* — Pied : total + actions — */
+.devis__foot {
+  padding: 0.9rem 1.1rem 1.1rem;
+  border-top: 1px solid var(--ink-12);
+  background: linear-gradient(180deg, rgba(242, 239, 231, 0.5), var(--paper-dim));
+}
+
+.devis__note {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-50);
+  margin-bottom: 0.55rem;
+}
+
+.devis__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.devis__total span {
+  font-size: 0.78rem;
+  font-weight: 620;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-50);
+}
+
+.devis__total strong {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.devis__actions {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* — Vue rappel — */
+.devis__form,
+.devis__success {
+  padding: 1.1rem;
+}
+
+.devis__back {
+  font-size: 0.78rem;
+  font-weight: 620;
+  letter-spacing: 0.06em;
+  color: var(--green-soft);
+  margin-bottom: 0.9rem;
+}
+
+.devis__form-intro {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ink-70);
+  margin-bottom: 1rem;
+}
+
+.devis__success {
+  text-align: center;
+  display: grid;
+  gap: 0.9rem;
+  justify-items: center;
+  padding-block: 2rem;
+}
+
+.devis__success[hidden] {
+  display: none;
+}
+
+.devis__success-mark {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--green-deep);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.devis__success p {
+  font-size: 0.95rem;
+  color: var(--ink-70);
+}
+
+/* =========================================================
+   Desktop : panneau latéral
+   ========================================================= */
+
+@media (min-width: 64rem) {
+  .devis {
+    top: calc(var(--header-h) + 1rem);
+    right: clamp(1rem, 2vw, 2rem);
+    bottom: 1.5rem;
+    width: var(--devis-w);
+  }
+
+  .devis[data-state='docked-out'] {
+    transform: translateX(calc(100% + 3rem));
+    opacity: 0;
+  }
+
+  .devis[data-state='docked'] {
+    transform: translateX(0);
+  }
+
+  .devis[data-state='minimized'] {
+    bottom: auto;
+    max-height: calc(var(--header-h) + 4rem);
+  }
+}
+
+/* =========================================================
+   Mobile : feuille basse + pilote + barre fixe WhatsApp
+   ========================================================= */
+
+@media (max-width: 63.99rem) {
+  .devis {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: min(84svh, 46rem);
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+    border-bottom: none;
+    transform: translateY(100%);
+    box-shadow: 0 -18px 50px rgba(18, 48, 31, 0.3);
+  }
+
+  .devis::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    translate: -50% 0;
+    width: 3rem;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--white-45);
+    z-index: 1;
+  }
+
+  .devis__chrome {
+    padding-top: 1.3rem;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+
+  .devis[data-state='docked'],
+  .devis[data-state='minimized'] {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .devis[data-state='docked-out'] {
+    transform: translateY(100%);
+    opacity: 1;
+    visibility: hidden;
+  }
+
+  .devis[data-state='minimized'] .devis__view {
+    display: none;
+  }
+}
+
+/* — Pilote flottant — */
+.devis-pill {
+  position: fixed;
+  z-index: var(--z-pill);
+  right: 0.9rem;
+  bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem 0.6rem 0.6rem;
+  background: var(--green);
+  color: var(--paper);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lift);
+  font-size: 0.8rem;
+  animation: pill-in 0.5s var(--ease-out) both;
+}
+
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.devis-pill[hidden] {
+  display: none;
+}
+
+.devis-pill__count {
+  display: grid;
+  place-items: center;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  padding-inline: 0.3rem;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--green-deep);
+  font-family: var(--serif);
+  font-weight: 680;
+  font-size: 0.9rem;
+}
+
+.devis-pill__label {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.devis-pill strong {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 64rem) {
+  .devis-pill {
+    display: none;
+  }
+}
+
+/* — Barre fixe mobile — */
+.sticky-bar {
+  position: fixed;
+  z-index: var(--z-stickybar);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  background: rgba(250, 248, 244, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--ink-12);
+  box-shadow: 0 -10px 30px rgba(27, 67, 50, 0.12);
+}
+
+.sticky-bar__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.75em 1.3em;
+  border-radius: var(--radius-pill);
+  background: var(--whatsapp);
+  color: #062b16;
+  font-size: 0.85rem;
+  font-weight: 680;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.sticky-bar__wa:active {
+  transform: scale(0.97);
+}
+
+.sticky-bar__text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+@media (min-width: 60rem) {
+  .sticky-bar {
+    display: none;
+  }
+}
+
+/* Verrou de défilement quand la feuille mobile est ouverte */
+body.devis-sheet-open {
+  overflow: hidden;
+}
+
+/* Avant JS : la barre est déjà hors champ (aucun flash au chargement) */
+html.js .sticky-bar {
+  transform: translateY(120%);
+}

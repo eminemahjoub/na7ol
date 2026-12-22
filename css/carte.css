@@ -1,0 +1,244 @@
+/* =========================================================
+   Bee Clean — La carte des prestations : mise en menu
+   ========================================================= */
+
+.carte {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(217, 164, 65, 0.07), transparent 70%),
+    var(--paper);
+}
+
+.carte .section-head {
+  max-width: 44rem;
+}
+
+.carte .section-lede {
+  font-size: var(--step-0);
+  max-width: 44rem;
+}
+
+/* — Liste deux colonnes, filets fins — */
+.carte__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: var(--rule);
+}
+
+.carte__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'head price'
+    'qty  qty';
+  align-items: baseline;
+  gap: 0.65rem 1.5rem;
+  padding: clamp(1.1rem, 2.5vw, 1.6rem) 0.15rem;
+  border-bottom: var(--rule);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.carte__item:hover {
+  background: linear-gradient(90deg, rgba(217, 164, 65, 0.06), transparent 70%);
+}
+
+.carte__item.is-active {
+  background: linear-gradient(90deg, rgba(217, 164, 65, 0.1), transparent 75%);
+}
+
+.carte__head {
+  grid-area: head;
+}
+
+.carte__name {
+  font-size: var(--step-1);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+
+.carte__desc {
+  margin-top: 0.25em;
+  font-size: var(--step--1);
+  color: var(--ink-50);
+}
+
+/* — Prix, alignés comme sur une carte de restaurant — */
+.carte__price {
+  grid-area: price;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  white-space: nowrap;
+}
+
+.carte__amount {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 580;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.carte__amount small {
+  font-size: 0.55em;
+  font-weight: 500;
+  color: var(--ink-50);
+}
+
+.carte__unit {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.carte__unit small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--ink-50);
+}
+
+/* — Sélecteur +/− — */
+.qty {
+  grid-area: qty;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  border: var(--rule);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.65);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.carte__item.is-active .qty {
+  border-color: rgba(217, 164, 65, 0.7);
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(217, 164, 65, 0.18);
+}
+
+.qty button {
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--ink-70);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.qty button:hover {
+  background: var(--green);
+  color: var(--paper);
+  transform: scale(1.06);
+}
+
+.qty button:active {
+  transform: scale(0.94);
+}
+
+.qty output {
+  min-width: 1.6rem;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.qty output.is-zero {
+  color: var(--ink-30);
+}
+
+/* — Pied de carte — */
+.carte__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  align-items: flex-start;
+  margin-top: var(--space-m);
+}
+
+.carte__footnote {
+  max-width: 42rem;
+  font-size: var(--step--1);
+  color: var(--ink-70);
+}
+
+.carte__footnote strong {
+  color: var(--ink);
+}
+
+.carte__footnote a {
+  color: var(--green-soft);
+}
+
+/* — Grand écran : deux colonnes — */
+@media (min-width: 60rem) {
+  .carte__list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(2.5rem, 6vw, 5.5rem);
+    border-top: none;
+  }
+
+  .carte__item {
+    grid-template-areas: 'head price' 'qty qty';
+  }
+
+  .carte__item:nth-child(1),
+  .carte__item:nth-child(2) {
+    border-top: var(--rule);
+  }
+
+  .carte__foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* — Affordance : la ligne invite au geste — */
+.carte__item::after {
+  content: '＋';
+  position: absolute;
+  right: 0.15rem;
+  bottom: 1rem;
+  font-size: 1rem;
+  color: var(--gold-deep);
+  opacity: 0;
+  transform: translateY(0.3rem);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.carte__item:hover::after {
+  opacity: 0.7;
+  transform: translateY(0);
+}
+
+.carte__item.is-active::after {
+  content: '✓';
+  opacity: 0.9;
+  transform: none;
+}
+
+@media (min-width: 60rem) {
+  .carte__item {
+    padding-right: 1.8rem;
+  }
+}
