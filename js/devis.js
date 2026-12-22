@@ -182,10 +182,11 @@ function animateTotal(from, to) {
     totalEl.textContent = `${fmt.format(to)} DT`;
     return;
   }
-  const start = performance.now();
+  let t0 = null; // horloge ancrée sur la première image reçue
   const duration = 550;
   const tick = (now) => {
-    const p = Math.min((now - start) / duration, 1);
+    if (t0 === null) t0 = now;
+    const p = Math.min(Math.max((now - t0) / duration, 0), 1);
     const eased = 1 - Math.pow(1 - p, 3);
     const value = Math.round(from + (to - from) * eased);
     totalEl.textContent = `${fmt.format(value)} DT`;
