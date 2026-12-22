@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances de test
+        run: npm ci
+
+      - name: Syntaxe des modules
+        run: npm run check:js
+
+      - name: Contrôles statiques du site
+        run: npm run check
+
+      - name: Test de fumée (jsdom)
+        run: npm test
