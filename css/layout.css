@@ -103,7 +103,7 @@
   align-items: center;
   gap: 1rem;
   width: min(100% - clamp(2.4rem, 6vw, 5rem), var(--container));
-  margin: 0 auto;
+  margin: var(--space-m) auto;
   color: var(--gold);
 }
 
