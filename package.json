@@ -1,0 +1,18 @@
+{
+  "name": "beeclean-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bee Clean — L'atelier de la propreté. Site vitrine immersif, page unique, français (Grand Tunis).",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 0.0.0.0",
+    "check": "node --check js/main.js"
+  },
+  "keywords": [
+    "nettoyage professionnel Tunis",
+    "nettoyage canapé à domicile",
+    "nettoyage matelas Tunis",
+    "nettoyage après travaux Tunis"
+  ],
+  "license": "UNLICENSED"
+}
