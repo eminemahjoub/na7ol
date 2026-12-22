@@ -1,6 +1,6 @@
 /* =========================================================
    Bee Clean — Jetons de design
-   L'atelier de la propreté : vert forêt, miel, papier.
+   L'atelier de la propreté : noir d'abeille, jaune miel, papier.
    ========================================================= */
 
 @font-face {
@@ -34,22 +34,22 @@
 }
 
 :root {
-  /* — Couleurs — */
-  --green: #1b4332;
-  --green-deep: #12301f;
-  --green-soft: #2d6a4f;
-  --green-mist: #e3ece6;
-  --gold: #d9a441;
-  --gold-bright: #e9c169;
-  --gold-deep: #b8862c;
+  /* — Couleurs : la peau de l'abeille — */
+  --green: #161616;
+  --green-deep: #0b0b0b;
+  --green-soft: #7a5c00;
+  --green-mist: #f1eee4;
+  --gold: #f9be00;
+  --gold-bright: #ffd84d;
+  --gold-deep: #8f6a00;
   --paper: #faf8f4;
   --paper-dim: #f2efe7;
   --paper-warm: #f7f1e3;
-  --ink: #22261f;
-  --ink-70: rgba(34, 38, 31, 0.7);
-  --ink-50: rgba(34, 38, 31, 0.5);
-  --ink-30: rgba(34, 38, 31, 0.3);
-  --ink-12: rgba(34, 38, 31, 0.12);
+  --ink: #171717;
+  --ink-70: rgba(23, 23, 23, 0.7);
+  --ink-50: rgba(23, 23, 23, 0.5);
+  --ink-30: rgba(23, 23, 23, 0.3);
+  --ink-12: rgba(23, 23, 23, 0.12);
   --white-90: rgba(250, 248, 244, 0.9);
   --white-70: rgba(250, 248, 244, 0.7);
   --white-45: rgba(250, 248, 244, 0.45);
@@ -85,7 +85,7 @@
 
   /* — Traits & rayons — */
   --rule: 1px solid var(--ink-12);
-  --rule-gold: 1px solid rgba(217, 164, 65, 0.55);
+  --rule-gold: 1px solid rgba(249, 190, 0, 0.55);
   --rule-light: 1px solid var(--white-18);
   --radius-s: 6px;
   --radius-m: 12px;
@@ -93,9 +93,9 @@
   --radius-pill: 999px;
 
   /* — Ombres — */
-  --shadow-soft: 0 2px 8px rgba(27, 67, 50, 0.06), 0 12px 32px rgba(27, 67, 50, 0.08);
-  --shadow-lift: 0 4px 12px rgba(27, 67, 50, 0.1), 0 24px 60px rgba(27, 67, 50, 0.16);
-  --shadow-devis: -8px 0 40px rgba(18, 48, 31, 0.18);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-lift: 0 4px 12px rgba(0, 0, 0, 0.1), 0 24px 60px rgba(0, 0, 0, 0.16);
+  --shadow-devis: -8px 0 40px rgba(0, 0, 0, 0.2);
 
   /* — Mouvement — */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
