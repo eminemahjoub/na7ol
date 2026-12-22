@@ -135,7 +135,7 @@
   font-weight: 320;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(27, 67, 50, 0.16);
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.16);
   pointer-events: none;
   user-select: none;
 }

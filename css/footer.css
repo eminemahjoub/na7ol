@@ -65,7 +65,7 @@
 
 .site-footer__badges li {
   padding: 0.45em 1em;
-  border: 1px solid rgba(217, 164, 65, 0.4);
+  border: 1px solid rgba(249, 190, 0, 0.4);
   border-radius: var(--radius-pill);
   font-size: 0.72rem;
   font-weight: 560;

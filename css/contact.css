@@ -54,7 +54,7 @@
   outline: none;
   background: #fff;
   border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(217, 164, 65, 0.18);
+  box-shadow: 0 0 0 4px rgba(249, 190, 0, 0.18);
 }
 
 .field.is-invalid input {
@@ -90,7 +90,7 @@
 .field--light textarea:focus {
   background: rgba(250, 248, 244, 0.14);
   border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(217, 164, 65, 0.22);
+  box-shadow: 0 0 0 4px rgba(249, 190, 0, 0.22);
 }
 
 .contact__row {
@@ -147,7 +147,7 @@
   align-content: start;
   padding: clamp(1.8rem, 4vw, 2.6rem);
   background: rgba(250, 248, 244, 0.07);
-  border: 1px solid rgba(217, 164, 65, 0.4);
+  border: 1px solid rgba(249, 190, 0, 0.4);
   border-radius: var(--radius-l);
 }
 
@@ -211,7 +211,7 @@
 .contact__map {
   margin: var(--space-m) 0 0;
   padding: clamp(1rem, 2.5vw, 1.5rem);
-  background: rgba(18, 48, 31, 0.55);
+  background: rgba(11, 11, 11, 0.55);
   border: 1px solid var(--white-18);
   border-radius: var(--radius-m);
 }
@@ -222,7 +222,7 @@
 }
 
 .map-sea {
-  fill: rgba(217, 164, 65, 0.75);
+  fill: rgba(249, 190, 0, 0.75);
   font-family: var(--sans);
   font-size: 11px;
   letter-spacing: 0.14em;
