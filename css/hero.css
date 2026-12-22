@@ -120,6 +120,41 @@
   color: var(--white-45);
 }
 
+/* — La mascotte : elle présente le hero — */
+.hero__mascot {
+  display: none;
+  position: absolute;
+  right: clamp(4rem, 8vw, 7.5rem);
+  bottom: 0;
+  height: clamp(300px, 56vh, 540px);
+  width: auto;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.5));
+}
+
+html.js .hero__mascot {
+  animation: mascot-rise 1s var(--ease-out) 0.85s both;
+}
+
+@keyframes mascot-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 60rem) {
+  .hero__mascot {
+    display: block;
+  }
+}
+
 /* — Lien de défilement — */
 .hero__scroll {
   position: absolute;
