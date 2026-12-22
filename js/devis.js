@@ -203,6 +203,16 @@ function updateTotal() {
   if (totalLabelEl) {
     totalLabelEl.textContent = anyFrom ? 'Total à partir de' : 'Total estimé';
   }
+
+  // Une seule annonce par changement — pas de frappe caractère par caractère
+  // pour les lecteurs d'écran.
+  const status = document.querySelector('[data-devis-status]');
+  if (status) {
+    const count = activeItems().length;
+    status.textContent = count
+      ? `Devis : ${count} prestation${count > 1 ? 's' : ''}, ${anyFrom ? 'à partir de ' : ''}${fmt.format(to)} DT.`
+      : 'Devis vide.';
+  }
 }
 
 /* ---------- Pilote mobile ---------- */
