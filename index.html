@@ -879,6 +879,161 @@
       </div>
     </section>
 
+    <!-- 9 · CONTACT / CTA FINAL -->
+    <section class="section section--green contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Contact</p>
+          <h2 class="section-title" id="contact-title">Confiez-nous <em>votre espace.</em></h2>
+          <p class="section-lede">
+            Une description, deux coordonnées — et l'atelier vous rappelle sous
+            24 h avec un prix ferme. Sans engagement.
+          </p>
+        </header>
+
+        <div class="contact__grid">
+          <!-- Formulaire -->
+          <form class="contact__form" data-contact-form novalidate>
+            <div class="contact__row">
+              <label class="field field--light">
+                <span>Nom complet *</span>
+                <input type="text" name="nom" autocomplete="name" required placeholder="Votre nom">
+              </label>
+              <label class="field field--light">
+                <span>Téléphone *</span>
+                <input type="tel" name="telephone" autocomplete="tel" required placeholder="+216 …">
+              </label>
+            </div>
+
+            <div class="contact__row">
+              <label class="field field--light">
+                <span>Email</span>
+                <input type="email" name="email" autocomplete="email" placeholder="vous@exemple.tn">
+              </label>
+              <label class="field field--light">
+                <span>Quartier</span>
+                <select name="quartier">
+                  <option value="">Choisir…</option>
+                  <option>Tunis centre</option>
+                  <option>Lac 1 / 2 / 3</option>
+                  <option>Les Berges du Lac</option>
+                  <option>Ariana</option>
+                  <option>Ennasr</option>
+                  <option>Carthage / Sidi Bou Saïd</option>
+                  <option>La Marsa</option>
+                  <option>Ben Arous</option>
+                  <option>La Manouba</option>
+                  <option>Autre (préciser dans le message)</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field field--light">
+              <span>Votre demande</span>
+              <select name="service" data-contact-service>
+                <option value="La carte des prestations">La carte des prestations</option>
+                <option value="Nettoyage résidentiel">Nettoyage résidentiel</option>
+                <option value="Bureaux & commerces">Bureaux &amp; commerces</option>
+                <option value="Nettoyage après travaux">Nettoyage après travaux</option>
+                <option value="Demande particulière">Demande particulière</option>
+              </select>
+            </label>
+
+            <label class="field field--light">
+              <span>Message</span>
+              <textarea name="message" rows="4" placeholder="Décrivez le lieu, la surface, ce qui vous gêne…"></textarea>
+            </label>
+
+            <div class="contact__submit">
+              <button class="btn btn--gold" type="submit">Envoyer ma demande</button>
+              <p class="contact__promise">
+                <span class="contact__promise-hex" aria-hidden="true"></span>
+                Réponse sous 24 h — 7 j/7
+              </p>
+            </div>
+
+            <p class="contact__error" data-contact-error hidden role="alert">
+              Merci de renseigner au moins votre nom et votre téléphone.
+            </p>
+          </form>
+
+          <div class="contact__side" data-contact-success hidden>
+            <p class="contact__success-mark" aria-hidden="true">✓</p>
+            <h3>Votre demande est partie.</h3>
+            <p>
+              Un membre de l'atelier vous rappelle sous 24 h. Et si c'est urgent —
+              le WhatsApp est ouvert maintenant.
+            </p>
+            <a class="btn btn--whatsapp" data-contact-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
+              Continuer sur WhatsApp
+            </a>
+          </div>
+
+          <!-- Voies directes + carte -->
+          <aside class="contact__side" aria-label="Coordonnées et zone d'intervention">
+            <ul class="contact__channels">
+              <li>
+                <span class="contact__channel-label">WhatsApp</span>
+                <a href="https://wa.me/21698412507" target="_blank" rel="noopener" data-sticky-whatsapp>+216 98 412 507</a>
+              </li>
+              <li>
+                <span class="contact__channel-label">Téléphone</span>
+                <a href="tel:+21698412507">+216 98 412 507</a>
+              </li>
+              <li>
+                <span class="contact__channel-label">Email</span>
+                <a href="mailto:atelier@beeclean.tn">atelier@beeclean.tn</a>
+              </li>
+              <li>
+                <span class="contact__channel-label">Atelier</span>
+                <span>Grand Tunis — déplacement inclus</span>
+              </li>
+            </ul>
+
+            <figure class="contact__map">
+              <svg viewBox="0 0 420 300" role="img" aria-label="Carte stylisée du Grand Tunis : Tunis, Ariana, Ennasr, Les Berges, Carthage, La Marsa, Ben Arous, La Manouba">
+                <!-- Mer -->
+                <path d="M300 0 C 330 60, 350 120, 420 150 L 420 0 Z" fill="rgba(217,164,65,0.12)"/>
+                <path d="M300 0 C 330 60, 350 120, 420 150" fill="none" stroke="rgba(217,164,65,0.65)" stroke-width="1.4"/>
+                <text x="368" y="66" class="map-sea" transform="rotate(38 368 66)">Mer Méditerranée</text>
+
+                <!-- Axes -->
+                <path d="M40 210 C 120 190, 200 175, 305 130" fill="none" stroke="rgba(250,248,244,0.28)" stroke-width="1.2" stroke-dasharray="1 6" stroke-linecap="round"/>
+                <path d="M150 40 C 165 110, 175 180, 168 265" fill="none" stroke="rgba(250,248,244,0.28)" stroke-width="1.2" stroke-dasharray="1 6" stroke-linecap="round"/>
+
+                <!-- Points -->
+                <g class="map-point">
+                  <circle cx="158" cy="152" r="5"/><text x="158" y="136" text-anchor="middle">Tunis</text>
+                </g>
+                <g class="map-point">
+                  <circle cx="150" cy="92" r="4"/><text x="150" y="78" text-anchor="middle">Ariana</text>
+                </g>
+                <g class="map-point">
+                  <circle cx="196" cy="64" r="4"/><text x="196" y="50" text-anchor="middle">Ennasr</text>
+                </g>
+                <g class="map-point">
+                  <circle cx="258" cy="84" r="4"/><text x="258" y="70" text-anchor="middle">Les Berges</text>
+                </g>
+                <g class="map-point">
+                  <circle cx="296" cy="118" r="4"/><text x="296" y="104" text-anchor="middle">Carthage</text>
+                </g>
+                <g class="map-point">
+                  <circle cx="316" cy="186" r="4"/><text x="316" y="206" text-anchor="middle">La Marsa</text>
+                </g>
+                <g class="map-point">
+                  <circle cx="196" cy="216" r="4"/><text x="196" y="236" text-anchor="middle">Ben Arous</text>
+                </g>
+                <g class="map-point">
+                  <circle cx="92" cy="176" r="4"/><text x="92" y="162" text-anchor="middle">La Manouba</text>
+                </g>
+              </svg>
+              <figcaption>Zone d'intervention — Grand Tunis, déplacement inclus.</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTIONS -->
   </main>
 
