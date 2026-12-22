@@ -1,1 +1,286 @@
-/* Bee Clean — styles : layout */
+/* =========================================================
+   Bee Clean — Mise en page : conteneurs, sections, boutons,
+   motif alvéolaire (honeycomb)
+   ========================================================= */
+
+.container {
+  width: min(100% - clamp(2.4rem, 6vw, 5rem), var(--container));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  width: min(100% - clamp(2.4rem, 6vw, 5rem), var(--container-narrow));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-xl);
+}
+
+.section--paper {
+  background: var(--paper);
+}
+
+.section--dim {
+  background: var(--paper-dim);
+}
+
+.section--green {
+  background: var(--green);
+  color: var(--paper);
+}
+
+/* — En-tête de section : kicker + titre + chapô — */
+.section-head {
+  max-width: 46rem;
+  margin-bottom: var(--space-l);
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.section--green .kicker {
+  color: var(--gold-bright);
+}
+
+.kicker::before {
+  content: '';
+  width: 1.6em;
+  height: 1.6em;
+  background: currentColor;
+  opacity: 0.85;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.section-title {
+  margin-top: var(--space-xs);
+  font-size: var(--step-4);
+}
+
+.section-title em {
+  font-style: italic;
+  font-weight: 480;
+  color: var(--gold-deep);
+}
+
+.section--green .section-title em {
+  color: var(--gold-bright);
+}
+
+.section-lede {
+  margin-top: var(--space-s);
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--ink-70);
+  max-width: 40rem;
+}
+
+.section-head--center .section-lede {
+  margin-inline: auto;
+}
+
+.section--green .section-lede {
+  color: var(--white-70);
+}
+
+/* — Séparateur alvéolaire — */
+.honeycomb-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(100% - clamp(2.4rem, 6vw, 5rem), var(--container));
+  margin: 0 auto;
+  color: var(--gold);
+}
+
+.honeycomb-rule::before,
+.honeycomb-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 20%, currentColor 80%, transparent);
+  opacity: 0.4;
+}
+
+.honeycomb-rule__hexes {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.honeycomb-rule__hexes i {
+  width: 0.7rem;
+  height: 0.8rem;
+  background: currentColor;
+  opacity: 0.55;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.honeycomb-rule__hexes i:nth-child(2) {
+  opacity: 0.95;
+  transform: scale(1.25);
+}
+
+/* — Boutons — */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  padding: 0.95em 1.7em;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-weight: 620;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: var(--green-deep);
+  box-shadow: 0 10px 24px rgba(217, 164, 65, 0.28);
+}
+
+.btn--gold:hover {
+  background: var(--gold-bright);
+  box-shadow: 0 14px 30px rgba(217, 164, 65, 0.36);
+}
+
+.btn--green {
+  background: var(--green);
+  color: var(--paper);
+}
+
+.btn--green:hover {
+  background: var(--green-soft);
+}
+
+.btn--whatsapp {
+  background: var(--whatsapp);
+  color: #062b16;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.25);
+}
+
+.btn--whatsapp:hover {
+  background: #3ce07a;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--ink-30);
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  border-color: var(--green);
+  background: rgba(27, 67, 50, 0.05);
+}
+
+.section--green .btn--ghost,
+.devis .btn--ghost {
+  border-color: var(--ink-30);
+  color: var(--ink);
+}
+
+.btn--light {
+  background: transparent;
+  border-color: var(--white-45);
+  color: var(--paper);
+}
+
+.btn--light:hover {
+  background: var(--white-18);
+  border-color: var(--paper);
+}
+
+.btn--small {
+  padding: 0.7em 1.25em;
+  font-size: 0.8rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* — Lien fléché — */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+  font-size: var(--step--1);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--green);
+}
+
+.arrow-link::after {
+  content: '→';
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.arrow-link:hover::after {
+  transform: translateX(0.4em);
+}
+
+/* — Coins alvéolés des cartes — */
+.hex-corners {
+  position: relative;
+}
+
+.hex-corners::before,
+.hex-corners::after {
+  content: '';
+  position: absolute;
+  width: 1.15rem;
+  height: 1.3rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  color: var(--gold);
+  opacity: 0.75;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: currentColor;
+}
+
+.hex-corners::before {
+  top: -0.5rem;
+  left: -0.55rem;
+}
+
+.hex-corners::after {
+  bottom: -0.5rem;
+  right: -0.55rem;
+}
