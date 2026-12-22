@@ -18,10 +18,11 @@ function animate(el) {
   }
 
   const duration = 1700;
-  const start = performance.now();
+  let t0 = null; // horloge ancrée sur la première image reçue
 
   function frame(now) {
-    const progress = Math.min((now - start) / duration, 1);
+    if (t0 === null) t0 = now;
+    const progress = Math.min(Math.max((now - t0) / duration, 0), 1);
     const value = Math.round(target * easeOutExpo(progress));
     el.textContent = formatter.format(value) + suffix;
     if (progress < 1) requestAnimationFrame(frame);
