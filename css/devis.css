@@ -546,3 +546,8 @@
 body.devis-sheet-open {
   overflow: hidden;
 }
+
+/* Avant JS : la barre est déjà hors champ (aucun flash au chargement) */
+html.js .sticky-bar {
+  transform: translateY(120%);
+}
