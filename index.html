@@ -29,7 +29,7 @@
   <meta name="theme-color" content="#1B4332">
   <meta name="author" content="Bee Clean">
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/brand/logo-black.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1264,10 +1264,14 @@
     <!-- Vue 1 : lignes du devis -->
     <div class="devis__view" data-devis-view="lines">
       <div class="devis__body">
-        <p class="devis__empty" data-devis-empty>
-          Votre devis est vide.<br>
-          Ajoutez des prestations depuis <a href="#carte">la carte</a> — les lignes s'écrivent ici, en direct.
-        </p>
+        <div class="devis__empty" data-devis-empty>
+          <img class="devis__mascot" src="assets/brand/mascot-avatar.png" width="72" height="72" alt="" loading="lazy">
+          <p>
+            Votre devis est vide.<br>
+            Ajoutez des prestations depuis <a href="#carte">la carte</a> — les lignes
+            s'écrivent ici, en direct.
+          </p>
+        </div>
         <ul class="devis__lines" data-devis-lines aria-live="polite"></ul>
       </div>
 
