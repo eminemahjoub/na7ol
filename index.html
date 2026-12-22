@@ -50,6 +50,19 @@
   <link rel="stylesheet" href="css/devis.css">
   <link rel="stylesheet" href="css/motion.css">
 
+  <noscript>
+    <style>
+      /* Sans JavaScript : tout reste lisible et utilisable au défilement. */
+      .faq__a { grid-template-rows: 1fr !important; }
+      .faq__a[hidden] { display: grid !important; }
+      .faq__q { pointer-events: none; }
+      .faq__icon { display: none; }
+      .qty { display: none; }
+      .devis, .devis-pill, .sticky-bar { display: none !important; }
+      .hero__media img { transform: none; }
+    </style>
+  </noscript>
+
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
