@@ -1,1 +1,152 @@
-/* Bee Clean — styles : atelier */
+/* =========================================================
+   Bee Clean — L'atelier : panneaux éditoriaux alternés
+   ========================================================= */
+
+.atelier__panels {
+  display: grid;
+  gap: clamp(3rem, 7vw, 6rem);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+/* — Visuel + chiffre d'ambiance — */
+.panel__media {
+  position: relative;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+}
+
+.panel__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, transparent 55%, rgba(18, 48, 31, 0.45));
+  pointer-events: none;
+}
+
+.panel__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.panel:hover .panel__media img {
+  transform: scale(1.04);
+}
+
+.panel__index {
+  position: absolute;
+  right: 1rem;
+  bottom: -0.15em;
+  z-index: 1;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(4rem, 9vw, 6.5rem);
+  font-weight: 430;
+  line-height: 1;
+  color: rgba(250, 248, 244, 0.85);
+  text-shadow: 0 6px 30px rgba(18, 48, 31, 0.4);
+}
+
+/* — Texte — */
+.panel__kicker {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.panel__body h3 {
+  margin-top: 0.5rem;
+  font-size: var(--step-3);
+  font-weight: 550;
+}
+
+.panel__intro {
+  margin-top: var(--space-xs);
+  color: var(--ink-70);
+  max-width: 34rem;
+}
+
+.panel__list {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: var(--space-s);
+}
+
+.panel__list li {
+  position: relative;
+  padding-left: 1.7em;
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+.panel__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.72rem;
+  height: 0.82rem;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.panel .arrow-link {
+  margin-top: var(--space-s);
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--sans);
+}
+
+/* — Bande de demande particulière — */
+.atelier__custom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  align-items: flex-start;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--paper-dim);
+  border: var(--rule);
+  border-radius: var(--radius-l);
+}
+
+.atelier__custom p {
+  max-width: 46rem;
+  color: var(--ink-70);
+}
+
+.atelier__custom strong {
+  color: var(--ink);
+}
+
+/* — Alternance sur grand écran — */
+@media (min-width: 60rem) {
+  .panel {
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  .panel--flip .panel__media {
+    order: 2;
+  }
+
+  .panel--flip .panel__body {
+    order: 1;
+  }
+
+  .atelier__custom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
