@@ -21,12 +21,16 @@ export function init() {
   if (toggle && mobileNav) {
     const setOpen = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
-      mobileNav.classList.toggle('is-open', open);
       header?.classList.toggle('is-menu-open', open);
       if (open) {
         mobileNav.removeAttribute('hidden');
+        // double rAF : le navigateur peint l'état initial, puis joue la transition
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => mobileNav.classList.add('is-open'));
+        });
         document.body.style.overflow = 'hidden';
       } else {
+        mobileNav.classList.remove('is-open');
         document.body.style.overflow = '';
         // laisse la transition de sortie se terminer
         window.setTimeout(() => {
