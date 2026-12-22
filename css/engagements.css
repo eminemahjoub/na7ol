@@ -1,1 +1,71 @@
-/* Bee Clean — styles : engagements */
+/* =========================================================
+   Bee Clean — Nos engagements : déclarations numérotées
+   ========================================================= */
+
+.engagements {
+  overflow: clip;
+}
+
+/* Texture macro en filigrane */
+.engagements__texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+  mix-blend-mode: luminosity;
+  mask-image: linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
+  pointer-events: none;
+}
+
+.engagements .container {
+  position: relative;
+}
+
+/* — Liste — */
+.engagements__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: var(--rule-light);
+}
+
+.engagements__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-block: clamp(1.6rem, 4vw, 2.6rem);
+  border-bottom: var(--rule-light);
+}
+
+.engagements__num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 380;
+  line-height: 0.9;
+  color: var(--gold);
+}
+
+.engagements__text h3 {
+  font-size: var(--step-2);
+  font-weight: 540;
+}
+
+.engagements__text p {
+  margin-top: 0.6em;
+  max-width: 34rem;
+  color: var(--white-70);
+}
+
+@media (min-width: 60rem) {
+  .engagements__list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(3rem, 6vw, 5rem);
+  }
+
+  .engagements__item:nth-child(2) {
+    border-top: none;
+  }
+}
