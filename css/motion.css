@@ -101,3 +101,52 @@ html.js .honeycomb-rule.is-revealed {
     cursor: default;
   }
 }
+
+/* =========================================================
+   Impression : la page devient un document sobre
+   ========================================================= */
+
+@media print {
+  .site-header,
+  .devis,
+  .devis-pill,
+  .sticky-bar,
+  .hero__scroll,
+  .mobile-nav,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .hero {
+    min-height: auto;
+    color: #000;
+    padding-top: 0;
+  }
+
+  .hero__media {
+    display: none;
+  }
+
+  .section,
+  .chronique {
+    padding-block: 1.5cm;
+    break-inside: avoid;
+  }
+
+  .section--green,
+  .site-footer {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+    color: #555;
+  }
+}
