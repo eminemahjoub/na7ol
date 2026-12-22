@@ -118,7 +118,12 @@ function updateLine(meta, n) {
   if (!li) return;
   const span = li.querySelector('.devis__line-text');
   const next = lineText(meta, n);
-  if (span.textContent !== next && !span.classList.contains('is-typing')) {
+  // une frappe en cours est remplacée proprement par le texte final
+  if (span.classList.contains('is-typing')) {
+    window.clearTimeout(Number(span.dataset.timer));
+    span.classList.remove('is-typing');
+  }
+  if (span.textContent !== next) {
     span.textContent = next;
     span.animate?.(
       [{ opacity: 0.25, transform: 'translateY(-2px)' }, { opacity: 1, transform: 'none' }],
@@ -257,6 +262,7 @@ function bindCarte() {
   items.forEach((meta) => {
     const row = meta.row;
     if (!row) return;
+    syncRow(meta, 0);
     row.querySelector('[data-qty-inc]')?.addEventListener('click', () => {
       setQty(meta.key, (qty.get(meta.key) || 0) + 1);
     });
