@@ -264,23 +264,20 @@
 .hex-corners::after {
   content: '';
   position: absolute;
-  width: 1.15rem;
-  height: 1.3rem;
-  background:
-    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-  color: var(--gold);
-  opacity: 0.75;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  width: 0.85rem;
+  height: 0.98rem;
   background: currentColor;
+  color: var(--gold);
+  opacity: 0.55;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 
 .hex-corners::before {
-  top: -0.5rem;
-  left: -0.55rem;
+  top: -0.45rem;
+  left: -1.1rem;
 }
 
 .hex-corners::after {
-  bottom: -0.5rem;
-  right: -0.55rem;
+  bottom: -0.45rem;
+  right: -1.1rem;
 }
