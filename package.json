@@ -6,7 +6,9 @@
   "description": "Bee Clean — L'atelier de la propreté. Site vitrine immersif, page unique, français (Grand Tunis).",
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 0.0.0.0",
-    "check": "node --check js/main.js"
+    "check": "node scripts/check.mjs",
+    "check:js": "for f in js/*.js scripts/*.mjs; do node --check \"$f\"; done",
+    "test": "node scripts/smoke.mjs"
   },
   "keywords": [
     "nettoyage professionnel Tunis",
@@ -14,5 +16,8 @@
     "nettoyage matelas Tunis",
     "nettoyage après travaux Tunis"
   ],
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
 }
