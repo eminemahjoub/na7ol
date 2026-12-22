@@ -1,1 +1,253 @@
-/* Bee Clean — styles : header */
+/* =========================================================
+   Bee Clean — En-tête : transparent sur le hero, posé ensuite
+   ========================================================= */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-header);
+  color: var(--paper);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    backdrop-filter var(--dur) var(--ease-out);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  height: var(--header-h);
+}
+
+/* État « posé » : papier + ombre douce */
+.site-header.is-solid {
+  background: rgba(250, 248, 244, 0.92);
+  color: var(--ink);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--ink-12), 0 12px 30px rgba(27, 67, 50, 0.07);
+}
+
+/* — Marque — */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.brand__mark {
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(30deg);
+}
+
+.brand__name {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand__name em {
+  font-style: italic;
+  font-weight: 460;
+  color: var(--gold);
+}
+
+.site-header.is-solid .brand__name em {
+  color: var(--gold-deep);
+}
+
+/* — Navigation — */
+.nav__list {
+  display: none;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.9rem);
+}
+
+.nav__list a {
+  position: relative;
+  font-size: 0.85rem;
+  font-weight: 540;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding-block: 0.4em;
+  opacity: 0.85;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.nav__list a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.nav__list a:hover,
+.nav__list a.is-active {
+  opacity: 1;
+}
+
+.nav__list a:hover::after,
+.nav__list a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* — Actions — */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 1.5vw, 1.4rem);
+}
+
+.header-phone {
+  display: none;
+  font-size: 0.85rem;
+  font-weight: 560;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.header-phone:hover {
+  opacity: 1;
+  color: var(--gold);
+}
+
+.header-devis {
+  display: none;
+}
+
+/* — Bascule mobile — */
+.nav-toggle {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.9;
+}
+
+.nav-toggle__lines {
+  display: grid;
+  gap: 5px;
+  width: 1.05rem;
+}
+
+.nav-toggle__lines i {
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__lines i:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__lines i:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+/* — Panneau mobile — */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-nav-mobile) - 1);
+  background: var(--green);
+  color: var(--paper);
+  padding: calc(var(--header-h) + 2rem) clamp(1.5rem, 6vw, 3rem) 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-1.5%);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    visibility var(--dur);
+}
+
+.mobile-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobile-nav__list {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.mobile-nav__list a {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 6.5vw, 2.4rem);
+  font-weight: 520;
+  text-decoration: none;
+  padding-block: 0.28em;
+  border-bottom: var(--rule-light);
+  transition: color var(--dur-fast) var(--ease-out), padding-left var(--dur-fast) var(--ease-out);
+}
+
+.mobile-nav__list a:hover {
+  color: var(--gold-bright);
+  padding-left: 0.35em;
+}
+
+.mobile-nav__foot {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+}
+
+.mobile-nav__foot p {
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white-45);
+}
+
+/* — Barre supérieure en mode « menu ouvert » — */
+.site-header.is-menu-open {
+  color: var(--paper);
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* — Écrans larges — */
+@media (min-width: 60rem) {
+  .nav__list {
+    display: flex;
+  }
+
+  .header-phone {
+    display: inline;
+  }
+
+  .header-devis {
+    display: inline-flex;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+}
