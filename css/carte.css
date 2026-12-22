@@ -196,7 +196,6 @@
 
   .carte__item {
     grid-template-areas: 'head price' 'qty qty';
-    border-top: var(--rule);
   }
 
   .carte__item:nth-child(1),
