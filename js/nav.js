@@ -1,2 +1,79 @@
-// Bee Clean — module : nav
-export function init() {}
+// Bee Clean — navigation : en-tête, lien actif, menu mobile
+
+const HEADER_SOLID_AT = 24;
+
+export function init() {
+  const header = document.querySelector('[data-header]');
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const mobileNav = document.querySelector('[data-mobile-nav]');
+  const navLinks = [...document.querySelectorAll('.nav__list a')];
+
+  /* — En-tête posé après le hero — */
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle('is-solid', window.scrollY > HEADER_SOLID_AT);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* — Menu mobile — */
+  if (toggle && mobileNav) {
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      mobileNav.classList.toggle('is-open', open);
+      header?.classList.toggle('is-menu-open', open);
+      if (open) {
+        mobileNav.removeAttribute('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+        // laisse la transition de sortie se terminer
+        window.setTimeout(() => {
+          if (!mobileNav.classList.contains('is-open')) {
+            mobileNav.setAttribute('hidden', '');
+          }
+        }, 550);
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+    });
+
+    mobileNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  /* — Lien actif selon la section visible — */
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            link.classList.toggle(
+              'is-active',
+              link.getAttribute('href') === `#${entry.target.id}`
+            );
+          });
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    sections.forEach((section) => io.observe(section));
+  }
+}
