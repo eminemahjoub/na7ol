@@ -133,6 +133,10 @@ interdites sauf composant purement optique (filet, puce).
 | L | **60rem** | 56→60 (compare), 60 ✓, 62→60 (contact), 68→60 (témoignages) |
 | XL | **75rem** | nouveau (rail folio, grands blancs) |
 | *Exception* | *64rem* | *dock du panneau Devis — seuil fonctionnel documenté (espace contenu vs panneau 23.5rem) ; ne pas déplacer sans QA visuelle* |
+| *Enhancement* | *88rem* | *rail de folio en marge — n'apparaît que si la marge ≥ 6rem existe réellement (aucune perte d'info sous ce seuil)* |
+
+**Inventaire mesuré après consolidation :** `34 · 48 · 60 · 75` + compléments `59.99 / 63.99 / 74.99`
++ exceptions `64` (devis) et `88` (rail). Les 8 paliers dispersés de l'audit (46, 56, 62, 68…) ont été migrés.
 
 **RAISON :** audit §6 — 8 seuils dispersés = QA ×8. Les migrations se font **à la casse**,
 goulot par goulot, portées par les passerelles.
