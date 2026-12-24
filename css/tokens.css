@@ -35,10 +35,9 @@
 
 :root {
   /* — Couleurs : la peau de l'abeille — */
-  --green: #161616;
-  --green-deep: #0b0b0b;
-  --green-soft: #7a5c00;
-  --green-mist: #f1eee4;
+  --noir: #161616;
+  --noir-profond: #0b0b0b;
+  --cendre: #7a5c00;
   --gold: #f9be00;
   --gold-bright: #ffd84d;
   --gold-deep: #8f6a00;

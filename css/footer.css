@@ -3,7 +3,7 @@
    ========================================================= */
 
 .site-footer {
-  background: var(--green-deep);
+  background: var(--noir-profond);
   color: var(--white-70);
   padding-top: var(--space-l);
   padding-bottom: calc(var(--space-l) + 4.5rem); /* place pour la barre fixe mobile */

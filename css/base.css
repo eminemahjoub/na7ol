@@ -104,7 +104,7 @@ strong {
 
 ::selection {
   background: var(--gold);
-  color: var(--green-deep);
+  color: var(--noir-profond);
 }
 
 :focus-visible {
@@ -130,7 +130,7 @@ strong {
   left: 0.75rem;
   z-index: 100;
   padding: 0.7em 1.2em;
-  background: var(--green);
+  background: var(--noir);
   color: var(--paper);
   border-radius: var(--radius-pill);
   font-size: var(--step--1);

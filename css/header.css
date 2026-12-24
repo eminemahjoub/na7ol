@@ -200,7 +200,7 @@
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-nav-mobile) - 1);
-  background: var(--green);
+  background: var(--noir);
   color: var(--paper);
   padding: calc(var(--header-h) + 2rem) clamp(1.5rem, 6vw, 3rem) 2.5rem;
   display: flex;

@@ -26,8 +26,8 @@
   background: var(--paper-dim);
 }
 
-.section--green {
-  background: var(--green);
+.section--noir {
+  background: var(--noir);
   color: var(--paper);
 }
 
@@ -53,7 +53,7 @@
   color: var(--gold-deep);
 }
 
-.section--green .kicker {
+.section--noir .kicker {
   color: var(--gold-bright);
 }
 
@@ -77,7 +77,7 @@
   color: var(--gold-deep);
 }
 
-.section--green .section-title em {
+.section--noir .section-title em {
   color: var(--gold-bright);
 }
 
@@ -93,7 +93,7 @@
   margin-inline: auto;
 }
 
-.section--green .section-lede {
+.section--noir .section-lede {
   color: var(--white-70);
 }
 
@@ -168,7 +168,7 @@
 
 .btn--gold {
   background: var(--gold);
-  color: var(--green-deep);
+  color: var(--noir-profond);
   box-shadow: 0 10px 24px rgba(249, 190, 0, 0.28);
 }
 
@@ -177,13 +177,13 @@
   box-shadow: 0 14px 30px rgba(249, 190, 0, 0.36);
 }
 
-.btn--green {
-  background: var(--green);
+.btn--noir {
+  background: var(--noir);
   color: var(--paper);
 }
 
-.btn--green:hover {
-  background: var(--green-soft);
+.btn--noir:hover {
+  background: var(--cendre);
 }
 
 .btn--whatsapp {
@@ -203,11 +203,11 @@
 }
 
 .btn--ghost:hover {
-  border-color: var(--green);
+  border-color: var(--noir);
   background: rgba(0, 0, 0, 0.05);
 }
 
-.section--green .btn--ghost,
+.section--noir .btn--ghost,
 .devis .btn--ghost {
   border-color: var(--ink-30);
   color: var(--ink);
@@ -243,7 +243,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--green);
+  color: var(--noir);
 }
 
 .arrow-link::after {

@@ -45,7 +45,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.95rem 1.1rem;
-  background: var(--green);
+  background: var(--noir);
   color: var(--paper);
 }
 
@@ -147,7 +147,7 @@
 }
 
 .devis__empty a {
-  color: var(--green-soft);
+  color: var(--cendre);
 }
 
 .devis__lines {
@@ -239,8 +239,8 @@
 }
 
 .devis__line-qty button:hover {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--noir);
+  border-color: var(--noir);
   color: var(--paper);
 }
 
@@ -292,7 +292,7 @@
   font-weight: 620;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  color: var(--green);
+  color: var(--noir);
 }
 
 .devis__actions {
@@ -310,7 +310,7 @@
   font-size: 0.78rem;
   font-weight: 620;
   letter-spacing: 0.06em;
-  color: var(--green-soft);
+  color: var(--cendre);
   margin-bottom: 0.9rem;
 }
 
@@ -341,7 +341,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--gold);
-  color: var(--green-deep);
+  color: var(--noir-profond);
   font-size: 1.4rem;
   font-weight: 700;
 }
@@ -440,7 +440,7 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.6rem 1rem 0.6rem 0.6rem;
-  background: var(--green);
+  background: var(--noir);
   color: var(--paper);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-lift);
@@ -467,7 +467,7 @@
   padding-inline: 0.3rem;
   border-radius: 50%;
   background: var(--gold);
-  color: var(--green-deep);
+  color: var(--noir-profond);
   font-family: var(--serif);
   font-weight: 680;
   font-size: 0.9rem;
@@ -533,7 +533,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--noir);
 }
 
 @media (min-width: 60rem) {

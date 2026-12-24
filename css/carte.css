@@ -141,7 +141,7 @@
 }
 
 .qty button:hover {
-  background: var(--green);
+  background: var(--noir);
   color: var(--paper);
   transform: scale(1.06);
 }
@@ -183,7 +183,7 @@
 }
 
 .carte__footnote a {
-  color: var(--green-soft);
+  color: var(--cendre);
 }
 
 /* — Grand écran : deux colonnes — */

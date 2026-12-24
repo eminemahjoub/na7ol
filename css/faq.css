@@ -33,11 +33,11 @@
 }
 
 .faq__q:hover {
-  color: var(--green-soft);
+  color: var(--cendre);
 }
 
 .faq__q[aria-expanded='true'] {
-  color: var(--green);
+  color: var(--noir);
 }
 
 /* Pastille +/× */
@@ -110,5 +110,5 @@
 }
 
 .faq__a-inner a {
-  color: var(--green-soft);
+  color: var(--cendre);
 }

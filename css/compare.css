@@ -17,7 +17,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: var(--radius-m);
-  background: var(--green-deep);
+  background: var(--noir-profond);
   box-shadow: var(--shadow-soft);
   cursor: ew-resize;
   touch-action: pan-y;
@@ -73,7 +73,7 @@
 .compare__tag--after {
   right: 0.9rem;
   background: rgba(249, 190, 0, 0.92);
-  color: var(--green-deep);
+  color: var(--noir-profond);
 }
 
 /* — Poignée — */
@@ -98,7 +98,7 @@
   height: 2.6rem;
   border-radius: 50%;
   background: var(--paper);
-  color: var(--green);
+  color: var(--noir);
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.05em;
