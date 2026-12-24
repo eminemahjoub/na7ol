@@ -3,6 +3,18 @@
 /* =========================================================
    Bee Clean — Mouvement : révélations, entrées, parallaxe
    États cachés uniquement si JS actif (html.js)
+
+   REGISTRE DES GESTES — une intention par section
+   (DESIGN_DIRECTION §5) :
+   · Défaut        → fade « se poser » (têtes de section, FAQ)
+   · Carte         → déroulé en fondu SANS montée (filet hover = dessin)
+   · Avant/Après   → volet clip horizontal        (compare.css ici)
+   · Atelier       → éventail latéral             (atelier.css)
+   · Engagements   → snap court + numéro qui claque (engagements.css)
+   · Chronique     → épinglé scroll               (chronique.css)
+   · Témoignages   → guillemet qui se pose        (temoignages.css)
+   · Couverture    → hero-rise + tampon mascotte  (hero.css)
+   Règle : zéro mouvement qui n'explique pas un état.
    ========================================================= */
 
 html.js [data-reveal] {
@@ -58,6 +70,19 @@ html.js .honeycomb-rule {
 html.js .honeycomb-rule.is-revealed {
   opacity: 1;
   transform: scaleX(1);
+}
+
+/* — La Carte : les lignes se déroulent en fondu, sans montée — */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .carte__item[data-reveal] {
+    transform: none;
+    transition: opacity 0.5s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js .carte__item[data-reveal].is-revealed {
+    transform: none;
+  }
 }
 
 /* — Avant/Après : révélation en volet (intention « se découvrir ») — */
