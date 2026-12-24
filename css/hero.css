@@ -1,5 +1,10 @@
 /* =========================================================
-   Bee Clean — Hero : plein écran, lumière du matin
+   Bee Clean — Couverture : « Le Journal de l'Atelier »
+   < 60rem  : photo pleine + voile fonctionnel, mascotte en
+              tampon haut-droit (masthead de couverture)
+   ≥ 60rem  : panneau noir | photo recadrée — arête dure,
+              filet miel de couture, contenu calé dans le noir
+   ≥ 75rem  : rail chiffré vertical le long du filet
    ========================================================= */
 
 .hero {
@@ -9,10 +14,11 @@
   display: flex;
   align-items: flex-end;
   color: var(--paper);
+  background: var(--noir);
   padding-top: var(--header-h);
 }
 
-/* — Photographie + voile vert — */
+/* — Photographie — */
 .hero__media {
   position: absolute;
   inset: 0;
@@ -29,6 +35,7 @@
   will-change: transform;
 }
 
+/* Voile fonctionnel : lisibilité du bloc titre (mobile) */
 .hero__veil {
   position: absolute;
   inset: 0;
@@ -40,9 +47,11 @@
 /* — Contenu — */
 .hero__inner {
   position: relative;
+  z-index: 2;
   padding-block: clamp(3rem, 8vh, 5.5rem) clamp(2rem, 5vh, 3.5rem);
 }
 
+/* Eyebrow : filet d'imprimeur (l'hexagone a été retiré — budget D7) */
 .hero__eyebrow {
   display: inline-flex;
   align-items: center;
@@ -54,11 +63,12 @@
   color: var(--gold-bright);
 }
 
-.hero__eyebrow-hex {
-  width: 0.85rem;
-  height: 1rem;
+.hero__eyebrow::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
   background: currentColor;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  opacity: 0.85;
 }
 
 .hero__title {
@@ -93,9 +103,8 @@
 /* — Number theatre — */
 .hero__theatre {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  justify-content: start;
-  gap: clamp(1.4rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2.5rem);
   margin-top: clamp(2.5rem, 7vh, 4.5rem);
   padding-top: var(--space-s);
   border-top: var(--rule-light);
@@ -120,13 +129,13 @@
   color: var(--white-45);
 }
 
-/* — La mascotte : elle présente le hero — */
+/* — La mascotte — tampon haut-droit sur mobile, présentation sur photo à desktop — */
 .hero__mascot {
-  display: none;
+  display: block;
   position: absolute;
-  right: clamp(4rem, 8vw, 7.5rem);
-  bottom: 0;
-  height: clamp(300px, 56vh, 540px);
+  top: calc(var(--header-h) + 0.75rem);
+  right: -0.75rem;
+  height: clamp(150px, 24vh, 230px);
   width: auto;
   z-index: 1;
   pointer-events: none;
@@ -146,12 +155,6 @@ html.js .hero__mascot {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@media (min-width: 60rem) {
-  .hero__mascot {
-    display: block;
   }
 }
 
@@ -199,25 +202,81 @@ html.js .hero__mascot {
   }
 }
 
-@media (min-width: 64rem) {
+/* =========================================================
+   ≥ 60rem — La couverture fendue
+   ========================================================= */
+@media (min-width: 60rem) {
   .hero {
     align-items: center;
   }
 
+  /* Photo recadrée à droite : arête dure, jamais de dégradé */
+  .hero__media {
+    clip-path: inset(0 0 0 58%);
+  }
+
+  .hero__veil {
+    background: linear-gradient(180deg, transparent 55%, rgba(11, 11, 11, 0.5) 100%);
+  }
+
+  /* Couture : le filet miel marque la page coupée */
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: 58%;
+    top: 0;
+    bottom: 0;
+    border-left: var(--rule-gold);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Contenu calé dans le panneau noir — jamais posé sur la photo */
   .hero__inner {
+    width: min(100% - clamp(3rem, 6vw, 6rem), calc(58vw - clamp(3rem, 6vw, 6rem)));
+    margin-inline: clamp(1.5rem, 3vw, 3rem) auto;
     padding-block: clamp(4rem, 10vh, 6rem);
   }
 
-  .hero__theatre {
-    border-top: none;
-    padding-top: 0;
-    margin-top: clamp(3rem, 8vh, 5rem);
+  .hero__mascot {
+    top: auto;
+    right: clamp(4rem, 8vw, 7.5rem);
+    bottom: 0;
+    height: clamp(300px, 56vh, 540px);
   }
 }
 
-/* Préchargement LCP : la photo du hero est prioritaire */
-@media (prefers-reduced-motion: no-preference) {
-  .hero__media img {
-    will-change: transform;
+/* =========================================================
+   ≥ 75rem — Rail chiffré vertical le long de la couture
+   ========================================================= */
+@media (min-width: 75rem) {
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 3vw, 3.5rem);
+    align-items: center;
+  }
+
+  /* Le titre reste dans le panneau : plafond calculé */
+  .hero__title {
+    font-size: min(var(--step-6), 8.5vw);
+  }
+
+  .hero__theatre {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: var(--space-s);
+    border-top: none;
+    border-left: var(--rule-gold);
+    max-width: none;
+    align-self: center;
+  }
+
+  .hero__stat dd {
+    white-space: nowrap;
   }
 }
