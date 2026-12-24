@@ -69,7 +69,7 @@ h2,
 h3,
 h4 {
   font-family: var(--serif);
-  font-weight: 560;
+  font-weight: 500;
   line-height: var(--leading-snug);
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -99,7 +99,7 @@ ol {
 }
 
 strong {
-  font-weight: 620;
+  font-weight: 600;
 }
 
 ::selection {

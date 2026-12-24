@@ -64,7 +64,7 @@
 .devis__title {
   font-family: var(--serif);
   font-size: 1.1rem;
-  font-weight: 590;
+  font-weight: 500;
   line-height: 1.1;
 }
 
@@ -248,7 +248,7 @@
   min-width: 1.2rem;
   text-align: center;
   font-family: var(--serif);
-  font-weight: 620;
+  font-weight: 600;
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
 }
@@ -280,7 +280,7 @@
 
 .devis__total span {
   font-size: 0.78rem;
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-50);
@@ -289,7 +289,7 @@
 .devis__total strong {
   font-family: var(--serif);
   font-size: clamp(1.6rem, 4vw, 2rem);
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--noir);
@@ -308,7 +308,7 @@
 
 .devis__back {
   font-size: 0.78rem;
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--cendre);
   margin-bottom: 0.9rem;
@@ -468,7 +468,7 @@
   background: var(--gold);
   color: var(--noir-profond);
   font-family: var(--serif);
-  font-weight: 680;
+  font-weight: 700;
   font-size: 0.9rem;
 }
 
@@ -517,7 +517,7 @@
   background: var(--whatsapp);
   color: #062b16;
   font-size: 0.85rem;
-  font-weight: 680;
+  font-weight: 700;
   text-decoration: none;
   box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
   transition: transform var(--dur-fast) var(--ease-out);

@@ -73,7 +73,7 @@
 
 .section-title em {
   font-style: italic;
-  font-weight: 480;
+  font-weight: 500;
   color: var(--gold-deep);
 }
 
@@ -145,7 +145,7 @@
   border: 1px solid transparent;
   font-family: var(--sans);
   font-size: var(--step--1);
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-decoration: none;
   text-align: center;

@@ -18,7 +18,7 @@
 
 .field > span {
   font-size: 0.75rem;
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-50);
@@ -188,7 +188,7 @@
 
 .contact__channel-label {
   font-size: 0.72rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-bright);
@@ -237,7 +237,7 @@
   fill: var(--paper);
   font-family: var(--sans);
   font-size: 11.5px;
-  font-weight: 560;
+  font-weight: 500;
   letter-spacing: 0.04em;
 }
 

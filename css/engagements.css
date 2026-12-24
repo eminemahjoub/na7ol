@@ -43,14 +43,14 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: clamp(2.4rem, 5vw, 3.6rem);
-  font-weight: 380;
+  font-weight: 400;
   line-height: 0.9;
   color: var(--gold);
 }
 
 .engagements__text h3 {
   font-size: var(--step-2);
-  font-weight: 540;
+  font-weight: 500;
 }
 
 .engagements__text p {

@@ -50,7 +50,7 @@
 .note blockquote p {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 430;
+  font-weight: 400;
   font-size: var(--step-1);
   line-height: 1.5;
   color: var(--ink);
@@ -68,7 +68,7 @@
 
 .note cite {
   font-style: normal;
-  font-weight: 650;
+  font-weight: 600;
   font-size: 0.95rem;
   color: var(--noir);
 }
