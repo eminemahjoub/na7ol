@@ -77,7 +77,8 @@
 
 .devis__toggle {
   width: 2.1rem;
-  height: 2.1rem;
+  height: 2.75rem;
+  width: 2.75rem;
   display: grid;
   place-items: center;
   border: 1px solid var(--white-45);
@@ -227,8 +228,8 @@
 }
 
 .devis__line-qty button {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
   border-radius: var(--radius-xs);
