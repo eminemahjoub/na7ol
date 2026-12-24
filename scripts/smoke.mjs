@@ -154,5 +154,24 @@ check(
   counter.replace(/\D/g, '') === '1200' && counter.includes('+')
 );
 
+console.log('\nRedesign — contrat du Journal');
+check("en-tête type B sur la carte", $('.carte .section-head--menu') !== null);
+check('folios §03 · §04 · §08 présents', $$('.section-folio').length === 3);
+check('témoignages = 5 citations (post-it retirés)', $$('.cite').length === 5 && $$('.note').length === 0);
+check(
+  'succès contact honnête (« prête », pas « partie »)',
+  $('[data-contact-success] h3').textContent.includes('prête') &&
+    !$('[data-contact-success] h3').textContent.includes('partie')
+);
+check('mentions légales + confidentialité réelles', $$('.site-footer__legality').length === 2);
+check('hero servi en srcset WebP', ($('img[data-hero-img]').getAttribute('srcset') || '').includes('.webp'));
+check('menus desktop/mobile alignés (8 entrées)', $$('.nav__list a').length === 8 && $$('.mobile-nav__list a').length === 8);
+check('mascotte de couverture dans le DOM', Boolean($('.hero__mascot')));
+check(
+  'grain = dernière feuille chargée',
+  [...window.document.querySelectorAll('link[rel="stylesheet"]')].pop().href.includes('grain')
+);
+check('classes mortes absentes (btn--gold / section--green)', !$('.btn--gold') && !$('.section--green'));
+
 console.log(`\n${passed} réussi(s), ${failed} échec(s).`);
 process.exit(failed ? 1 : 0);
