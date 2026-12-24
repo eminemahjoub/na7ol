@@ -92,8 +92,6 @@
   --radius-none: 0;
   --radius-xs: 2px;
   --radius-s: 4px;
-  --radius-m: 12px;   /* à migrer vers --radius-none composant par composant */
-  --radius-l: 20px;   /* idem */
   --radius-pill: 999px;
 
   /* — Ombres : deux flottants réels uniquement (DESIGN_SYSTEM §4.3) — */

@@ -74,7 +74,7 @@
 }
 
 /* — Grille : irrégulière comme une page de magazine — */
-@media (min-width: 46rem) {
+@media (min-width: 48rem) {
   .notes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
