@@ -68,7 +68,7 @@ voix française.
 ## 4. Composition section par section
 
 > Chaque section reçoit un **type d'en-tête** (D2) et une **intention de mouvement** (§5).
-> Numérotation de chapitre visible : `01 → 09` (folios d'imprimeur).
+> Numérotation de chapitre visible : `02 → 09` (folios d'imprimeur).
 
 **Types d'en-tête :**
 - **A · Folio** — numéro `§ 02` + filet dans la marge, titre à gauche, chapô en colonne droite
@@ -81,14 +81,14 @@ voix française.
 | § | Section | En-tête | Composition clé |
 |---|---|---|---|
 | — | **Hero (couverture)** | *(couverture)* | Aplat noir 55 % / photo 45 % recadrée ; titre `--step-6` sur 3 lignes max, italique sur *propreté.* ; sous-titre court ; CTA primaire miel + secondaire filet ; **rail vertical des 3 chiffres** le long du bord photo ; mascotte = tampon en bas à droite (desktop **et** mobile, taille réduite) ; eyebrow = filet + caps `TUNIS — MAISON DE MÉTIER` (sans hex) |
-| 01 | La Carte | **B · Menu** | Comme un menu de restaurant : filets doubles titre/price-rule, lignes impaires en papier chaud, hover = trait miel qui file du prix vers la quantité (pas de glow radial) ; le `hex-corners` reste (signature) |
-| 02 | Avant/Après | **A · Folio** | Grille 2×2 de comparateurs avec **rail de chapô** : le lede devient une note de marge verticale sur ≥60rem ; tags Avant/Après en caps rectangulaires (pas de pilule) |
-| 03 | L'Atelier | **A · Folio** | Panneaux alternés (déjà bons) + **numéros 01/02/03 en display géant** derrière les titres ; le détail devient « encadré méthode » à filet au lieu d'une carte flottante |
-| 04 | Engagements | **C · Sombre** | Une salle noire : photo texture supprimée ou réduite à un grain ; les 4 principes en **déclarations pleine largeur**, numéro miel `01–04`, filets `--rule-light` ; un seul spot jaune : les numéros |
-| 05 | La Chronique | **C · Sombre** (continuité) | Identité « actes de théâtre » poussée : grand chiffre romain en filigrane (déjà là), contenus en colonne unique étroite, **rail latéral en filet** ; l'épinglé reste |
-| 06 | Témoignages | **D · Filet** | **Citations d'apothéose** (D4) en grille irrégulière (une large + deux étroites), guillemet `«` miel en display, attribution folio ; suppression tilt/tape/ombre |
-| 07 | FAQ | **A · Folio** (narrow) | Q en Fraunces 500 (pas de bouton « accordéon » apparent : la question *est* le composant), filet par item, `+`/`−` en angle droit, réponse en Inter |
-| 08 | Contact | **C · Sombre** | Formulaire en **colonnes de journal** : champs à filet inférieur uniquement (style rédaction), labels caps miel ; carte SVG en encadré filet ; état succès = **coup de projecteur honnête** (§7) |
+| 02 | La Carte | **B · Menu** | Comme un menu de restaurant : filets doubles titre/price-rule, lignes impaires en papier chaud, hover = trait miel qui file du prix vers la quantité (pas de glow radial) ; le `hex-corners` reste (signature) |
+| 03 | Avant/Après | **A · Folio** | Grille 2×2 de comparateurs avec **rail de chapô** : le lede devient une note de marge verticale sur ≥60rem ; tags Avant/Après en caps rectangulaires (pas de pilule) |
+| 04 | L'Atelier | **A · Folio** | Panneaux alternés (déjà bons) + **numéros 01/02/03 en display géant** derrière les titres ; le détail devient « encadré méthode » à filet au lieu d'une carte flottante |
+| 05 | Engagements | **C · Sombre** | Une salle noire : photo texture supprimée ou réduite à un grain ; les 4 principes en **déclarations pleine largeur**, numéro miel `01–04`, filets `--rule-light` ; un seul spot jaune : les numéros |
+| 06 | La Chronique | **C · Sombre** (continuité) | Identité « actes de théâtre » poussée : grand chiffre romain en filigrane (déjà là), contenus en colonne unique étroite, **rail latéral en filet** ; l'épinglé reste |
+| 07 | Témoignages | **D · Filet** | **Citations d'apothéose** (D4) en grille irrégulière (une large + deux étroites), guillemet `«` miel en display, attribution folio ; suppression tilt/tape/ombre |
+| 08 | FAQ | **A · Folio** (narrow) | Q en Fraunces 500 (pas de bouton « accordéon » apparent : la question *est* le composant), filet par item, `+`/`−` en angle droit, réponse en Inter |
+| 09 | Contact | **C · Sombre** | Formulaire en **colonnes de journal** : champs à filet inférieur uniquement (style rédaction), labels caps miel ; carte SVG en encadré filet ; état succès = **coup de projecteur honnête** (§7) |
 | — | Footer | Sombre profond | Déjà bon (logo, 3 colonnes, badges) — badges perdent la capsule : filets caps |
 | — | Devis latéral | Panneau fonctionnel | Seul élément « flottant » autorisé à l'ombre ; lignes façon **reçu d'atelier** : monospace tabulaire pour les montants |
 | — | Barre fixe / pilote | Fonctionnels | Rectangulaires, miel/noir — plus de capsules |
