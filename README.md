@@ -37,7 +37,7 @@ npm run check      # node scripts/check.mjs
 ## Structure
 
 ```
-index.html            page unique (15 sections, du hero au footer)
+index.html            page unique (9 sections, du hero au footer)
 css/                  tokens · base · layout · header · hero · carte · compare
                       · atelier · engagements · chronique · temoignages · faq
                       · contact · footer · devis · motion · grain (dernier)
