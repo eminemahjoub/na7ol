@@ -256,8 +256,8 @@
 /* — Pied : total + actions — */
 .devis__foot {
   padding: 0.9rem 1.1rem 1.1rem;
-  border-top: 1px solid var(--ink-12);
-  background: linear-gradient(180deg, rgba(242, 239, 231, 0.5), var(--paper-dim));
+  border-top: var(--rule-strong);
+  background: var(--paper-dim);
 }
 
 .devis__note {
