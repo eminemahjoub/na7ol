@@ -68,23 +68,29 @@
 }
 
 /* — Badges — */
+/* Badges : caps sans fond, séparées par un filet — plus de capsules */
 .site-footer__badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.35rem 0;
   padding-block: var(--space-s);
   border-bottom: var(--rule-light);
 }
 
 .site-footer__badges li {
-  padding: 0.45em 1em;
-  border: 1px solid rgba(249, 190, 0, 0.4);
-  border-radius: var(--radius-pill);
+  padding: 0;
+  border: 0;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold-bright);
+}
+
+.site-footer__badges li + li::before {
+  content: '·';
+  margin-inline: 0.9em;
+  color: var(--white-45);
 }
 
 /* — Mentions — */
@@ -99,9 +105,38 @@
   color: var(--white-45);
 }
 
-.site-footer__legal ul {
+/* Mentions réelles : divulgations natives, aucun lien mort (audit C2) */
+.site-footer__legalities {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.4rem;
+}
+
+.site-footer__legality summary {
+  font-size: 0.78rem;
+  color: var(--white-45);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--white-18);
+  text-underline-offset: 0.25em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.site-footer__legality summary:hover {
+  color: var(--gold-bright);
+}
+
+.site-footer__legality p {
+  margin-top: 0.7rem;
+  max-width: 36rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--white-70);
+}
+
+.site-footer__legality p a {
+  text-decoration: underline;
+  text-decoration-color: var(--white-45);
 }
 
 @media (min-width: 48rem) {
