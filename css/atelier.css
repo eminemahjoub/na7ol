@@ -19,7 +19,6 @@
   position: relative;
   border-radius: var(--radius-m);
   overflow: hidden;
-  box-shadow: var(--shadow-lift);
 }
 
 .panel__media::after {

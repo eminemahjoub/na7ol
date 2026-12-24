@@ -18,7 +18,6 @@
   overflow: hidden;
   border-radius: var(--radius-m);
   background: var(--noir-profond);
-  box-shadow: var(--shadow-soft);
   cursor: ew-resize;
   touch-action: pan-y;
   user-select: none;

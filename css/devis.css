@@ -12,7 +12,7 @@
   color: var(--ink);
   border: 1px solid rgba(23, 23, 23, 0.1);
   border-radius: var(--radius-l);
-  box-shadow: var(--shadow-lift);
+  box-shadow: var(--shadow-panel);
   overflow: hidden;
   transition:
     transform var(--dur-slow) var(--ease-out),
@@ -443,7 +443,6 @@
   background: var(--noir);
   color: var(--paper);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-lift);
   font-size: 0.8rem;
   animation: pill-in 0.5s var(--ease-out) both;
 }

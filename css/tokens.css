@@ -86,15 +86,18 @@
   --rule: 1px solid var(--ink-12);
   --rule-gold: 1px solid rgba(249, 190, 0, 0.55);
   --rule-light: 1px solid var(--white-18);
-  --radius-s: 6px;
-  --radius-m: 12px;
-  --radius-l: 20px;
+  /* Rayons du « Journal » : rien d'arrondi qui ne le mérite.
+     --radius-pill est réservé au skip-link (cas d'usage accessibilité). */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-s: 4px;
+  --radius-m: 12px;   /* à migrer vers --radius-none composant par composant */
+  --radius-l: 20px;   /* idem */
   --radius-pill: 999px;
 
-  /* — Ombres — */
-  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
-  --shadow-lift: 0 4px 12px rgba(0, 0, 0, 0.1), 0 24px 60px rgba(0, 0, 0, 0.16);
-  --shadow-devis: -8px 0 40px rgba(0, 0, 0, 0.2);
+  /* — Ombres : deux flottants réels uniquement (DESIGN_SYSTEM §4.3) — */
+  --shadow-panel: -8px 0 40px rgba(0, 0, 0, 0.2);
+  --shadow-sticky: 0 -8px 24px rgba(0, 0, 0, 0.14);
 
   /* — Mouvement — */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

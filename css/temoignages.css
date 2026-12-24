@@ -23,7 +23,6 @@
     var(--paper-warm);
   border: 1px solid rgba(23, 23, 23, 0.09);
   border-radius: 3px;
-  box-shadow: var(--shadow-soft);
   transform: rotate(var(--tilt, 0deg));
   transition:
     transform var(--dur) var(--ease-out),
@@ -32,7 +31,6 @@
 
 .note:hover {
   transform: rotate(0deg) translateY(-6px);
-  box-shadow: var(--shadow-lift);
 }
 
 /* Adhésif doré */
