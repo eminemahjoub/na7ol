@@ -172,7 +172,7 @@
 }
 
 .qty output.is-zero {
-  color: var(--ink-30);
+  color: var(--ink-50);
 }
 
 /* — Pied de carte — */

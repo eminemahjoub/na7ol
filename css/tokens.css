@@ -40,13 +40,13 @@
   --cendre: #7a5c00;
   --gold: #f9be00;
   --gold-bright: #ffd84d;
-  --gold-deep: #8f6a00;
+  --gold-deep: #8a6600;      /* 4,6:1 sur papier-dim — AA partout */
   --paper: #faf8f4;
   --paper-dim: #f2efe7;
   --paper-warm: #f7f1e3;
   --ink: #171717;
   --ink-70: rgba(23, 23, 23, 0.7);
-  --ink-50: rgba(23, 23, 23, 0.5);
+  --ink-50: rgba(23, 23, 23, 0.62); /* AA sur papier ET papier-dim (4,9:1) */
   --ink-30: rgba(23, 23, 23, 0.3);
   --ink-12: rgba(23, 23, 23, 0.12);
   --white-90: rgba(250, 248, 244, 0.9);
