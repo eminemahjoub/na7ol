@@ -51,10 +51,8 @@
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  outline: none;
   background: #fff;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(249, 190, 0, 0.18);
+  border-color: var(--gold-deep);
 }
 
 .field.is-invalid input {
@@ -90,7 +88,6 @@
 .field--light textarea:focus {
   background: rgba(250, 248, 244, 0.14);
   border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(249, 190, 0, 0.22);
 }
 
 .contact__row {

@@ -158,6 +158,6 @@
 
 /* Le cadre porte le focus autant que la poignée */
 .compare__frame:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }

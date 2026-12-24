@@ -99,6 +99,10 @@
   --shadow-panel: -8px 0 40px rgba(0, 0, 0, 0.2);
   --shadow-sticky: 0 -8px 24px rgba(0, 0, 0, 0.14);
 
+  /* — Focus adaptatif (WCAG 1.4.11 / 2.2) : ≥3:1 sur chaque surface — */
+  --focus: #8f6a00;       /* sur papier : 4,7:1 */
+  --focus-dark: #ffd84d;  /* sur noir   : 13:1  */
+
   /* — Mouvement — */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
