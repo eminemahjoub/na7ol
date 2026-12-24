@@ -60,6 +60,21 @@ html.js .honeycomb-rule.is-revealed {
   transform: scaleX(1);
 }
 
+/* — Avant/Après : révélation en volet (intention « se découvrir ») — */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .compare[data-reveal] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--dur) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js .compare[data-reveal].is-revealed {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 /* — L'image du hero respire légèrement — */
 @media (prefers-reduced-motion: no-preference) {
   html.js .hero__media img {
