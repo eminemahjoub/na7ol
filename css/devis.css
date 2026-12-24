@@ -76,9 +76,8 @@
 }
 
 .devis__toggle {
-  width: 2.1rem;
-  height: 2.75rem;
   width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
   border: 1px solid var(--white-45);
