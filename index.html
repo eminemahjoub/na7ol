@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="keywords" content="nettoyage professionnel Tunis, nettoyage canapé à domicile, prix nettoyage matelas Tunis, nettoyage après travaux Tunis, nettoyage voiture Tunis, nettoyage bureaux Tunis, l'atelier de la propreté">
   <title>Bee Clean — L'atelier de la propreté · Nettoyage professionnel à Tunis</title>
   <meta name="description" content="Bee Clean, l'atelier de la propreté à Tunis : nettoyage de canapé et matelas à domicile, nettoyage professionnel de bureaux, nettoyage après travaux, intérieur de voiture. Prix affichés, devis ferme, réponse en 24 h.">
   <link rel="canonical" href="https://beeclean.tn/">
@@ -55,6 +54,7 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/devis.css">
   <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/grain.css">
 
   <noscript>
     <style>
@@ -199,6 +199,7 @@
           <li><a href="#atelier">L'atelier</a></li>
           <li><a href="#engagements">Engagements</a></li>
           <li><a href="#chronique">Méthode</a></li>
+          <li><a href="#temoignages">Témoignages</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -206,7 +207,7 @@
 
       <div class="site-header__actions">
         <a class="header-phone" href="tel:+21698412507">+216&nbsp;98&nbsp;412&nbsp;507</a>
-        <button class="btn btn--gold btn--small header-devis" type="button" data-open-devis>
+        <button class="btn btn--primary btn--small header-devis" type="button" data-open-devis>
           Composer mon devis
         </button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>
@@ -228,7 +229,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="mobile-nav__foot">
-        <a class="btn btn--gold" href="tel:+21698412507">+216 98 412 507</a>
+        <a class="btn btn--primary" href="tel:+21698412507">+216 98 412 507</a>
         <p>Réponse sous 24 h — 7 j/7</p>
       </div>
     </div>
@@ -239,26 +240,30 @@
     <!-- 1 · HERO -->
     <section class="hero" id="accueil" aria-label="Bee Clean, l'atelier de la propreté">
       <div class="hero__media">
-        <img src="assets/img/hero.jpg" alt="Appartement baigné de lumière, impeccable après une intervention Bee Clean"
+        <img src="assets/img/hero.jpg"
+             srcset="assets/img/hero-1100.webp 1100w, assets/img/hero-1600.webp 1600w, assets/img/hero.jpg 2336w"
+             sizes="(min-width: 60rem) 42vw, 100vw"
+             alt="Appartement baigné de lumière, impeccable après une intervention Bee Clean"
              fetchpriority="high" width="2336" height="1752" data-hero-img>
         <div class="hero__veil" aria-hidden="true"></div>
       </div>
 
       <div class="container hero__inner">
-        <p class="hero__eyebrow">
-          <span class="hero__eyebrow-hex" aria-hidden="true"></span>
-          Tunis — L'atelier, maison de métier
-        </p>
+        <div class="hero__copy">
+          <p class="hero__eyebrow">
+            Tunis — maison de métier
+          </p>
 
-        <h1 class="hero__title">
-          L'atelier de la <em>propreté.</em>
-        </h1>
+          <h1 class="hero__title">
+            L'atelier de la <em>propreté.</em>
+          </h1>
 
-        <p class="hero__sub">Des espaces impeccables, sans effort — à Tunis.</p>
+          <p class="hero__sub">Des espaces impeccables, sans effort — à Tunis.</p>
 
-        <div class="hero__ctas">
-          <button class="btn btn--gold" type="button" data-open-devis>Composer mon devis</button>
-          <a class="btn btn--light" href="#atelier">Découvrir l'atelier</a>
+          <div class="hero__ctas">
+            <button class="btn btn--primary" type="button" data-open-devis>Composer mon devis</button>
+            <a class="btn btn--outline-light" href="#atelier">Découvrir l'atelier</a>
+          </div>
         </div>
 
         <dl class="hero__theatre" aria-label="L'atelier en chiffres">
@@ -293,7 +298,7 @@
     <!-- 2 · LA CARTE DES PRESTATIONS -->
     <section class="section section--paper carte" id="carte" data-carte aria-labelledby="carte-title">
       <div class="container">
-        <header class="section-head section-head--center">
+        <header class="section-head section-head--menu">
           <p class="kicker">La carte des prestations</p>
           <h2 class="section-title" id="carte-title">Le menu de <em>l'atelier.</em></h2>
           <p class="section-lede">
@@ -456,7 +461,7 @@
             sont confirmées lors de la visite — jamais après l'intervention.
             Bureaux, contrats et après-travaux : <a href="#atelier">sur devis</a>.
           </p>
-          <button class="btn btn--green" type="button" data-open-devis>Voir mon devis</button>
+          <button class="btn btn--noir" type="button" data-open-devis>Voir mon devis</button>
         </div>
       </div>
     </section>
@@ -464,7 +469,8 @@
     <!-- 3 · AVANT / APRÈS -->
     <section class="section section--dim preuves" id="preuves" aria-labelledby="preuves-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head section-head--folio">
+          <span class="section-folio" aria-hidden="true">§ 03</span>
           <p class="kicker">Avant / Après</p>
           <h2 class="section-title" id="preuves-title">La preuve, pas <em>la promesse.</em></h2>
           <p class="section-lede">
@@ -558,7 +564,8 @@
     <!-- 4 · L'ATELIER (services sur devis) -->
     <section class="section section--paper atelier" id="atelier" aria-labelledby="atelier-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head section-head--folio">
+          <span class="section-folio" aria-hidden="true">§ 04</span>
           <p class="kicker">L'atelier — services sur devis</p>
           <h2 class="section-title" id="atelier-title">Trois univers, un seul niveau <em>d'exigence.</em></h2>
           <p class="section-lede">
@@ -574,9 +581,9 @@
               <img src="assets/img/atelier-residentiel.jpg" width="1280" height="1280"
                    alt="Gants ambrés et brosse douce sur le tissu d'un fauteuil — nettoyage résidentiel"
                    loading="lazy" decoding="async">
-              <span class="panel__index" aria-hidden="true">01</span>
             </div>
             <div class="panel__body">
+              <span class="panel__index" aria-hidden="true">01</span>
               <p class="panel__kicker">Résidentiel</p>
               <h3>Votre maison, comme au premier jour.</h3>
               <p class="panel__intro">
@@ -601,9 +608,9 @@
               <img src="assets/img/atelier-bureaux.jpg" width="512" height="512"
                    alt="Uniforme vert forêt et chariot de matériel dans un bureau baigné de lumière — nettoyage de bureaux"
                    loading="lazy" decoding="async">
-              <span class="panel__index" aria-hidden="true">02</span>
             </div>
             <div class="panel__body">
+              <span class="panel__index" aria-hidden="true">02</span>
               <p class="panel__kicker">Bureaux &amp; commerces</p>
               <h3>Vos locaux ouverts, rien à déplacer.</h3>
               <p class="panel__intro">
@@ -628,9 +635,9 @@
               <img src="assets/img/atelier-chantier.webp" width="770" height="429"
                    alt="Aspirateur industriel sur un sol neuf après rénovation — nettoyage après travaux"
                    loading="lazy" decoding="async">
-              <span class="panel__index" aria-hidden="true">03</span>
             </div>
             <div class="panel__body">
+              <span class="panel__index" aria-hidden="true">03</span>
               <p class="panel__kicker">Après travaux · fin de chantier</p>
               <h3>Le chantier fini. La poussière aussi.</h3>
               <p class="panel__intro">
@@ -657,7 +664,7 @@
             local artisanal, événement : l'atelier écoute et chiffre. Dites-nous
             tout dans un message.
           </p>
-          <button class="btn btn--green" type="button" data-service="Demande particulière">
+          <button class="btn btn--noir" type="button" data-service="Demande particulière">
             Écrire à l'atelier
           </button>
         </div>
@@ -665,9 +672,7 @@
     </section>
 
     <!-- 5 · NOS ENGAGEMENTS -->
-    <section class="section section--green engagements" id="engagements" aria-labelledby="engagements-title">
-      <img class="engagements__texture" src="assets/img/macro-vapeur.jpg" width="672" height="384"
-           alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <section class="section section--noir engagements" id="engagements" aria-labelledby="engagements-title">
       <div class="container">
         <header class="section-head">
           <p class="kicker">Nos engagements</p>
@@ -729,7 +734,7 @@
     </section>
 
     <!-- 6 · LA CHRONIQUE (comment ça marche) -->
-    <section class="chronique" id="chronique" data-chronique aria-labelledby="chronique-title">
+    <section class="section section--noir chronique" id="chronique" data-chronique aria-labelledby="chronique-title">
       <div class="chronique__pin" data-chronique-pin>
         <div class="container chronique__stage">
           <header class="section-head chronique__head">
@@ -798,7 +803,7 @@
     <!-- 7 · TÉMOIGNAGES -->
     <section class="section section--paper temoignages" id="temoignages" aria-labelledby="temoignages-title">
       <div class="container">
-        <header class="section-head section-head--center">
+        <header class="section-head section-head--rule">
           <p class="kicker">Témoignages</p>
           <h2 class="section-title" id="temoignages-title">Ce que disent <em>les maisons.</em></h2>
           <p class="section-lede">
@@ -806,74 +811,70 @@
           </p>
         </header>
 
-        <ul class="notes">
-          <li class="note" data-reveal style="--tilt: -1.6deg">
-            <span class="note__tape" aria-hidden="true"></span>
+        <div class="notes">
+          <figure class="cite" data-reveal>
             <blockquote>
-              <p>« Ils ont fait disparaître trois ans de café sur mon canapé.
-              En une après-midi, comme ça. »</p>
+              <p>Ils ont fait disparaître trois ans de café sur mon canapé.
+              En une après-midi, comme ça.</p>
             </blockquote>
-            <footer>
+            <figcaption>
               <cite>Sonia</cite>
               <span>Lac 2</span>
-            </footer>
-          </li>
+            </figcaption>
+          </figure>
 
-          <li class="note" data-reveal style="--tilt: 1.2deg">
-            <span class="note__tape" aria-hidden="true"></span>
+          <figure class="cite" data-reveal>
             <blockquote>
-              <p>« Ponctuels, discrets. Mon bureau était prêt avant l'ouverture —
-              personne n'a rien vu passer. »</p>
+              <p>Ponctuels, discrets. Mon bureau était prêt avant l'ouverture —
+              personne n'a rien vu passer.</p>
             </blockquote>
-            <footer>
+            <figcaption>
               <cite>Karim</cite>
               <span>Les Berges du Lac</span>
-            </footer>
-          </li>
+            </figcaption>
+          </figure>
 
-          <li class="note" data-reveal style="--tilt: -0.8deg">
-            <span class="note__tape" aria-hidden="true"></span>
+          <figure class="cite" data-reveal>
             <blockquote>
-              <p>« Matelas comme au premier jour. Les enfants dorment enfin propre,
-              et l'odeur est partie. »</p>
+              <p>Matelas comme au premier jour. Les enfants dorment enfin propre,
+              et l'odeur est partie.</p>
             </blockquote>
-            <footer>
+            <figcaption>
               <cite>Rym</cite>
               <span>Ennasr 2</span>
-            </footer>
-          </li>
+            </figcaption>
+          </figure>
 
-          <li class="note" data-reveal style="--tilt: 1.8deg">
-            <span class="note__tape" aria-hidden="true"></span>
+          <figure class="cite" data-reveal>
             <blockquote>
-              <p>« Fin de chantier impeccable, livré une journée avant la date.
-              La poussière avait disparu de partout. »</p>
+              <p>Fin de chantier impeccable, livré une journée avant la date.
+              La poussière avait disparu de partout.</p>
             </blockquote>
-            <footer>
+            <figcaption>
               <cite>Mehdi</cite>
               <span>Mutuelleville</span>
-            </footer>
-          </li>
+            </figcaption>
+          </figure>
 
-          <li class="note" data-reveal style="--tilt: -1.2deg">
-            <span class="note__tape" aria-hidden="true"></span>
+          <figure class="cite" data-reveal>
             <blockquote>
-              <p>« Même équipe à chaque visite. On reconnaît les visages, les gestes —
-              ça change tout. »</p>
+              <p>Même équipe à chaque visite. On reconnaît les visages, les gestes —
+              ça change tout.</p>
             </blockquote>
-            <footer>
+            <figcaption>
               <cite>Amel</cite>
               <span>Ain Zaghouan</span>
-            </footer>
-          </li>
-        </ul>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- 8 · FAQ -->
     <section class="section section--dim faq" id="faq" aria-labelledby="faq-title">
       <div class="container container--narrow">
-        <header class="section-head section-head--center">
+        <header class="section-head section-head--folio">
+          <span class="section-folio" aria-hidden="true">§ 08</span>
           <p class="kicker">Questions</p>
           <h2 class="section-title" id="faq-title">Tout est <em>écrit noir sur blanc.</em></h2>
         </header>
@@ -1036,7 +1037,7 @@
     </div>
 
     <!-- 9 · CONTACT / CTA FINAL -->
-    <section class="section section--green contact" id="contact" aria-labelledby="contact-title">
+    <section class="section section--noir contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <header class="section-head">
           <p class="kicker">Contact</p>
@@ -1101,9 +1102,8 @@
             </label>
 
             <div class="contact__submit">
-              <button class="btn btn--gold" type="submit">Envoyer ma demande</button>
+              <button class="btn btn--primary" type="submit">Envoyer ma demande</button>
               <p class="contact__promise">
-                <span class="contact__promise-hex" aria-hidden="true"></span>
                 Réponse sous 24 h — 7 j/7
               </p>
             </div>
@@ -1115,14 +1115,15 @@
 
           <div class="contact__side" data-contact-success hidden>
             <p class="contact__success-mark" aria-hidden="true">✓</p>
-            <h3 tabindex="-1">Votre demande est partie.</h3>
+            <h3 tabindex="-1">Votre demande est prête.</h3>
             <p>
-              Un membre de l'atelier vous rappelle sous 24 h. Et si c'est urgent —
-              le WhatsApp est ouvert maintenant.
+              Rien n'est encore parti : le message est déjà écrit. Envoyez-le sur
+              WhatsApp — l'atelier vous répond sous 24 h, 7 j/7.
             </p>
             <a class="btn btn--whatsapp" data-contact-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
-              Continuer sur WhatsApp
+              Envoyer sur WhatsApp
             </a>
+            <a class="btn btn--outline-light" href="tel:+21698412507">Appeler l'atelier</a>
           </div>
 
           <!-- Voies directes + carte -->
@@ -1190,7 +1191,6 @@
       </div>
     </section>
 
-    <!-- SECTIONS -->
   </main>
 
   <footer class="site-footer">
@@ -1234,10 +1234,25 @@
 
       <div class="site-footer__legal">
         <p>© 2026 Bee Clean — Tunis. Tous droits réservés.</p>
-        <ul>
-          <li><a href="#contact">Mentions légales</a></li>
-          <li><a href="#contact">Confidentialité</a></li>
-        </ul>
+        <div class="site-footer__legalities">
+          <details class="site-footer__legality">
+            <summary>Mentions légales</summary>
+            <p>
+              Éditeur : Bee Clean — L'atelier de la propreté, Tunis et Grand Tunis.
+              Contact : <a href="mailto:atelier@beeclean.tn">atelier@beeclean.tn</a> ·
+              <a href="tel:+21698412507">+216 98 412 507</a>.
+              Directeur de publication : l'atelier Bee Clean.
+            </p>
+          </details>
+          <details class="site-footer__legality">
+            <summary>Confidentialité</summary>
+            <p>
+              Ce site ne dépose aucun cookie et ne collecte aucune donnée :
+              les formulaires préparent un message envoyé directement à l'atelier
+              (WhatsApp, téléphone ou email). Rien n'est stocké, rien n'est revendu.
+            </p>
+          </details>
+        </div>
       </div>
     </div>
   </footer>
@@ -1286,7 +1301,7 @@
           <a class="btn btn--whatsapp" data-devis-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
             Envoyer sur WhatsApp
           </a>
-          <button class="btn btn--ghost" type="button" data-devis-callback>Être rappelé sous 24h</button>
+          <button class="btn btn--outline" type="button" data-devis-callback>Être rappelé sous 24h</button>
         </div>
       </div>
     </div>
@@ -1304,12 +1319,12 @@
           <span>Téléphone</span>
           <input type="tel" name="telephone" autocomplete="tel" required placeholder="+216 …">
         </label>
-        <button class="btn btn--gold btn--block" type="submit">Être rappelé sous 24h</button>
+        <button class="btn btn--primary btn--block" type="submit">Être rappelé sous 24h</button>
       </form>
       <div class="devis__success" data-devis-callback-success hidden>
         <p class="devis__success-mark" aria-hidden="true">✓</p>
         <p><strong>C'est noté.</strong><br>Un membre de l'atelier vous appelle sous 24 h.</p>
-        <button class="btn btn--ghost btn--block" type="button" data-devis-back>Retour au devis</button>
+        <button class="btn btn--outline btn--block" type="button" data-devis-back>Retour au devis</button>
       </div>
     </div>
   </aside>

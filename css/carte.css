@@ -3,9 +3,7 @@
    ========================================================= */
 
 .carte {
-  background:
-    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(249, 190, 0, 0.07), transparent 70%),
-    var(--paper);
+  background: var(--paper);
 }
 
 .carte .section-head {
@@ -21,7 +19,7 @@
 .carte__list {
   display: grid;
   grid-template-columns: 1fr;
-  border-top: var(--rule);
+  border-top: var(--rule-strong);
 }
 
 .carte__item {
@@ -33,17 +31,33 @@
     'qty  qty';
   align-items: baseline;
   gap: 0.65rem 1.5rem;
-  padding: clamp(1.1rem, 2.5vw, 1.6rem) 0.15rem;
-  border-bottom: var(--rule);
-  transition: background-color var(--dur-fast) var(--ease-out);
+  padding: clamp(1.1rem, 2.5vw, 1.6rem) 1.8rem clamp(1.1rem, 2.5vw, 1.6rem) 0.15rem;
+  border-bottom: var(--rule-strong);
+  /* Filet miel qui se dessine sous la ligne (DESIGN_SYSTEM §5.3) */
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-repeat: no-repeat;
+  background-position: left calc(100% - 1px);
+  background-size: 0% 2px;
+  transition:
+    background-size var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
-.carte__item:hover {
-  background: linear-gradient(90deg, rgba(249, 190, 0, 0.06), transparent 70%);
+.carte__item:hover,
+.carte__item:focus-within {
+  background-size: 100% 2px;
 }
 
 .carte__item.is-active {
-  background: linear-gradient(90deg, rgba(249, 190, 0, 0.1), transparent 75%);
+  background-color: var(--paper-warm);
+  background-size: 100% 2px;
+}
+
+/* Zebra du menu en une colonne (mobile) */
+@media (max-width: 59.99rem) {
+  .carte__item:nth-child(even) {
+    background-color: var(--paper-warm);
+  }
 }
 
 .carte__head {
@@ -52,7 +66,7 @@
 
 .carte__name {
   font-size: var(--step-1);
-  font-weight: 560;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
@@ -74,7 +88,7 @@
 .carte__amount {
   font-family: var(--serif);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 580;
+  font-weight: 500;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
@@ -109,49 +123,47 @@
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
-  padding: 0.25rem;
-  border: var(--rule);
-  border-radius: var(--radius-pill);
+  padding: 0.15rem;
+  border: var(--rule-strong);
+  border-radius: var(--radius-xs);
   background: rgba(255, 255, 255, 0.65);
   transition:
     border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .carte__item.is-active .qty {
   border-color: rgba(249, 190, 0, 0.7);
   background: #fff;
-  box-shadow: 0 6px 18px rgba(249, 190, 0, 0.18);
 }
 
+/* Cibles tactiles : 44 × 44 px minimum (WCAG 2.2) */
 .qty button {
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  font-size: 1.05rem;
+  border-radius: var(--radius-xs);
+  font-size: 1.15rem;
   line-height: 1;
   color: var(--ink-70);
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+    color var(--dur-fast) var(--ease-out);
 }
 
 .qty button:hover {
-  background: var(--green);
+  background: var(--noir);
   color: var(--paper);
-  transform: scale(1.06);
 }
 
 .qty button:active {
-  transform: scale(0.94);
+  background: var(--noir-profond);
+  color: var(--gold-bright);
 }
 
 .qty output {
-  min-width: 1.6rem;
+  min-width: 2rem;
   text-align: center;
   font-family: var(--serif);
   font-size: 1.15rem;
@@ -160,7 +172,7 @@
 }
 
 .qty output.is-zero {
-  color: var(--ink-30);
+  color: var(--ink-50);
 }
 
 /* — Pied de carte — */
@@ -183,7 +195,7 @@
 }
 
 .carte__footnote a {
-  color: var(--green-soft);
+  color: var(--cendre);
 }
 
 /* — Grand écran : deux colonnes — */
@@ -200,7 +212,7 @@
 
   .carte__item:nth-child(1),
   .carte__item:nth-child(2) {
-    border-top: var(--rule);
+    border-top: var(--rule-strong);
   }
 
   .carte__foot {
@@ -235,10 +247,4 @@
   content: '✓';
   opacity: 0.9;
   transform: none;
-}
-
-@media (min-width: 60rem) {
-  .carte__item {
-    padding-right: 1.8rem;
-  }
 }

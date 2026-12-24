@@ -26,8 +26,8 @@
   background: var(--paper-dim);
 }
 
-.section--green {
-  background: var(--green);
+.section--noir {
+  background: var(--noir);
   color: var(--paper);
 }
 
@@ -35,11 +35,6 @@
 .section-head {
   max-width: 46rem;
   margin-bottom: var(--space-l);
-}
-
-.section-head--center {
-  margin-inline: auto;
-  text-align: center;
 }
 
 .kicker {
@@ -53,7 +48,7 @@
   color: var(--gold-deep);
 }
 
-.section--green .kicker {
+.section--noir .kicker {
   color: var(--gold-bright);
 }
 
@@ -73,11 +68,11 @@
 
 .section-title em {
   font-style: italic;
-  font-weight: 480;
+  font-weight: 500;
   color: var(--gold-deep);
 }
 
-.section--green .section-title em {
+.section--noir .section-title em {
   color: var(--gold-bright);
 }
 
@@ -89,12 +84,89 @@
   max-width: 40rem;
 }
 
-.section-head--center .section-lede {
-  margin-inline: auto;
+.section--noir .section-lede {
+  color: var(--white-70);
 }
 
-.section--green .section-lede {
-  color: var(--white-70);
+/* — Types d'en-tête de section (DESIGN_SYSTEM §5.2) —
+   A · Folio · B · Menu · C · Sombre (défaut sur .section--noir) · D · Filet */
+
+.section-folio {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-50);
+  font-variant-numeric: tabular-nums;
+}
+
+.section--noir .section-folio {
+  color: var(--white-45);
+}
+
+/* A · Folio : titre | chapô en deux colonnes */
+@media (min-width: 60rem) {
+  .section-head--folio {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--space-l);
+    align-items: start;
+  }
+
+  .section-head--folio .section-folio,
+  .section-head--folio .kicker {
+    grid-column: 1 / -1;
+  }
+
+  .section-head--folio .section-title {
+    grid-column: 1;
+  }
+
+  /* Chapô traité en note de marge : filet vertical + retrait */
+  .section-head--folio .section-lede {
+    grid-column: 2;
+    margin-top: var(--space-xs);
+    border-left: var(--rule);
+    padding-left: var(--space-s);
+    font-size: var(--step-0);
+    color: var(--ink-70);
+  }
+}
+
+/* Rail de folio en marge (que si la marge existe réellement) */
+@media (min-width: 88rem) {
+  .section-head--folio {
+    position: relative;
+  }
+
+  .section-head--folio .section-folio {
+    position: absolute;
+    top: 0;
+    left: -5rem;
+    margin-bottom: 0;
+  }
+}
+
+/* B · Menu : filets doubles autour du titre */
+.section-head--menu {
+  margin-inline: auto;
+  text-align: center;
+  max-width: 46rem;
+}
+
+.section-head--menu .section-title {
+  margin-top: var(--space-s);
+  padding-block: var(--space-s);
+  border-top: var(--rule-strong);
+  border-bottom: var(--rule-strong);
+}
+
+/* D · Filet : titre nu souligné */
+.section-head--rule .section-title {
+  padding-bottom: var(--space-s);
+  border-bottom: var(--rule);
 }
 
 /* — Séparateur alvéolaire — */
@@ -141,11 +213,11 @@
   justify-content: center;
   gap: 0.55em;
   padding: 0.95em 1.7em;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   border: 1px solid transparent;
   font-family: var(--sans);
   font-size: var(--step--1);
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-decoration: none;
   text-align: center;
@@ -154,72 +226,62 @@
     transform var(--dur-fast) var(--ease-out),
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) var(--ease-out);
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .btn:active {
   transform: translateY(0);
 }
 
-.btn--gold {
+.btn--primary {
   background: var(--gold);
-  color: var(--green-deep);
-  box-shadow: 0 10px 24px rgba(249, 190, 0, 0.28);
+  color: var(--noir-profond);
 }
 
-.btn--gold:hover {
+.btn--primary:hover {
   background: var(--gold-bright);
-  box-shadow: 0 14px 30px rgba(249, 190, 0, 0.36);
 }
 
-.btn--green {
-  background: var(--green);
+.btn--noir {
+  background: var(--noir);
   color: var(--paper);
 }
 
-.btn--green:hover {
-  background: var(--green-soft);
+.btn--noir:hover {
+  background: var(--cendre);
 }
 
 .btn--whatsapp {
   background: var(--whatsapp);
   color: #062b16;
-  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.25);
 }
 
 .btn--whatsapp:hover {
   background: #3ce07a;
 }
 
-.btn--ghost {
+.btn--outline {
   background: transparent;
   border-color: var(--ink-30);
   color: var(--ink);
 }
 
-.btn--ghost:hover {
-  border-color: var(--green);
+.btn--outline:hover {
+  border-color: var(--noir);
   background: rgba(0, 0, 0, 0.05);
 }
 
-.section--green .btn--ghost,
-.devis .btn--ghost {
-  border-color: var(--ink-30);
-  color: var(--ink);
-}
-
-.btn--light {
+.btn--outline-light {
   background: transparent;
   border-color: var(--white-45);
   color: var(--paper);
 }
 
-.btn--light:hover {
+.btn--outline-light:hover {
   background: var(--white-18);
   border-color: var(--paper);
 }
@@ -243,7 +305,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--green);
+  color: var(--noir);
 }
 
 .arrow-link::after {

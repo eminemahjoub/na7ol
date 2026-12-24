@@ -16,9 +16,9 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: var(--radius-m);
-  background: var(--green-deep);
-  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-none);
+  border: var(--rule);
+  background: var(--noir-profond);
   cursor: ew-resize;
   touch-action: pan-y;
   user-select: none;
@@ -55,25 +55,23 @@
   position: absolute;
   top: 0.9rem;
   padding: 0.4em 0.95em;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   font-size: 0.7rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .compare__tag--before {
   left: 0.9rem;
-  background: rgba(11, 11, 11, 0.72);
+  background: rgba(11, 11, 11, 0.88);
   color: var(--paper);
 }
 
 .compare__tag--after {
   right: 0.9rem;
-  background: rgba(249, 190, 0, 0.92);
-  color: var(--green-deep);
+  background: var(--gold);
+  color: var(--noir-profond);
 }
 
 /* — Poignée — */
@@ -96,13 +94,13 @@
   place-items: center;
   width: 2.6rem;
   height: 2.6rem;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   background: var(--paper);
-  color: var(--green);
+  color: var(--noir);
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  box-shadow: 0 6px 18px rgba(11, 11, 11, 0.35);
+  border: 1px solid rgba(11, 11, 11, 0.3);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
@@ -151,7 +149,7 @@
   font-size: 1.2em;
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 60rem) {
   .preuves__grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -159,6 +157,6 @@
 
 /* Le cadre porte le focus autant que la poignée */
 .compare__frame:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }

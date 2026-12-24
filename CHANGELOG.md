@@ -2,6 +2,51 @@
 
 Toutes les notables évolutions du site, format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [2.0.0] — 2026-12-22
+
+Redesign complet « Le Journal de la Miel » (8 phases, direction dans
+`DESIGN_DIRECTION.md`, système dans `DESIGN_SYSTEM.md`, rapport dans
+`IMPLEMENTATION_REPORT.md`).
+
+### Changé
+- **Héros « planche de coupée »** : photo à 58 % avec filet doré sur la coupe,
+  panneau de texte calibré, mascotte en tampon, bandeau théâtral à 25 % de la hauteur
+- **En-têtes typés** (folio / menu / règle / noir) + folios §01–§08 sur les sections
+- **La Carte réécrite** : menu imprimé, zébrure, filet d'or qui se dessine,
+  prix « à la place », angles vifs
+- **Témoignages réécrits** : citations éditoriales (`<figure>/<blockquote>/<cite>`),
+  guillemet doré débordant, corselet `— Sonia · Lac 2` — les post-it sont retirés
+- **Chronique** en salle sombre, compteurs en or, filets blancs
+- **Contact** en salle sombre : champs soulignés, succès **honnête**
+  (« Votre demande est prête. » + WhatsApp/tel) — la fausse promesse « nous arrivons » disparaît
+- **FAQ** : filets 2 px, `+ / −` à angle droit, ouverture sans rebond
+- **Palette systématisée** : l'or ne reste que sur composants sanctionnés (kicker,
+  filet d'abeille, hexones ≤ 3 systèmes) ; `--cendre` remplace l'or « décoratif »
+- **Typo** : 400/500/600/700 uniquement, italique rare, chiffres tabulaires partout
+- **Rayons** : none / 2 px / 4 px (le pilule ne survit qu'au skip-link) ;
+  **ombres** : 2 jetons seulement ; **zéro** `backdrop-filter`
+- **Focus** adaptatif : `#8f6a00` sur clair, `#ffd84d` sur noir ; cibles ≥ 44 px
+- **Points de rupture** consolidés : 34 · 48 · 60 · 75 + 2 exceptions documentées
+- **Footer** : badges sans boîte, mentions légales **réelles** (éditeur, email,
+  téléphone) + confidentialité exacte — les liens `#` morts disparaissent
+- `nav.js` : le menu mobile suit désormais le menu desktop (Témoignages dedans)
+
+### Ajouté
+- `css/grain.css` (18ᵉ, dernier) : grain de papier 5 %, désactivable en
+  `prefers-reduced-data`
+- `css/motion.css` : « Registre des gestes » — un geste propre par section,
+  réduit `transform` au strict nécessaire
+- 10 assertions « contrat du redesign » dans `scripts/smoke.mjs` (32 au total)
+- Livrables : `WEBSITE_AUDIT.md`, `COMPETITOR_RESEARCH.md`, `DESIGN_DIRECTION.md`,
+  `DESIGN_SYSTEM.md`, `REDESIGN_PLAN.md`, `IMPLEMENTATION_REPORT.md`,
+  `QUALITY_ASSURANCE.md`
+
+### Perf
+- Hero en `srcset` WebP : **485 KB → 57 KB** (mobile) / **110 KB** (desktop),
+  `sizes` aligné sur la coupe à 60 rem
+- Suppression du méta `keywords` (sans effet SEO) et des CSS mortes
+  (rayons m/l, classes green, glow, hex-corner)
+
 ## [1.1.0] — 2026-12-22
 
 ### Changé

@@ -6,20 +6,7 @@
   overflow: clip;
 }
 
-/* Texture macro en filigrane */
-.engagements__texture {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.16;
-  mix-blend-mode: luminosity;
-  mask-image: linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
-  -webkit-mask-image: linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
-  pointer-events: none;
-}
-
+/* Salle noire : aucune texture — un seul spot, les numéros */
 .engagements .container {
   position: relative;
 }
@@ -43,14 +30,14 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: clamp(2.4rem, 5vw, 3.6rem);
-  font-weight: 380;
+  font-weight: 400;
   line-height: 0.9;
   color: var(--gold);
 }
 
 .engagements__text h3 {
   font-size: var(--step-2);
-  font-weight: 540;
+  font-weight: 500;
 }
 
 .engagements__text p {
@@ -59,9 +46,21 @@
   color: var(--white-70);
 }
 
-@media (min-width: 60rem) {
-  .engagements__list {
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(3rem, 6vw, 5rem);
+/* Déclarations pleine largeur : on écrit en grand (jamais 2 colonnes) */
+
+/* — Mouvement : les déclarations s'affirment, les numéros claquent — */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .engagements__item[data-reveal] {
+    transition-duration: 0.5s;
+  }
+
+  html.js .engagements__item[data-reveal] .engagements__num {
+    transform: scale(1.04);
+    transition: transform 0.5s var(--ease-out);
+    transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+  }
+
+  html.js .engagements__item[data-reveal].is-revealed .engagements__num {
+    transform: scale(1);
   }
 }

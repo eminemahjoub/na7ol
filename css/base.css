@@ -69,7 +69,7 @@ h2,
 h3,
 h4 {
   font-family: var(--serif);
-  font-weight: 560;
+  font-weight: 500;
   line-height: var(--leading-snug);
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -99,18 +99,30 @@ ol {
 }
 
 strong {
-  font-weight: 620;
+  font-weight: 600;
 }
 
 ::selection {
   background: var(--gold);
-  color: var(--green-deep);
+  color: var(--noir-profond);
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* Sur les salles noires, l'anneau passe en miel clair (13:1) */
+.hero,
+.section--noir,
+.site-footer,
+.mobile-nav,
+.sticky-bar,
+.devis-pill,
+.skip-link,
+.site-header:not(.is-solid) {
+  --focus: var(--focus-dark);
 }
 
 .sr-only {
@@ -130,7 +142,7 @@ strong {
   left: 0.75rem;
   z-index: 100;
   padding: 0.7em 1.2em;
-  background: var(--green);
+  background: var(--noir);
   color: var(--paper);
   border-radius: var(--radius-pill);
   font-size: var(--step--1);

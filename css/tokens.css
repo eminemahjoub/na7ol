@@ -35,19 +35,18 @@
 
 :root {
   /* — Couleurs : la peau de l'abeille — */
-  --green: #161616;
-  --green-deep: #0b0b0b;
-  --green-soft: #7a5c00;
-  --green-mist: #f1eee4;
+  --noir: #161616;
+  --noir-profond: #0b0b0b;
+  --cendre: #7a5c00;
   --gold: #f9be00;
   --gold-bright: #ffd84d;
-  --gold-deep: #8f6a00;
+  --gold-deep: #8a6600;      /* 4,6:1 sur papier-dim — AA partout */
   --paper: #faf8f4;
   --paper-dim: #f2efe7;
   --paper-warm: #f7f1e3;
   --ink: #171717;
   --ink-70: rgba(23, 23, 23, 0.7);
-  --ink-50: rgba(23, 23, 23, 0.5);
+  --ink-50: rgba(23, 23, 23, 0.62); /* AA sur papier ET papier-dim (4,9:1) */
   --ink-30: rgba(23, 23, 23, 0.3);
   --ink-12: rgba(23, 23, 23, 0.12);
   --white-90: rgba(250, 248, 244, 0.9);
@@ -87,15 +86,21 @@
   --rule: 1px solid var(--ink-12);
   --rule-gold: 1px solid rgba(249, 190, 0, 0.55);
   --rule-light: 1px solid var(--white-18);
-  --radius-s: 6px;
-  --radius-m: 12px;
-  --radius-l: 20px;
+  --rule-strong: 1px solid var(--ink-30);
+  /* Rayons du « Journal » : rien d'arrondi qui ne le mérite.
+     --radius-pill est réservé au skip-link (cas d'usage accessibilité). */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-s: 4px;
   --radius-pill: 999px;
 
-  /* — Ombres — */
-  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
-  --shadow-lift: 0 4px 12px rgba(0, 0, 0, 0.1), 0 24px 60px rgba(0, 0, 0, 0.16);
-  --shadow-devis: -8px 0 40px rgba(0, 0, 0, 0.2);
+  /* — Ombres : deux flottants réels uniquement (DESIGN_SYSTEM §4.3) — */
+  --shadow-panel: -8px 0 40px rgba(0, 0, 0, 0.2);
+  --shadow-sticky: 0 -8px 24px rgba(0, 0, 0, 0.14);
+
+  /* — Focus adaptatif (WCAG 1.4.11 / 2.2) : ≥3:1 sur chaque surface — */
+  --focus: #8f6a00;       /* sur papier : 4,7:1 */
+  --focus-dark: #ffd84d;  /* sur noir   : 13:1  */
 
   /* — Mouvement — */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

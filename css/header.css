@@ -10,8 +10,7 @@
   transition:
     background-color var(--dur) var(--ease-out),
     color var(--dur) var(--ease-out),
-    box-shadow var(--dur) var(--ease-out),
-    backdrop-filter var(--dur) var(--ease-out);
+    box-shadow var(--dur) var(--ease-out);
 }
 
 .site-header__inner {
@@ -22,13 +21,11 @@
   height: var(--header-h);
 }
 
-/* État « posé » : papier + ombre douce */
+/* État « posé » : papier opaque + filet — imprimé, pas verre (D6) */
 .site-header.is-solid {
-  background: rgba(250, 248, 244, 0.92);
+  background: var(--paper);
   color: var(--ink);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 1px 0 var(--ink-12), 0 12px 30px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 1px 0 var(--ink-12);
 }
 
 /* — Marque — */
@@ -90,7 +87,7 @@
 
 .brand__name em {
   font-style: italic;
-  font-weight: 460;
+  font-weight: 400;
   color: var(--gold);
 }
 
@@ -108,7 +105,7 @@
 .nav__list a {
   position: relative;
   font-size: 0.85rem;
-  font-weight: 540;
+  font-weight: 500;
   letter-spacing: 0.03em;
   text-decoration: none;
   padding-block: 0.4em;
@@ -116,13 +113,14 @@
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 
+/* Filet actif : 2 px, miel foncé (contraste 4,7:1 sur papier) */
 .nav__list a::after {
   content: '';
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 1px;
+  height: 2px;
   background: var(--gold-deep);
   transform: scaleX(0);
   transform-origin: left;
@@ -149,7 +147,7 @@
 .header-phone {
   display: none;
   font-size: 0.85rem;
-  font-weight: 560;
+  font-weight: 500;
   letter-spacing: 0.05em;
   text-decoration: none;
   opacity: 0.9;
@@ -166,11 +164,11 @@
 
 /* — Bascule mobile — */
 .nav-toggle {
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   border: 1px solid currentColor;
   opacity: 0.9;
 }
@@ -200,7 +198,7 @@
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-nav-mobile) - 1);
-  background: var(--green);
+  background: var(--noir);
   color: var(--paper);
   padding: calc(var(--header-h) + 2rem) clamp(1.5rem, 6vw, 3rem) 2.5rem;
   display: flex;
@@ -231,14 +229,15 @@
   display: block;
   font-family: var(--serif);
   font-size: clamp(1.7rem, 6.5vw, 2.4rem);
-  font-weight: 520;
+  font-weight: 500;
   text-decoration: none;
   padding-block: 0.28em;
   border-bottom: var(--rule-light);
   transition: color var(--dur-fast) var(--ease-out), padding-left var(--dur-fast) var(--ease-out);
 }
 
-.mobile-nav__list a:hover {
+.mobile-nav__list a:hover,
+.mobile-nav__list a[aria-current] {
   color: var(--gold-bright);
   padding-left: 0.35em;
 }
@@ -261,10 +260,16 @@
   color: var(--paper);
   background: transparent;
   box-shadow: none;
-  backdrop-filter: none;
 }
 
 /* — Écrans larges — */
+/* 60–75rem : la nav tient à 7 liens — Témoignages n'apparaît qu'à 75rem */
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .nav__list li:nth-child(6) {
+    display: none;
+  }
+}
+
 @media (min-width: 60rem) {
   .nav__list {
     display: flex;

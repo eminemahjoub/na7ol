@@ -1,102 +1,113 @@
 /* =========================================================
-   Bee Clean — Témoignages : notes d'atelier manuscrites
+   Bee Clean — Témoignages : citations d'apothéose
+   Plus de post-it : guillemet de display, folio d'attribution,
+   grille irrégulière (une large + deux étroites).
    ========================================================= */
 
 .notes {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.4rem, 3vw, 2.2rem);
-  justify-items: center;
+  gap: clamp(2rem, 4vw, 3rem);
 }
 
-.note {
+/* — La citation — */
+.cite {
   position: relative;
-  width: min(100%, 24rem);
-  padding: clamp(1.6rem, 3vw, 2.1rem) clamp(1.4rem, 3vw, 1.9rem) clamp(1.3rem, 3vw, 1.7rem);
-  background:
-    repeating-linear-gradient(
-      transparent,
-      transparent 1.85rem,
-      rgba(23, 23, 23, 0.045) 1.85rem,
-      rgba(23, 23, 23, 0.045) calc(1.85rem + 1px)
-    ),
-    var(--paper-warm);
-  border: 1px solid rgba(23, 23, 23, 0.09);
-  border-radius: 3px;
-  box-shadow: var(--shadow-soft);
-  transform: rotate(var(--tilt, 0deg));
-  transition:
-    transform var(--dur) var(--ease-out),
-    box-shadow var(--dur) var(--ease-out);
+  margin: 0;
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+  border-top: var(--rule-strong);
 }
 
-.note:hover {
-  transform: rotate(0deg) translateY(-6px);
-  box-shadow: var(--shadow-lift);
-}
-
-/* Adhésif doré */
-.note__tape {
+/* Guillemet de display, en débord haut-gauche */
+.cite::before {
+  content: '«';
   position: absolute;
-  top: -0.7rem;
-  left: 50%;
-  translate: -50% 0;
-  width: 4.6rem;
-  height: 1.5rem;
-  background: linear-gradient(180deg, rgba(249, 190, 0, 0.55), rgba(249, 190, 0, 0.35));
-  border-left: 1px dashed rgba(255, 255, 255, 0.5);
-  border-right: 1px dashed rgba(255, 255, 255, 0.5);
-  rotate: -2deg;
+  top: -0.36em;
+  left: -0.08em;
+  font-family: var(--serif);
+  font-size: var(--step-5);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  pointer-events: none;
+  user-select: none;
 }
 
-.note blockquote p {
+.cite blockquote p {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 430;
+  font-weight: 400;
   font-size: var(--step-1);
   line-height: 1.5;
   color: var(--ink);
+  text-wrap: pretty;
 }
 
-.note footer {
+/* — Folio d'attribution — Sonia · Lac 2 — */
+.cite figcaption {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.1rem;
-  padding-top: 0.8rem;
-  border-top: var(--rule);
-}
-
-.note cite {
-  font-style: normal;
-  font-weight: 650;
-  font-size: 0.95rem;
-  color: var(--green);
-}
-
-.note footer span {
-  font-size: 0.72rem;
+  gap: 0.5em;
+  margin-top: var(--space-s);
+  font-size: var(--step--1);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: var(--ink-50);
+}
+
+.cite figcaption::before {
+  content: '—';
   color: var(--gold-deep);
+  letter-spacing: 0;
 }
 
-@media (min-width: 46rem) {
+.cite figcaption cite {
+  font-style: normal;
+  color: var(--ink);
+}
+
+.cite figcaption span::before {
+  content: '· ';
+  color: var(--ink-30);
+}
+
+/* — Grille : irrégulière comme une page de magazine — */
+@media (min-width: 48rem) {
   .notes {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 68rem) {
+@media (min-width: 60rem) {
   .notes {
-    grid-template-columns: repeat(3, 1fr);
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .note:nth-child(2),
-  .note:nth-child(4) {
-    margin-top: clamp(1.5rem, 4vw, 3rem);
+  .notes > :first-child {
+    grid-column: span 2;
+  }
+}
+
+/* — Mouvement : le guillemet se pose, puis le texte se révèle — */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .cite[data-reveal] {
+    transform: none;
+    transition-delay: calc(var(--reveal-delay, 0ms) + 160ms);
+  }
+
+  html.js .cite[data-reveal]::before {
+    opacity: 0;
+    transform: translateY(-1.4rem);
+    transition:
+      opacity var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js .cite[data-reveal].is-revealed::before {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
