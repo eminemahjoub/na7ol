@@ -28,14 +28,14 @@
 .field select,
 .field textarea {
   width: 100%;
-  padding: 0.9em 1.1em;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid var(--ink-12);
-  border-radius: var(--radius-s);
+  padding: 0.75em 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink-30);
+  border-radius: var(--radius-none);
   transition:
     border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .field textarea {
@@ -48,28 +48,29 @@
   color: var(--ink-30);
 }
 
+/* Focus : le filet se colore en miel (pas de glow) */
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  background: #fff;
-  border-color: var(--gold-deep);
+  border-bottom-color: var(--gold-deep);
 }
 
-.field.is-invalid input {
-  border-color: #c0563f;
-  background: #fff6f3;
+.field.is-invalid input,
+.field.is-invalid select,
+.field.is-invalid textarea {
+  border-bottom-color: #e06a52;
 }
 
 /* Version claire (sur fond vert) */
 .field--light > span {
-  color: var(--white-45);
+  color: var(--gold-bright);
 }
 
 .field--light input,
 .field--light select,
 .field--light textarea {
-  background: rgba(250, 248, 244, 0.08);
-  border-color: var(--white-18);
+  background: transparent;
+  border-bottom-color: var(--white-45);
   color: var(--paper);
 }
 
@@ -86,8 +87,8 @@
 .field--light input:focus,
 .field--light select:focus,
 .field--light textarea:focus {
-  background: rgba(250, 248, 244, 0.14);
-  border-color: var(--gold);
+  background: rgba(250, 248, 244, 0.06);
+  border-bottom-color: var(--gold);
 }
 
 .contact__row {
@@ -120,13 +121,6 @@
   color: var(--gold-bright);
 }
 
-.contact__promise-hex {
-  width: 0.8rem;
-  height: 0.92rem;
-  background: currentColor;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}
-
 .contact__error {
   margin-top: var(--space-xs);
   font-size: var(--step--1);
@@ -145,7 +139,7 @@
   padding: clamp(1.8rem, 4vw, 2.6rem);
   background: rgba(250, 248, 244, 0.07);
   border: 1px solid rgba(249, 190, 0, 0.4);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-none);
 }
 
 .contact__success-mark {
@@ -153,7 +147,7 @@
   height: 3.2rem;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   background: var(--gold);
   color: var(--noir-profond);
   font-size: 1.5rem;
@@ -210,7 +204,7 @@
   padding: clamp(1rem, 2.5vw, 1.5rem);
   background: rgba(11, 11, 11, 0.55);
   border: 1px solid var(--white-18);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-none);
 }
 
 .contact__map svg {
@@ -249,7 +243,7 @@
   text-align: center;
 }
 
-@media (min-width: 62rem) {
+@media (min-width: 60rem) {
   .contact__grid {
     grid-template-columns: 1.05fr 0.95fr;
   }
