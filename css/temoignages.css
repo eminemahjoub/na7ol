@@ -17,11 +17,11 @@
     repeating-linear-gradient(
       transparent,
       transparent 1.85rem,
-      rgba(34, 38, 31, 0.045) 1.85rem,
-      rgba(34, 38, 31, 0.045) calc(1.85rem + 1px)
+      rgba(23, 23, 23, 0.045) 1.85rem,
+      rgba(23, 23, 23, 0.045) calc(1.85rem + 1px)
     ),
     var(--paper-warm);
-  border: 1px solid rgba(34, 38, 31, 0.09);
+  border: 1px solid rgba(23, 23, 23, 0.09);
   border-radius: 3px;
   box-shadow: var(--shadow-soft);
   transform: rotate(var(--tilt, 0deg));
@@ -43,7 +43,7 @@
   translate: -50% 0;
   width: 4.6rem;
   height: 1.5rem;
-  background: linear-gradient(180deg, rgba(217, 164, 65, 0.55), rgba(217, 164, 65, 0.35));
+  background: linear-gradient(180deg, rgba(249, 190, 0, 0.55), rgba(249, 190, 0, 0.35));
   border-left: 1px dashed rgba(255, 255, 255, 0.5);
   border-right: 1px dashed rgba(255, 255, 255, 0.5);
   rotate: -2deg;

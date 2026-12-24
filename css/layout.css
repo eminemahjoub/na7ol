@@ -169,12 +169,12 @@
 .btn--gold {
   background: var(--gold);
   color: var(--green-deep);
-  box-shadow: 0 10px 24px rgba(217, 164, 65, 0.28);
+  box-shadow: 0 10px 24px rgba(249, 190, 0, 0.28);
 }
 
 .btn--gold:hover {
   background: var(--gold-bright);
-  box-shadow: 0 14px 30px rgba(217, 164, 65, 0.36);
+  box-shadow: 0 14px 30px rgba(249, 190, 0, 0.36);
 }
 
 .btn--green {
@@ -204,7 +204,7 @@
 
 .btn--ghost:hover {
   border-color: var(--green);
-  background: rgba(27, 67, 50, 0.05);
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .section--green .btn--ghost,

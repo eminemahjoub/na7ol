@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Nettoyage professionnel à Tunis. Prix affichés, devis ferme, réponse en 24 h.">
   <meta name="twitter:image" content="https://beeclean.tn/assets/img/hero.jpg">
 
-  <meta name="theme-color" content="#1B4332">
+  <meta name="theme-color" content="#161616">
   <meta name="author" content="Bee Clean">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -83,7 +83,7 @@
         "slogan": "L'atelier de la propreté",
         "url": "https://beeclean.tn/",
         "image": "https://beeclean.tn/assets/img/hero.jpg",
-        "logo": "https://beeclean.tn/assets/brand/logo-cream.png",
+        "logo": "https://beeclean.tn/assets/brand/logo-badge-dark.png",
         "telephone": "+21698412507",
         "email": "atelier@beeclean.tn",
         "description": "Bee Clean, l'atelier de la propreté à Tunis : nettoyage professionnel de canapés, matelas, rideaux et lustres à domicile, nettoyage de bureaux sous contrat, nettoyage après travaux et intérieur de voiture. Produits éco-labellisés, devis ferme.",
@@ -186,10 +186,8 @@
     <div class="site-header__inner container">
       <a class="brand" href="#top" aria-label="Bee Clean — retour en haut">
         <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="30" height="30" focusable="false">
-            <path d="M16 2.5 27.3 9v14L16 29.5 4.7 23V9Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M16 9.5l4.6 2.65v5.3L16 20.1l-4.6-2.65v-5.3Z" fill="currentColor" opacity=".9"/>
-          </svg>
+          <img class="brand__badge brand__badge--on-dark" src="assets/brand/logo-badge-light.png" alt="" width="44" height="44">
+          <img class="brand__badge brand__badge--on-light" src="assets/brand/logo-badge-dark.png" alt="" width="44" height="44">
         </span>
         <span class="brand__name">Bee<em>Clean</em></span>
       </a>
@@ -278,6 +276,9 @@
           </div>
         </dl>
       </div>
+
+      <img class="hero__mascot" src="assets/brand/mascot-cutout.png" width="469" height="900"
+           alt="La mascotte Bee Clean, gantée, vous présente l'atelier" fetchpriority="high" decoding="async">
 
       <a class="hero__scroll" href="#carte" aria-label="Faire défiler jusqu'à la carte des prestations">
         <span class="hero__scroll-line" aria-hidden="true"></span>
@@ -1148,8 +1149,8 @@
             <figure class="contact__map">
               <svg viewBox="0 0 420 300" role="img" aria-label="Carte stylisée du Grand Tunis : Tunis, Ariana, Ennasr, Les Berges, Carthage, La Marsa, Ben Arous, La Manouba">
                 <!-- Mer -->
-                <path d="M300 0 C 330 60, 350 120, 420 150 L 420 0 Z" fill="rgba(217,164,65,0.12)"/>
-                <path d="M300 0 C 330 60, 350 120, 420 150" fill="none" stroke="rgba(217,164,65,0.65)" stroke-width="1.4"/>
+                <path d="M300 0 C 330 60, 350 120, 420 150 L 420 0 Z" fill="rgba(249,190,0,0.14)"/>
+                <path d="M300 0 C 330 60, 350 120, 420 150" fill="none" stroke="rgba(249,190,0,0.7)" stroke-width="1.4"/>
                 <text x="368" y="66" class="map-sea" transform="rotate(38 368 66)">Mer Méditerranée</text>
 
                 <!-- Axes -->
@@ -1196,14 +1197,9 @@
     <div class="container">
       <div class="site-footer__grid">
         <div class="site-footer__brand">
-          <a class="brand brand--footer" href="#top">
-            <span class="brand__mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="30" height="30" focusable="false">
-                <path d="M16 2.5 27.3 9v14L16 29.5 4.7 23V9Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M16 9.5l4.6 2.65v5.3L16 20.1l-4.6-2.65v-5.3Z" fill="currentColor" opacity=".9"/>
-              </svg>
-            </span>
-            <span class="brand__name">Bee<em>Clean</em></span>
+          <a class="brand brand--footer" href="#top" aria-label="Bee Clean — retour en haut">
+            <img class="site-footer__logo" src="assets/brand/logo-badge-light.png"
+                 alt="Bee Clean — Bee Smart, Bee Clean" width="132" height="132" loading="lazy">
           </a>
           <p class="site-footer__tagline">L'atelier de la propreté.<br>Nettoyage professionnel à Tunis et Grand Tunis.</p>
         </div>

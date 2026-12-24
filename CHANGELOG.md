@@ -2,6 +2,18 @@
 
 Toutes les notables évolutions du site, format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [1.1.0] — 2026-12-22
+
+### Changé
+- **Palette « peau d'abeille »** : les surfaces vert forêt deviennent un noir
+  profond (`#161616` / `#0B0B0B`), les accents miel deviennent un jaune
+  d'abeille vif (`#F9BE00` / `#FFD84D`), l'encre passe à un noir neutre
+  (`#171717`) — noir et jaune comme l'abeille
+- Ombres, voiles photo, filets et dégradés repassés en nuances neutres
+- Favicon, `theme-color`, manifeste et carte du Grand Tunis raccordés
+- Contraste renforcé : petit texte ambre foncé (`#8F6A00`) sur papier,
+  jaune clair (`#FFD84D`) sur fonds noirs
+
 ## [1.0.0] — 2026-12-22
 
 ### Ajouté
