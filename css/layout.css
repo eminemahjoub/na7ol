@@ -97,6 +97,87 @@
   color: var(--white-70);
 }
 
+/* — Types d'en-tête de section (DESIGN_SYSTEM §5.2) —
+   A · Folio · B · Menu · C · Sombre (défaut sur .section--noir) · D · Filet */
+
+.section-folio {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-50);
+  font-variant-numeric: tabular-nums;
+}
+
+.section--noir .section-folio {
+  color: var(--white-45);
+}
+
+/* A · Folio : titre | chapô en deux colonnes */
+@media (min-width: 60rem) {
+  .section-head--folio {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--space-l);
+    align-items: start;
+  }
+
+  .section-head--folio .section-folio,
+  .section-head--folio .kicker {
+    grid-column: 1 / -1;
+  }
+
+  .section-head--folio .section-title {
+    grid-column: 1;
+  }
+
+  /* Chapô traité en note de marge : filet vertical + retrait */
+  .section-head--folio .section-lede {
+    grid-column: 2;
+    margin-top: var(--space-xs);
+    border-left: var(--rule);
+    padding-left: var(--space-s);
+    font-size: var(--step-0);
+    color: var(--ink-70);
+  }
+}
+
+/* Rail de folio en marge (que si la marge existe réellement) */
+@media (min-width: 88rem) {
+  .section-head--folio {
+    position: relative;
+  }
+
+  .section-head--folio .section-folio {
+    position: absolute;
+    top: 0;
+    left: -5rem;
+    margin-bottom: 0;
+  }
+}
+
+/* B · Menu : filets doubles autour du titre */
+.section-head--menu {
+  margin-inline: auto;
+  text-align: center;
+  max-width: 46rem;
+}
+
+.section-head--menu .section-title {
+  margin-top: var(--space-s);
+  padding-block: var(--space-s);
+  border-top: var(--rule-strong);
+  border-bottom: var(--rule-strong);
+}
+
+/* D · Filet : titre nu souligné */
+.section-head--rule .section-title {
+  padding-bottom: var(--space-s);
+  border-bottom: var(--rule);
+}
+
 /* — Séparateur alvéolaire — */
 .honeycomb-rule {
   display: flex;

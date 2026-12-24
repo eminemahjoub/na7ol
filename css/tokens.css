@@ -86,6 +86,7 @@
   --rule: 1px solid var(--ink-12);
   --rule-gold: 1px solid rgba(249, 190, 0, 0.55);
   --rule-light: 1px solid var(--white-18);
+  --rule-strong: 1px solid var(--ink-30);
   /* Rayons du « Journal » : rien d'arrondi qui ne le mérite.
      --radius-pill est réservé au skip-link (cas d'usage accessibilité). */
   --radius-none: 0;
