@@ -6,7 +6,7 @@ export function init() {
   const header = document.querySelector('[data-header]');
   const toggle = document.querySelector('[data-nav-toggle]');
   const mobileNav = document.querySelector('[data-mobile-nav]');
-  const navLinks = [...document.querySelectorAll('.nav__list a')];
+  const navLinks = [...document.querySelectorAll('.nav__list a, .mobile-nav__list a')];
 
   /* — En-tête posé après le hero — */
   if (header) {
