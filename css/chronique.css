@@ -186,6 +186,20 @@
   transform: scale(1.5);
 }
 
+@media (max-width: 59.99rem) {
+  .chronique.is-pinned .chronique__rail {
+    left: -0.45rem;
+  }
+
+  .chronique.is-pinned .chronique__act {
+    padding-left: 0.85rem;
+  }
+
+  .chronique.is-pinned .chronique__roman {
+    display: none;
+  }
+}
+
 /* Compteur d'actes */
 .chronique.is-pinned .chronique__counter {
   display: block;
@@ -195,7 +209,7 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: var(--step-1);
-  color: var(--white-45);
+  color: var(--white-50);
   font-variant-numeric: tabular-nums;
 }
 
