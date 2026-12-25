@@ -36,6 +36,11 @@ for (const anchor of anchors) {
 const refs = [
   ...html.matchAll(/(?:src|href)="((?!https?:|mailto:|tel:|#|data:)[^"]+)"/g)
 ].map((m) => m[1]);
+const srcsetRefs = [...html.matchAll(/\bsrcset="([^"]+)"/g)]
+  .flatMap((m) => m[1].split(','))
+  .map((candidate) => candidate.trim().split(/\s+/)[0])
+  .filter((ref) => ref && !/^(?:https?:|data:)/.test(ref));
+refs.push(...srcsetRefs);
 for (const ref of new Set(refs)) {
   if (!(await exists(ref))) errors.push(`ressource manquante : ${ref}`);
 }
