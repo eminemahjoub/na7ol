@@ -147,10 +147,10 @@ check(
 );
 
 console.log('\nCompteurs');
-await sleep(2100);
+await sleep(100);
 const counter = $('[data-count="1200"]').textContent;
 check(
-  '1 200+ animé en français',
+  '1 200+ rendu en français',
   counter.replace(/\D/g, '') === '1200' && counter.includes('+')
 );
 
