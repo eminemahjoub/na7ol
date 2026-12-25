@@ -303,7 +303,7 @@
     </div>
 
     <!-- 2 · LA CARTE DES PRESTATIONS -->
-    <section class="section section--paper carte" id="carte" data-carte aria-labelledby="carte-title">
+    <section class="section section--paper carte" id="carte" tabindex="-1" data-carte aria-labelledby="carte-title">
       <div class="container">
         <header class="section-head section-head--menu">
           <p class="kicker">La carte des prestations</p>
@@ -474,7 +474,7 @@
     </section>
 
     <!-- 3 · AVANT / APRÈS -->
-    <section class="section section--dim preuves" id="preuves" aria-labelledby="preuves-title">
+    <section class="section section--dim preuves" id="preuves" tabindex="-1" aria-labelledby="preuves-title">
       <div class="container">
         <header class="section-head section-head--folio">
           <span class="section-folio" aria-hidden="true">§ 03</span>
@@ -482,7 +482,7 @@
           <h2 class="section-title" id="preuves-title">La preuve, pas <em>la promesse.</em></h2>
           <p class="section-lede">
             Quatre interventions réelles, photographiées au même endroit, sous la même
-            lumière. Glissez le curseur : c'est toute la promesse de l'atelier,
+            lumière. Glissez le curseur&nbsp;: c'est toute la promesse de l'atelier,
             sans un mot de plus.
           </p>
         </header>
@@ -490,10 +490,16 @@
         <div class="preuves__grid">
           <figure class="compare" data-compare>
             <div class="compare__frame">
-              <img class="compare__after" src="assets/img/canape-apres.jpg" width="1280" height="1280"
+              <img class="compare__after" src="assets/img/canape-apres-1280.webp"
+                   srcset="assets/img/canape-apres-640.webp 640w, assets/img/canape-apres-768.webp 768w, assets/img/canape-apres-1280.webp 1280w"
+                   sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
+                   width="1280" height="800"
                    alt="Canapé en lin nettoyé, tissu immaculé — intervention Bee Clean" loading="lazy" decoding="async">
               <div class="compare__before" data-compare-before>
-                <img src="assets/img/canape-avant.jpg" width="1280" height="1280"
+                <img src="assets/img/canape-avant-1280.webp"
+                     srcset="assets/img/canape-avant-640.webp 640w, assets/img/canape-avant-768.webp 768w, assets/img/canape-avant-1280.webp 1280w"
+                     sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
+                     width="1280" height="800"
                      alt="Canapé en lin taché avant l'intervention" loading="lazy" decoding="async">
               </div>
               <span class="compare__tag compare__tag--before" aria-hidden="true">Avant</span>
