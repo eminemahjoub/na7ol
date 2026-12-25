@@ -906,7 +906,7 @@
     </section>
 
     <!-- 8 · FAQ -->
-    <section class="section section--dim faq" id="faq" aria-labelledby="faq-title">
+    <section class="section section--dim faq" id="faq" tabindex="-1" aria-labelledby="faq-title">
       <div class="container container--narrow">
         <header class="section-head section-head--folio">
           <span class="section-folio" aria-hidden="true">§ 08</span>
@@ -946,7 +946,7 @@
               <div class="faq__a-inner">
                 <p>
                   Ce sont des produits éco-labellisés, sans solvant agressif ni
-                  odeur persistante. Nous rinsons, nous aérons, et nous vous
+                  odeur persistante. Nous rinçons, nous aérons, et nous vous
                   indiquons l'heure exacte à laquelle la pièce peut être réoccupée —
                   animaux et enfants compris.
                 </p>
@@ -1072,14 +1072,14 @@
     </div>
 
     <!-- 9 · CONTACT / CTA FINAL -->
-    <section class="section section--noir contact" id="contact" aria-labelledby="contact-title">
+    <section class="section section--noir contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
       <div class="container">
         <header class="section-head">
           <p class="kicker">Contact</p>
           <h2 class="section-title" id="contact-title">Confiez-nous <em>votre espace.</em></h2>
           <p class="section-lede">
-            Une description, deux coordonnées — et l'atelier vous rappelle sous
-            24 h avec un prix ferme. Sans engagement.
+            Une description, deux coordonnées — votre message est préparé ici,
+            puis vous l'envoyez sur WhatsApp. Réponse sous 24 h, sans engagement.
           </p>
         </header>
 
@@ -1137,14 +1137,14 @@
             </label>
 
             <div class="contact__submit">
-              <button class="btn btn--primary" type="submit">Envoyer ma demande</button>
+              <button class="btn btn--primary" type="submit">Préparer ma demande</button>
               <p class="contact__promise">
-                Réponse sous 24 h — 7 j/7
+                WhatsApp pré-rempli — réponse sous 24 h, 7 j/7
               </p>
             </div>
 
-            <p class="contact__error" data-contact-error hidden role="alert">
-              Merci de renseigner au moins votre nom et votre téléphone.
+            <p class="contact__error" id="contact-error" data-contact-error hidden role="alert">
+              Merci de vérifier votre nom, votre téléphone et, si renseigné, votre email.
             </p>
           </form>
 
@@ -1152,7 +1152,7 @@
             <p class="contact__success-mark" aria-hidden="true">✓</p>
             <h3 tabindex="-1">Votre demande est prête.</h3>
             <p>
-              Rien n'est encore parti : le message est déjà écrit. Envoyez-le sur
+              Rien n'est encore parti&nbsp;: le message est déjà écrit. Envoyez-le sur
               WhatsApp — l'atelier vous répond sous 24 h, 7 j/7.
             </p>
             <a class="btn btn--whatsapp" data-contact-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
@@ -1187,7 +1187,7 @@
                 <!-- Mer -->
                 <path d="M300 0 C 330 60, 350 120, 420 150 L 420 0 Z" fill="rgba(249,190,0,0.14)"/>
                 <path d="M300 0 C 330 60, 350 120, 420 150" fill="none" stroke="rgba(249,190,0,0.7)" stroke-width="1.4"/>
-                <text x="368" y="66" class="map-sea" transform="rotate(38 368 66)">Mer Méditerranée</text>
+                <text x="340" y="62" class="map-sea" text-anchor="middle" transform="rotate(38 340 62)">Mer Méditerranée</text>
 
                 <!-- Axes -->
                 <path d="M40 210 C 120 190, 200 175, 305 130" fill="none" stroke="rgba(250,248,244,0.28)" stroke-width="1.2" stroke-dasharray="1 6" stroke-linecap="round"/>
@@ -1204,13 +1204,13 @@
                   <circle cx="196" cy="64" r="4"/><text x="196" y="50" text-anchor="middle">Ennasr</text>
                 </g>
                 <g class="map-point">
-                  <circle cx="258" cy="84" r="4"/><text x="258" y="70" text-anchor="middle">Les Berges</text>
+                  <circle cx="238" cy="104" r="4"/><text x="238" y="90" text-anchor="middle">Les Berges</text>
                 </g>
                 <g class="map-point">
-                  <circle cx="296" cy="118" r="4"/><text x="296" y="104" text-anchor="middle">Carthage</text>
+                  <circle cx="278" cy="92" r="4"/><text x="278" y="78" text-anchor="middle">Carthage</text>
                 </g>
                 <g class="map-point">
-                  <circle cx="316" cy="186" r="4"/><text x="316" y="206" text-anchor="middle">La Marsa</text>
+                  <circle cx="310" cy="62" r="4"/><text x="310" y="46" text-anchor="middle">La Marsa</text>
                 </g>
                 <g class="map-point">
                   <circle cx="196" cy="216" r="4"/><text x="196" y="236" text-anchor="middle">Ben Arous</text>
@@ -1232,9 +1232,10 @@
     <div class="container">
       <div class="site-footer__grid">
         <div class="site-footer__brand">
-          <a class="brand brand--footer" href="#top" aria-label="Bee Clean — retour en haut">
-            <img class="site-footer__logo" src="assets/brand/logo-badge-light.png"
-                 alt="Bee Clean — Bee Smart, Bee Clean" width="132" height="132" loading="lazy">
+          <a class="brand brand--footer" href="#top">
+            <img class="site-footer__logo" src="assets/brand/logo-badge-light.webp"
+                 srcset="assets/brand/logo-badge-light-132.webp 132w, assets/brand/logo-badge-light.webp 360w"
+                 sizes="132px" alt="Bee Clean — Bee Smart, Bee Clean" width="132" height="132" loading="lazy">
           </a>
           <p class="site-footer__tagline">L'atelier de la propreté.<br>Nettoyage professionnel à Tunis et Grand Tunis.</p>
         </div>
@@ -1252,7 +1253,7 @@
         <div class="site-footer__contact">
           <p class="site-footer__title">Nous joindre</p>
           <ul>
-            <li><a href="https://wa.me/21698412507" target="_blank" rel="noopener">WhatsApp — +216 98 412 507</a></li>
+            <li><a href="https://wa.me/21698412507" target="_blank" rel="noopener" data-sticky-whatsapp>WhatsApp — +216 98 412 507</a></li>
             <li><a href="tel:+21698412507">+216 98 412 507</a></li>
             <li><a href="mailto:atelier@beeclean.tn">atelier@beeclean.tn</a></li>
             <li>Grand Tunis — 7 j/7</li>
