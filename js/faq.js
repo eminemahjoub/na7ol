@@ -5,26 +5,29 @@ export function init() {
   if (!list) return;
 
   const items = [...list.querySelectorAll('.faq__item')];
-
-  // Le repli sans JS montre toutes les réponses via <noscript>.
-  // Avec JS : on relâche les panneaux « hidden » pour piloter l'animation.
-  items.forEach((item) => {
-    const panel = item.querySelector('.faq__a');
-    if (panel) panel.hidden = false;
-  });
+  const hideDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 560;
 
   const close = (item) => {
     const btn = item.querySelector('.faq__q');
     const panel = item.querySelector('.faq__a');
-    btn?.setAttribute('aria-expanded', 'false');
-    panel?.classList.remove('is-open');
+    if (!btn || !panel) return;
+    window.clearTimeout(panel.hideTimer);
+    btn.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('is-open');
+    panel.hideTimer = window.setTimeout(() => {
+      if (btn.getAttribute('aria-expanded') === 'false') panel.hidden = true;
+    }, hideDelay);
   };
 
   const open = (item) => {
     const btn = item.querySelector('.faq__q');
     const panel = item.querySelector('.faq__a');
-    btn?.setAttribute('aria-expanded', 'true');
-    panel?.classList.add('is-open');
+    if (!btn || !panel) return;
+    window.clearTimeout(panel.hideTimer);
+    panel.hidden = false;
+    void panel.offsetHeight;
+    btn.setAttribute('aria-expanded', 'true');
+    panel.classList.add('is-open');
   };
 
   items.forEach((item) => {
