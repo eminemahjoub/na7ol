@@ -3,14 +3,13 @@
 export function init() {
   const bar = document.querySelector('[data-sticky-bar]');
   const hero = document.querySelector('.hero');
+  const footer = document.querySelector('footer');
   if (!bar || !hero) return;
-
-  bar.style.transform = 'translateY(120%)';
-  bar.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
 
   const update = () => {
     const past = window.scrollY > hero.offsetHeight * 0.6;
-    bar.style.transform = past ? 'translateY(0)' : 'translateY(120%)';
+    const footerVisible = footer ? footer.getBoundingClientRect().top < window.innerHeight - 48 : false;
+    bar.classList.toggle('is-visible', past && !footerVisible);
   };
 
   update();
