@@ -128,7 +128,23 @@
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--white-45);
+  color: var(--white-50);
+}
+
+@media (max-width: 47.99rem) {
+  .hero__theatre {
+    gap: 0.8rem;
+  }
+
+  .hero__stat dt {
+    font-size: clamp(1.65rem, 8vw, 2.2rem);
+  }
+
+  .hero__stat dd {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+  }
 }
 
 /* — La mascotte — tampon haut-droit sur mobile, présentation sur photo à desktop — */
@@ -136,8 +152,8 @@
   display: block;
   position: absolute;
   top: calc(var(--header-h) + 0.75rem);
-  right: -0.75rem;
-  height: clamp(150px, 24vh, 230px);
+  right: 0;
+  height: clamp(132px, 20vh, 190px);
   width: auto;
   z-index: 1;
   pointer-events: none;
@@ -168,6 +184,7 @@ html.js .hero__mascot {
   display: none;
   flex-direction: column;
   align-items: center;
+  min-width: 2.75rem;
   gap: 0.8rem;
   font-size: 0.72rem;
   letter-spacing: 0.22em;
@@ -198,7 +215,7 @@ html.js .hero__mascot {
   60%, 100% { transform: translateY(100%); }
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 60rem) {
   .hero__scroll {
     display: flex;
   }
