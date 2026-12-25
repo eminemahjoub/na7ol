@@ -1284,7 +1284,7 @@
             <summary>Confidentialité</summary>
             <p>
               Ce site ne dépose aucun cookie et ne collecte aucune donnée :
-              les formulaires préparent un message envoyé directement à l'atelier
+              les formulaires préparent un message que vous envoyez vous-même à l'atelier
               (WhatsApp, téléphone ou email). Rien n'est stocké, rien n'est revendu.
             </p>
           </details>
@@ -1294,7 +1294,7 @@
   </footer>
 
   <!-- Le Devis vivant : panneau latéral (desktop) / feuille basse (mobile) -->
-  <aside class="devis" data-devis data-state="docked-out" aria-label="Devis en cours">
+  <aside class="devis" id="devis-panel" data-devis data-state="docked-out" aria-label="Devis en cours" inert>
     <div class="devis__chrome">
       <div class="devis__ident">
         <span class="devis__bee" aria-hidden="true">
@@ -1307,8 +1307,8 @@
           <p class="devis__subtitle" data-devis-subtitle>Estimation en direct</p>
         </div>
       </div>
-      <button class="devis__toggle" type="button" data-devis-toggle aria-expanded="true" aria-label="Réduire le devis">
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <button class="devis__toggle" type="button" data-devis-toggle aria-expanded="false" aria-controls="devis-panel" aria-label="Ouvrir le devis">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="devis__toggle-plus" d="M8 2v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
 
@@ -1316,7 +1316,7 @@
     <div class="devis__view" data-devis-view="lines">
       <div class="devis__body">
         <div class="devis__empty" data-devis-empty>
-          <img class="devis__mascot" src="assets/brand/mascot-avatar.png" width="72" height="72" alt="" loading="lazy">
+          <img class="devis__mascot" src="assets/brand/mascot-avatar.webp" width="72" height="72" alt="" loading="lazy">
           <p>
             Votre devis est vide.<br>
             Ajoutez des prestations depuis <a href="#carte">la carte</a> — les lignes
@@ -1337,7 +1337,7 @@
           <a class="btn btn--whatsapp" data-devis-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
             Envoyer sur WhatsApp
           </a>
-          <button class="btn btn--outline" type="button" data-devis-callback>Être rappelé sous 24h</button>
+          <button class="btn btn--outline" type="button" data-devis-callback>Demander un rappel</button>
         </div>
       </div>
     </div>
@@ -1346,7 +1346,7 @@
     <div class="devis__view" data-devis-view="callback" hidden>
       <form class="devis__form" data-devis-callback-form novalidate>
         <button class="devis__back" type="button" data-devis-back>← Retour au devis</button>
-        <p class="devis__form-intro">Laissez-nous vos deux coordonnées : on vous rappelle sous 24 h avec le prix ferme.</p>
+        <p class="devis__form-intro">Laissez vos deux coordonnées : nous préparons le message de rappel sur WhatsApp. Rien ne part sans votre validation.</p>
         <label class="field">
           <span>Nom complet</span>
           <input type="text" name="nom" autocomplete="name" required placeholder="Votre nom">
@@ -1355,11 +1355,12 @@
           <span>Téléphone</span>
           <input type="tel" name="telephone" autocomplete="tel" required placeholder="+216 …">
         </label>
-        <button class="btn btn--primary btn--block" type="submit">Être rappelé sous 24h</button>
+        <button class="btn btn--primary btn--block" type="submit">Préparer ma demande</button>
       </form>
-      <div class="devis__success" data-devis-callback-success hidden>
+      <div class="devis__success" data-devis-callback-success hidden tabindex="-1">
         <p class="devis__success-mark" aria-hidden="true">✓</p>
-        <p><strong>C'est noté.</strong><br>Un membre de l'atelier vous appelle sous 24 h.</p>
+        <p><strong>Votre demande de rappel est prête.</strong><br>Rien n'est encore parti&nbsp;: envoyez-la sur WhatsApp — l'atelier vous rappelle sous 24 h.</p>
+        <a class="btn btn--whatsapp btn--block" data-devis-callback-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
         <button class="btn btn--outline btn--block" type="button" data-devis-back>Retour au devis</button>
       </div>
     </div>
@@ -1378,7 +1379,7 @@
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34.99 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
       WhatsApp
     </a>
-    <span class="sticky-bar__text">Devis gratuit — réponse 24h</span>
+    <span class="sticky-bar__text">Devis gratuit<br>Réponse sous 24 h</span>
   </div>
 
 </body>
