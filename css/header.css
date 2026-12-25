@@ -212,6 +212,8 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-1.5%);
@@ -259,20 +261,43 @@
   font-size: var(--step--1);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--white-45);
+  color: var(--white-50);
+}
+
+@media (max-height: 48rem) {
+  .mobile-nav {
+    padding-top: calc(var(--header-h) + 1rem);
+    padding-bottom: 1.25rem;
+    gap: 1rem;
+  }
+
+  .mobile-nav__list a {
+    padding-block: 0.18em;
+  }
+
+  .mobile-nav__foot {
+    gap: 0.6rem;
+  }
 }
 
 /* — Barre supérieure en mode « menu ouvert » — */
 .site-header.is-menu-open {
+  z-index: var(--z-nav-mobile);
   color: var(--paper);
   background: transparent;
   box-shadow: none;
 }
 
 /* — Écrans larges — */
-/* 60–75rem : la nav tient à 7 liens — Témoignages n'apparaît qu'à 75rem */
-@media (min-width: 60rem) and (max-width: 74.99rem) {
+/* 60–80rem : la nav tient à 7 liens — Témoignages n'apparaît qu'à 80rem */
+@media (min-width: 60rem) and (max-width: 79.99rem) {
   .nav__list li:nth-child(6) {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .site-header .header-phone {
     display: none;
   }
 }
@@ -283,7 +308,7 @@
   }
 
   .header-phone {
-    display: inline;
+    display: inline-flex;
   }
 
   .header-devis {
