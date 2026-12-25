@@ -72,7 +72,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--white-45);
+  color: var(--white-50);
 }
 
 .devis__toggle {
@@ -90,12 +90,13 @@
   background: var(--white-18);
 }
 
-.devis__toggle svg {
-  transition: transform var(--dur) var(--ease-out);
+.devis__toggle-plus {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.devis__toggle[aria-expanded='false'] svg {
-  transform: rotate(90deg);
+.devis__toggle[aria-expanded='false'] .devis__toggle-plus {
+  opacity: 1;
 }
 
 /* — Vues — */
@@ -387,6 +388,7 @@
     left: 0;
     right: 0;
     bottom: 0;
+    max-height: min(84vh, 46rem);
     max-height: min(84svh, 46rem);
     border-radius: var(--radius-none);
     border-bottom: none;
