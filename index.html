@@ -221,33 +221,33 @@
         </button>
       </div>
     </div>
-
-    <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
-      <ul class="mobile-nav__list">
-        <li><a href="#carte">La carte des prestations</a></li>
-        <li><a href="#preuves">Avant / Après</a></li>
-        <li><a href="#atelier">L'atelier</a></li>
-        <li><a href="#engagements">Nos engagements</a></li>
-        <li><a href="#chronique">La chronique</a></li>
-        <li><a href="#temoignages">Témoignages</a></li>
-        <li><a href="#faq">Questions</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="mobile-nav__foot">
-        <a class="btn btn--primary" href="tel:+21698412507">+216 98 412 507</a>
-        <p>Réponse sous 24 h — 7 j/7</p>
-      </div>
-    </div>
   </header>
 
-  <main id="main">
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile" data-mobile-nav hidden inert>
+    <ul class="mobile-nav__list">
+      <li><a href="#carte">La carte des prestations</a></li>
+      <li><a href="#preuves">Avant / Après</a></li>
+      <li><a href="#atelier">L'atelier</a></li>
+      <li><a href="#engagements">Nos engagements</a></li>
+      <li><a href="#chronique">La chronique</a></li>
+      <li><a href="#temoignages">Témoignages</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="mobile-nav__foot">
+      <a class="btn btn--primary" href="tel:+21698412507">+216 98 412 507</a>
+      <p>Réponse sous 24 h — 7 j/7</p>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
 
     <!-- 1 · HERO -->
-    <section class="hero" id="accueil" aria-label="Bee Clean, l'atelier de la propreté">
+    <section class="hero" id="accueil" tabindex="-1" aria-label="Bee Clean, l'atelier de la propreté">
       <div class="hero__media">
         <img src="assets/img/hero.jpg"
-             srcset="assets/img/hero-1100.webp 1100w, assets/img/hero-1600.webp 1600w, assets/img/hero.jpg 2336w"
-             sizes="(min-width: 60rem) 42vw, 100vw"
+             srcset="assets/img/hero-800.webp 800w, assets/img/hero-1100.webp 1100w, assets/img/hero-1280.webp 1280w, assets/img/hero-1440.webp 1440w, assets/img/hero-1600.webp 1600w, assets/img/hero-2336.webp 2336w"
+             sizes="100vw"
              alt="Appartement baigné de lumière, impeccable après une intervention Bee Clean"
              fetchpriority="high" width="2336" height="1752" data-hero-img>
         <div class="hero__veil" aria-hidden="true"></div>
@@ -263,7 +263,7 @@
             L'atelier de la <em>propreté.</em>
           </h1>
 
-          <p class="hero__sub">Des espaces impeccables, sans effort — à Tunis.</p>
+          <p class="hero__sub">Des espaces impeccables, sans effort&nbsp;— à Tunis.</p>
 
           <div class="hero__ctas">
             <button class="btn btn--primary" type="button" data-open-devis>Composer mon devis</button>
@@ -273,22 +273,24 @@
 
         <dl class="hero__theatre" aria-label="L'atelier en chiffres">
           <div class="hero__stat">
-            <dt><span data-count="1200" data-suffix="+">0</span></dt>
+            <dt><span data-count="1200" data-suffix="+">1 200+</span></dt>
             <dd>interventions menées</dd>
           </div>
           <div class="hero__stat">
-            <dt><span data-count="24" data-suffix="&nbsp;h">0</span></dt>
+            <dt><span data-count="24" data-suffix="&nbsp;h">24&nbsp;h</span></dt>
             <dd>pour vous répondre</dd>
           </div>
           <div class="hero__stat">
-            <dt><span data-count="98" data-suffix="&nbsp;%">0</span></dt>
+            <dt><span data-count="98" data-suffix="&nbsp;%">98&nbsp;%</span></dt>
             <dd>de clients satisfaits</dd>
           </div>
         </dl>
       </div>
 
-      <img class="hero__mascot" src="assets/brand/mascot-cutout.png" width="469" height="900"
-           alt="La mascotte Bee Clean, gantée, vous présente l'atelier" fetchpriority="high" decoding="async">
+      <img class="hero__mascot" src="assets/brand/mascot-cutout-360.webp"
+           srcset="assets/brand/mascot-cutout-180.webp 180w, assets/brand/mascot-cutout-240.webp 240w, assets/brand/mascot-cutout-360.webp 360w, assets/brand/mascot-cutout.webp 469w"
+           sizes="(min-width: 60rem) 12rem, 5.5rem" width="469" height="900"
+           alt="La mascotte Bee Clean, gantée, vous présente l'atelier" decoding="async">
 
       <a class="hero__scroll" href="#carte" aria-label="Faire défiler jusqu'à la carte des prestations">
         <span class="hero__scroll-line" aria-hidden="true"></span>
