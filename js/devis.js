@@ -463,6 +463,28 @@ function devisMessage() {
   ].join('\n');
 }
 
+function callbackMessage(nom, tel) {
+  const parts = activeItems().map((meta) => `• ${lineText(meta, qty.get(meta.key))}`);
+  const message = [
+    'Bonjour Bee Clean 👋',
+    'Je souhaite être rappelé sous 24 h.',
+    `Nom : ${nom}`,
+    `Téléphone : ${tel}`
+  ];
+  if (parts.length) {
+    const total = grandTotal();
+    const anyFrom = activeItems().some((meta) => meta.from);
+    message.push(
+      '',
+      'Mon devis en cours :',
+      ...parts,
+      '—',
+      `${anyFrom ? 'Total à partir de' : 'Total estimé'} : ${fmt.format(total)} DT`
+    );
+  }
+  return message.join('\n');
+}
+
 function refreshWhatsapp() {
   if (whatsappEl) whatsappEl.href = whatsappLink(devisMessage());
 }
@@ -497,28 +519,17 @@ export function init() {
   });
 
   document.querySelectorAll('[data-open-devis]').forEach((btn) => {
-    btn.addEventListener('click', openDevis);
+    btn.addEventListener('click', () => openDevis(btn));
   });
   document.querySelector('[data-devis-toggle]')?.addEventListener('click', toggleDevis);
-  pillEl?.addEventListener('click', openDevis);
+  pillEl?.addEventListener('click', () => openDevis(pillEl));
 
-  // Dès que la carte entre en vue, le devis se docke.
-  const carte = document.querySelector('[data-carte]');
-  if (carte && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          carteSeen = true;
-          if (state === 'docked-out' && !isMobile()) setState('docked');
-          updatePill();
-          io.disconnect();
-        });
-      },
-      { threshold: 0.18 }
-    );
-    io.observe(carte);
-  }
+  const mobileViewport = window.matchMedia('(max-width: 63.99rem)');
+  const syncSheetLock = () => {
+    setState(state);
+  };
+  if (mobileViewport.addEventListener) mobileViewport.addEventListener('change', syncSheetLock);
+  else mobileViewport.addListener?.(syncSheetLock);
 
   updatePill();
 }
