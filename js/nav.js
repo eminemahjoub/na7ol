@@ -23,6 +23,7 @@ export function init() {
       toggle.setAttribute('aria-expanded', String(open));
       header?.classList.toggle('is-menu-open', open);
       if (open) {
+        mobileNav.inert = false;
         mobileNav.removeAttribute('hidden');
         // double rAF : le navigateur peint l'état initial, puis joue la transition
         requestAnimationFrame(() => {
@@ -30,6 +31,7 @@ export function init() {
         });
         document.body.style.overflow = 'hidden';
       } else {
+        mobileNav.inert = true;
         mobileNav.classList.remove('is-open');
         document.body.style.overflow = '';
         // laisse la transition de sortie se terminer
