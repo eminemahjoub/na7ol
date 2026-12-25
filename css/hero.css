@@ -235,7 +235,9 @@ html.js .hero__mascot {
   }
 
   .hero__veil {
-    background: linear-gradient(180deg, transparent 55%, rgba(11, 11, 11, 0.5) 100%);
+    background:
+      linear-gradient(180deg, rgba(11, 11, 11, 0.68) 0%, rgba(11, 11, 11, 0.34) 4.5rem, transparent 8rem),
+      linear-gradient(180deg, transparent 55%, rgba(11, 11, 11, 0.5) 100%);
   }
 
   /* Couture : le filet miel marque la page coupée */
@@ -259,9 +261,9 @@ html.js .hero__mascot {
 
   .hero__mascot {
     top: auto;
-    right: clamp(4rem, 8vw, 7.5rem);
+    right: clamp(4rem, 8vw, 7rem);
     bottom: 0;
-    height: clamp(300px, 56vh, 540px);
+    height: clamp(220px, 34vh, 320px);
   }
 }
 
