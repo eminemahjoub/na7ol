@@ -212,6 +212,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.55em;
+  min-height: 2.75rem;
   padding: 0.95em 1.7em;
   border-radius: var(--radius-xs);
   border: 1px solid transparent;
@@ -299,6 +300,7 @@
 .arrow-link {
   display: inline-flex;
   align-items: center;
+  min-height: 2.75rem;
   gap: 0.5em;
   font-weight: 600;
   font-size: var(--step--1);
@@ -342,4 +344,10 @@
 .hex-corners::after {
   bottom: -0.45rem;
   right: -1.1rem;
+}
+
+@media (max-width: 59.99rem) {
+  .hex-corners::before {
+    left: -0.45rem;
+  }
 }
