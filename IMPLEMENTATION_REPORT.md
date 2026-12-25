@@ -1,4 +1,4 @@
-# IMPLEMENTATION_REPORT — Bee Clean « Le Journal de la Miel »
+# IMPLEMENTATION_REPORT — Bee Clean « Le Journal de l'Atelier »
 
 Rapport d'implémentation, phases 6 à 8 du MASTER PROMPT.
 Branche : `arena/aafa2454-na7ol` (base `d443b5a`) · 35 commits de transformation (sur un objectif de 200, la cible ayant été traitée comme enveloppe budgétaire et non comme quota à remplir artificiellement — voir §7).
@@ -79,7 +79,7 @@ Le site est passé d'un thème « template de ménage » (héros centré, post-i
 
 1. `WEBSITE_AUDIT.md` — inventaire complet, matrice de faiblesses, plan en 14 groupes.
 2. `COMPETITOR_RESEARCH.md` — 10 acteurs du secteur + 5 références premium, avec liens, leçons et contre-signaux (copie interdite).
-3. `DESIGN_DIRECTION.md` — « Le Journal de la Miel », D1–D10, types d'en-tête A–D, budget hex, citations, gestes.
+3. `DESIGN_DIRECTION.md` — « Le Journal de l'Atelier », D1–D10, types d'en-tête A–D, budget hex, citations, gestes.
 4. `DESIGN_SYSTEM.md` — jetons (couleurs, échelle, rythme, rayons, ombres, focus, mouvement), composants, types d'en-tête, grille, breakpoints, budget.
 5. `REDESIGN_PLAN.md` — cartographie groupe → fichier, matrice de risques, plan de tests.
 
