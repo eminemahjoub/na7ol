@@ -228,8 +228,133 @@ Suite dédiée : **6/6**.
 
 ---
 
+## 7. Performance Lighthouse finale
+
+Rapports complets : [mobile HTML](qa-artifacts/lighthouse-final-v5/mobile.report.html) · [desktop HTML](qa-artifacts/lighthouse-final-v5/desktop.report.html).
+
+| Catégorie | Mobile | Desktop |
+|---|---:|---:|
+| Performance | **98** | **100** |
+| Accessibilité | **100** | **100** |
+| Bonnes pratiques | **100** | **100** |
+| SEO | **100** | **100** |
+
+| Métrique | Mobile | Desktop |
+|---|---:|---:|
+| First Contentful Paint | 1,8 s | 0,5 s |
+| Largest Contentful Paint | 1,8 s | 0,8 s |
+| Total Blocking Time | 50 ms | 0 ms |
+| Cumulative Layout Shift | 0 | 0 |
+| Speed Index | 1,8 s | 0,7 s |
+| Time to Interactive | 2,8 s | 0,8 s |
+| Poids initial mesuré | 560 KiB | 676 KiB |
+
+### Optimisations mesurées
+
+- les valeurs des compteurs sont présentes dans le HTML dès le départ ; JavaScript ne réécrit plus ces chiffres en boucle pendant le premier rendu ;
+- les fichiers variables Fraunces ont été allégés (normal environ 121 → 67 KiB, italic environ 150 → 82 KiB) tout en conservant les accents français utilisés ;
+- le hero possède des paliers WebP 800/1100/1280/1440/1600/2336 (le JPEG d'origine reste le `src` de repli) ; `sizes` reflète la mise à l'échelle pleine largeur réellement appliquée avant recadrage ;
+- les comparateurs ont un palier 640 px correctement recadré en 16:10, sans distorsion ;
+- les visuels d'atelier lourds ont des variantes responsive et le visuel chantier a été recompressé ;
+- les logos de header utilisent des variantes 132 px en `srcset` au lieu du badge 360 px systématique ;
+- la mascotte possède des paliers 180/240/360/469 et des `sizes` adaptés à son encombrement responsive ;
+- audit image Lighthouse : aucun item d'image gaspillée sur desktop, environ **4 KiB** restants sur mobile, correspondant à une compression encore possible de la petite mascotte ; la qualité visuelle a été privilégiée.
+
+### Limites d'interprétation performance
+
+Le serveur local Python répond en **HTTP/1.0 sans compression**. Lighthouse l'indique dans toutes les ressources (`protocol: http/1.0`) et estime encore :
+
+- environ **46 KiB** d'économie possible liée à la compression/transport ;
+- environ **8 KiB** CSS et **4 KiB** JavaScript de minification potentielle ;
+- un coût de CSS render-blocking variable selon les runs locaux — **480 ms mobile** et **80 ms desktop** dans les rapports finaux cités.
+
+Ces points ne sont pas traités comme des défauts bloquants ici : le projet est explicitement un site statique **sans étape de build**, avec CSS modulaire lisible. En production, HTTPS + compression + HTTP/2 réduiront fortement la pénalité de transport. Une concaténation/minification pourra être ajoutée plus tard si l'équipe accepte un build ou un artefact généré.
+
 ---
 
-## 7. Suites en cours de consolidation
+## 8. Vérification croisée Firefox
 
-Les mesures Lighthouse, la vérification croisée Firefox, le registre des défauts et les limites restantes sont repris dans la version finale du rapport.
+Rapport final : [firefox-webdriver-final-report.json](qa-artifacts/cross-browser/firefox-webdriver-final-report.json).
+
+| Contexte | Résultat |
+|---|---:|
+| Desktop 1440 | **10/10** |
+| Mobile demandé 390 | **12/12**, mais viewport réel **500 px** |
+
+Vérifié : titre, fontes Fraunces/Inter chargées, absence de débordement horizontal, fin d'animation hero, unicité sémantique, calcul de devis, ligne machine écrite, href WhatsApp pré-rempli, exclusivité FAQ, chargement de l'image du premier comparateur, menu mobile ouvrable/fermable par clics réels, défilement interne du menu.
+
+**Limite honnête :** Firefox headless/WebDriver impose ici une largeur minimale de 500 px même lorsque 390 px est demandé. Les vrais paliers 390/360 ont été couverts en Chrome ; Firefox sert de contrôle croisé moteur, pas de preuve petite largeur.
+
+Captures : [Firefox desktop](qa-artifacts/cross-browser/firefox-final-desktop-1440-hero.png) · [Firefox mobile](qa-artifacts/cross-browser/firefox-final-mobile-hero.png) · [menu mobile Firefox](qa-artifacts/cross-browser/firefox-final-mobile-nav.png).
+
+---
+
+## 9. Défauts confirmés et corrections effectuées
+
+| Gravité | Défaut confirmé pendant la QA | Correction vérifiée |
+|---|---|---|
+| Critique | Contact/rappel laissaient entendre qu'un message ou une demande avait été transmis alors qu'aucun backend n'existe | Copie honnête : demande « prête », « rien n'est encore parti », WhatsApp manuel ; tests de texte ajoutés |
+| Critique | Validation contact/rappel trop faible (téléphone libre, email non contrôlé, erreur peu reliée) | Validation téléphone/email, focus premier champ invalide, `aria-invalid`/`aria-describedby` |
+| Haute | Images avant/après non chargées correctement dans le rendu Chrome initial et cadre incohérent | Ressources/srcset recadrés en 16:10, structure de calques corrigée ; 0 image incomplète au scan final ; contrôle Firefox |
+| Haute | Menu mobile masqué par la feuille Devis à cause du contexte d'empilement du header | Menu déplacé hors header, z-index corrigé, vrais hit-tests ajoutés |
+| Haute | Débordement horizontal mobile provoqué par les révélations latérales | Clipping/fallbacks corrigés ; 0 débordement document de 360 à 1440 |
+| Haute | Navigation desktop sur plusieurs lignes | Espacements/paliers corrigés ; liens visibles sur une ligne de 44 px à 1280/1440 |
+| Haute | Panneau Devis auto-docké qui recouvrait la carte sans action utilisateur | Auto-dock supprimé ; ouverture explicite uniquement, réduction/fermeture disponibles |
+| Haute | Collision des statistiques du hero mobile | Grille/statistiques resserrées ; captures 360/390/768 inspectées |
+| Moyenne | Skip-link ne déplaçait pas réellement le focus | `tabindex="-1"` sur main/sections ; activation vérifiée |
+| Moyenne | Focus clavier pouvant sortir de la feuille Devis mobile et atteindre des contrôles couverts | Piège de focus, `role="dialog"`, `aria-modal`, pilule masquée pendant l'ouverture, restitution du focus |
+| Moyenne | Éléments en cours de fermeture encore accessibles au clavier pendant leur transition | États `inert` synchronisés sur menu mobile et panneau Devis |
+| Moyenne | `aria-modal`/verrou de la feuille persistaient après passage mobile → desktop | Synchronisation centralisée au resize ; suite responsive 4/4 |
+| Moyenne | Menu mobile inaccessible sur petites hauteurs car le body était verrouillé | Défilement interne + compaction verticale ; test 390 × 600 |
+| Moyenne | Navigation blanche peu lisible sur la partie photo claire de la couverture | Voile supérieur fonctionnel ajouté ; captures Chrome/Firefox inspectées |
+| Moyenne | Mascotte desktop trop dominante pour un « tampon » premium | Hauteur réduite, position équilibrée, `srcset/sizes` corrigés |
+| Moyenne | Compteurs réécrivaient les chiffres pendant le premier rendu mobile | Valeurs finales dans le HTML ; LCP mobile 1,8 s final |
+| Moyenne | Animations Web Animations API et scroll de pré-remplissage ignoraient le mouvement réduit | Écriture/mise à jour/suppression de lignes et saut Atelier → Contact instantanés ; suite réduite 6/6 |
+| Moyenne | Payload image inutile (logo 360 px pour 44 px, hero trop grand, comparateurs non adaptés) | Variantes responsive générées et vérifiées ; poids mobile 560 KiB |
+| Moyenne | Navigation/feuille laissait des états incohérents lors des changements de largeur | Fermeture/verrou synchronisés au resize, fallback `addListener` inclus |
+| Basse | Lien WhatsApp générique du footer non pré-rempli | Message d'accueil appliqué aux entrées WhatsApp génériques ; assertion automatisée |
+| Basse | État initial du bouton Devis incomplet (`aria-expanded`/`aria-controls`) | État initial cohérent et référence `aria-controls="devis-panel"` |
+| Basse | Absence de replis pour `svh`/`overflow: clip` sur navigateurs plus anciens | Déclarations `vh`/`hidden` ordonnées avant les valeurs modernes |
+| Basse | Petites fautes/formulations repérées en français et nom du concept incohérent entre documents | Corrections ciblées ; nom canonique aligné sur « Le Journal de l'Atelier » |
+
+---
+
+## 10. Limites restantes — non testées ou décisions assumées
+
+1. **Safari/iOS non exécuté** : aucun Safari n'est disponible sur cette machine Linux. Les fallbacks CSS ont été renforcés, mais un passage iPhone/Safari réel reste recommandé avant mise en ligne.
+2. **Pas d'appareil physique** : les cibles tactiles et gestes ont été vérifiés en émulation/CDP ; le rendu tactile, notch, luminosité et fontes réelles restent à confirmer sur téléphone.
+3. **Aucun message WhatsApp envoyé** : les liens `wa.me` ont été décodés et validés, jamais ouverts. Aucun client ni numéro réel n'a été contacté.
+4. **Serveur local non représentatif du transport production** : HTTP/1.0 sans gzip/brotli. Les alertes compression/document-latency doivent être re-mesurées sur l'hébergement final.
+5. **CSS/JS non minifiés** : décision maintenue pour préserver l'architecture statique sans build ; opportunité documentée, pas régression.
+6. **Photos de stock** : les visuels d'intervention/atelier doivent être remplacés par les photos réelles du client avant usage commercial, conformément au README/NOTICE.
+7. **Panneau Devis desktop volontairement flottant** : il peut recouvrir une partie du contenu lorsque l'utilisateur l'ouvre ; c'est le dock fonctionnel prévu par le design system, réductible/fermable.
+8. **Pilule de devis au footer** : elle peut rester visible pour permettre de retrouver une estimation en cours ; la barre sticky WhatsApp, elle, disparaît au footer pour éviter la duplication.
+9. **Rail mobile adapté** : les trois chiffres sont présentés en triptyque compact plutôt qu'en grand rail vertical, afin de préserver la lisibilité dans un viewport mobile. C'est une adaptation responsive, pas une absence.
+10. **Nom de domaine/production non validés** : canonical/OG/JSON-LD sont structurellement valides, mais la disponibilité réelle de `beeclean.tn` et les aperçus sociaux n'ont pas été testés en ligne.
+11. **Numéro/email à confirmer côté client** : `js/config.js` centralise les coordonnées utilisées pour les liens, mais leur exactitude métier n'a pas été validée par un appel ou un envoi réel.
+
+---
+
+## 11. Reproductibilité
+
+```bash
+# serveur
+python3 -m http.server 4173 --bind 0.0.0.0
+
+# contrôles statiques
+npm run check
+npm run check:js
+npm test
+
+# scan responsive multi-largeurs
+python3 scripts/browser_qa.py scan \
+  --url http://127.0.0.1:4173/ \
+  --out qa-artifacts/final-regression-scan-v6
+
+# interactions desktop/mobile + reduced-motion
+python3 scripts/browser_qa.py interactions \
+  --url http://127.0.0.1:4173/ \
+  --out qa-artifacts/final-regression-interactions-v6
+```
+
+Les artefacts conservés dans `qa-artifacts/` sont des preuves de travail locales. Ils ne sont pas nécessaires au fonctionnement du site et sont ignorés par git.
