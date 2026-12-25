@@ -149,7 +149,7 @@
 }
 
 /* — Mouvement : éventail latéral (intention « s'ouvrir en éventail ») — */
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
   html.js .panel[data-reveal] {
     transform: translateX(-2.5rem);
   }
