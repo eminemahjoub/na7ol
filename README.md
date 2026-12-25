@@ -1,7 +1,7 @@
 # Bee Clean — L'atelier de la propreté
 
 Site vitrine immersif, page unique, pour **Bee Clean** — société de nettoyage
-professionnel à Tunis. Positionnement : **« Le Journal de la Miel »** —
+professionnel à Tunis. Positionnement : **« Le Journal de l'Atelier »** —
 publication d'atelier (folios, planche de couverture, citations, menu imprimé)
 autour de la peau noire et or de l'abeille. Direction complète :
 `DESIGN_DIRECTION.md` · système : `DESIGN_SYSTEM.md` · rapport : `IMPLEMENTATION_REPORT.md`.
