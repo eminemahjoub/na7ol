@@ -19,9 +19,10 @@ let pillEl;
 let pillCountEl;
 let pillTotalEl;
 let whatsappEl;
+let callbackWhatsappEl;
 let subtitleEl;
 let state = 'docked-out';
-let carteSeen = false;
+let openerEl = null;
 
 /* ---------- Lecture de la carte ---------- */
 
@@ -102,9 +103,11 @@ function buildLine(meta, n) {
   const stepper = document.createElement('span');
   stepper.className = 'devis__line-qty';
   stepper.innerHTML =
-    '<button type="button" data-line-dec aria-label="Diminuer">−</button>' +
+    '<button type="button" data-line-dec>−</button>' +
     `<span data-line-count>${n}</span>` +
-    '<button type="button" data-line-inc aria-label="Augmenter">+</button>';
+    '<button type="button" data-line-inc>+</button>';
+  stepper.querySelector('[data-line-dec]')?.setAttribute('aria-label', `Diminuer la quantité — ${meta.label}`);
+  stepper.querySelector('[data-line-inc]')?.setAttribute('aria-label', `Augmenter la quantité — ${meta.label}`);
   li.appendChild(stepper);
 
   linesEl.appendChild(li);
