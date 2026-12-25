@@ -128,18 +128,22 @@ function updateLine(meta, n) {
   }
   if (span.textContent !== next) {
     span.textContent = next;
-    span.animate?.(
-      [{ opacity: 0.25, transform: 'translateY(-2px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-    );
+    if (!REDUCED) {
+      span.animate?.(
+        [{ opacity: 0.25, transform: 'translateY(-2px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    }
   }
   const count = li.querySelector('[data-line-count]');
   if (count && count.textContent !== String(n)) {
     count.textContent = String(n);
-    count.animate?.(
-      [{ transform: 'scale(1.35)', color: '#b8862c' }, { transform: 'scale(1)' }],
-      { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-    );
+    if (!REDUCED) {
+      count.animate?.(
+        [{ transform: 'scale(1.35)', color: '#b8862c' }, { transform: 'scale(1)' }],
+        { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    }
   }
 }
 
@@ -151,9 +155,10 @@ function removeLine(key) {
     [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-0.5rem)' }],
     { duration: 240, easing: 'ease-in' }
   );
-  if (anim) {
+  if (anim && !REDUCED) {
     anim.finished.catch(() => {}).then(() => li.remove());
   } else {
+    anim?.cancel?.();
     li.remove();
   }
 }
@@ -224,7 +229,7 @@ function updateTotal() {
 function updatePill() {
   if (!pillEl) return;
   const count = activeItems().reduce((sum, meta) => sum + qty.get(meta.key), 0);
-  const show = count > 0 || (carteSeen && state === 'docked-out');
+  const show = count > 0 && state === 'docked-out';
   pillEl.hidden = !show;
   if (pillCountEl) pillCountEl.textContent = String(count);
   if (pillTotalEl) pillTotalEl.textContent = `${fmt.format(grandTotal())} DT`;
