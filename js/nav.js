@@ -53,11 +53,32 @@ export function init() {
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      if (event.key === 'Escape' && open) {
         setOpen(false);
         toggle.focus();
+        return;
+      }
+      if (event.key !== 'Tab' || !open) return;
+      const focusable = [toggle, ...mobileNav.querySelectorAll('a[href]')];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !focusable.includes(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !focusable.includes(active))) {
+        event.preventDefault();
+        first.focus();
       }
     });
+
+    const wideViewport = window.matchMedia('(min-width: 60rem)');
+    const closeOnWide = (event) => {
+      if (event.matches) setOpen(false);
+    };
+    if (wideViewport.addEventListener) wideViewport.addEventListener('change', closeOnWide);
+    else wideViewport.addListener?.(closeOnWide);
   }
 
   /* — Lien actif selon la section visible — */
