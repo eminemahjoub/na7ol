@@ -530,6 +530,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
+  line-height: 1.35;
   text-transform: uppercase;
   color: var(--noir);
 }
@@ -547,5 +548,16 @@ body.devis-sheet-open {
 
 /* Avant JS : la barre est déjà hors champ (aucun flash au chargement) */
 html.js .sticky-bar {
+  visibility: hidden;
+  pointer-events: none;
   transform: translateY(120%);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.5s;
+}
+
+html.js .sticky-bar.is-visible {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
