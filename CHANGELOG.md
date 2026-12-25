@@ -4,12 +4,12 @@ Toutes les notables évolutions du site, format [Keep a Changelog](https://keepa
 
 ## [2.0.0] — 2026-12-22
 
-Redesign complet « Le Journal de la Miel » (8 phases, direction dans
+Redesign complet « Le Journal de l'Atelier » (8 phases, direction dans
 `DESIGN_DIRECTION.md`, système dans `DESIGN_SYSTEM.md`, rapport dans
 `IMPLEMENTATION_REPORT.md`).
 
 ### Changé
-- **Héros « planche de coupée »** : photo à 58 % avec filet doré sur la coupe,
+- **Héros « planche coupée »** : photo à 58 % avec filet doré sur la coupe,
   panneau de texte calibré, mascotte en tampon, bandeau théâtral à 25 % de la hauteur
 - **En-têtes typés** (folio / menu / règle / noir) + folios §01–§08 sur les sections
 - **La Carte réécrite** : menu imprimé, zébrure, filet d'or qui se dessine,
