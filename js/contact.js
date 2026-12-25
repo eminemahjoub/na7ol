@@ -46,8 +46,12 @@ export function init() {
         const match = [...serviceSelect.options].find((opt) => opt.value === wanted);
         if (match) serviceSelect.value = wanted;
       }
-      document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-      window.setTimeout(() => form.querySelector('[name="nom"]')?.focus(), 700);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelector('#contact')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      window.setTimeout(() => {
+        const active = document.activeElement;
+        if (active === document.body || active === btn) form.querySelector('[name="nom"]')?.focus();
+      }, reducedMotion ? 0 : 700);
     });
   });
 
@@ -57,13 +61,33 @@ export function init() {
     const data = new FormData(form);
     const nom = String(data.get('nom') || '').trim();
     const tel = String(data.get('telephone') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const nomOk = nom.length >= 2;
+    const telOk = validTelephone(tel);
+    const emailOk = validEmail(email);
 
-    form.querySelector('[name="nom"]')?.closest('.field')?.classList.toggle('is-invalid', !nom);
-    form.querySelector('[name="telephone"]')?.closest('.field')?.classList.toggle('is-invalid', !tel);
+    const nomInput = form.querySelector('[name="nom"]');
+    const telInput = form.querySelector('[name="telephone"]');
+    const emailInput = form.querySelector('[name="email"]');
+    [
+      [nomInput, nomOk],
+      [telInput, telOk],
+      [emailInput, emailOk]
+    ].forEach(([input, valid]) => {
+      input?.closest('.field')?.classList.toggle('is-invalid', !valid);
+      input?.setAttribute('aria-invalid', String(!valid));
+      if (valid) input?.removeAttribute('aria-describedby');
+      else input?.setAttribute('aria-describedby', 'contact-error');
+    });
 
-    if (!nom || !tel) {
+    if (!nomOk || !telOk || !emailOk) {
       if (error) error.hidden = false;
-      (nom ? form.querySelector('[name="telephone"]') : form.querySelector('[name="nom"]'))?.focus();
+      const firstInvalid = !nomOk
+        ? form.querySelector('[name="nom"]')
+        : !telOk
+          ? form.querySelector('[name="telephone"]')
+          : form.querySelector('[name="email"]');
+      firstInvalid?.focus();
       return;
     }
 
