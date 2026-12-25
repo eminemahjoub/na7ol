@@ -109,7 +109,7 @@
   gap: var(--space-xs);
   padding-top: var(--space-s);
   font-size: 0.78rem;
-  color: var(--white-45);
+  color: var(--white-50);
 }
 
 /* Mentions réelles : divulgations natives, aucun lien mort (audit C2) */
@@ -120,8 +120,9 @@
 }
 
 .site-footer__legality summary {
+  padding-block: 0.2rem;
   font-size: 0.78rem;
-  color: var(--white-45);
+  color: var(--white-50);
   cursor: pointer;
   text-decoration: underline;
   text-decoration-color: var(--white-18);
@@ -144,6 +145,19 @@
 .site-footer__legality p a {
   text-decoration: underline;
   text-decoration-color: var(--white-45);
+}
+
+@media (pointer: coarse) {
+  .site-footer__nav a,
+  .site-footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .site-footer__legality summary {
+    padding-block: 0.9rem;
+  }
 }
 
 @media (min-width: 48rem) {
