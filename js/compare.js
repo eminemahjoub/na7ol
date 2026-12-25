@@ -14,6 +14,7 @@ function setupCompare(figure) {
 
   const render = () => {
     frame.style.setProperty('--pos', `${position}%`);
+    frame.style.setProperty('--handle-shift', `${23 - position * 0.46}px`);
     handle.setAttribute('aria-valuenow', String(Math.round(position)));
   };
 
