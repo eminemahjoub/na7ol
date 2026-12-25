@@ -400,6 +400,22 @@ function bindDismiss() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && state !== 'docked-out') {
       closeDevis();
+      return;
+    }
+
+    if (event.key !== 'Tab' || !isMobile() || state === 'docked-out' || !root) return;
+    const focusable = [...root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')]
+      .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || !focusable.includes(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !focusable.includes(active))) {
+      event.preventDefault();
+      first.focus();
     }
   });
 
@@ -411,12 +427,17 @@ function bindDismiss() {
   });
 }
 
-function openDevis() {
+function openDevis(opener = null) {
+  openerEl = opener || document.activeElement;
   setState('docked');
+  window.setTimeout(() => {
+    if (state !== 'docked-out') root?.querySelector('[data-devis-toggle]')?.focus();
+  }, isMobile() ? 320 : 60);
 }
 
 function closeDevis() {
   setState('docked-out');
+  if (openerEl?.isConnected) openerEl.focus();
 }
 
 function toggleDevis() {
