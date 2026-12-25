@@ -2,6 +2,15 @@
 
 import { whatsappLink } from './config.js';
 
+function validTelephone(value) {
+  const digits = value.replace(/\D/g, '');
+  return /^\+?[0-9][0-9\s().-]{6,}$/.test(value) && digits.length >= 8 && digits.length <= 15;
+}
+
+function validEmail(value) {
+  return !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
 function formSummary(form) {
   const data = new FormData(form);
   const lines = [
