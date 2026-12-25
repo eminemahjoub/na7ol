@@ -114,6 +114,8 @@ Le site est passé d'un thème « template de ménage » (héros centré, post-i
 
 ## 8. Issues restantes (honnêtes)
 
+> **Mise à jour post-validation navigateur — 2026-12-25.** Les points 1, 2, 4 et 5 ci-dessous ont depuis été exécutés en Chrome/Firefox réels et mesurés avec Lighthouse ; les résultats et preuves à jour sont dans `QUALITY_ASSURANCE.md`. La liste originale est conservée ici comme état de fin d'implémentation.
+
 1. **Aucun rendu visuel observé** — la revue finale est une relecture de code ; un passage sur navigateur avant mise en ligne est recommandé.
 2. **`64rem` (dock du devis)** — seul breakpoint non migré : il dépend de la largeur réelle du panneau ouvert, non mesurable sans moteur de rendu.
 3. **Photos de stock** (comparateur, atelier) : à remplacer par les photos du client avant usage commercial — créditées README + NOTICE.
@@ -125,4 +127,4 @@ Le site est passé d'un thème « template de ménage » (héros centré, post-i
 
 ## 9. Déploiement
 
-Aucun changement d'infrastructure : site statique, `index.html` + `css/` + `js/` + `assets/` + `fonts/`. Aucun script de build à exécuter. Recommandé avant mise en ligne : vérification visuelle §9 de `QUALITY_ASSURANCE.md`, remplacement des photos de stock, et contrôle du formulaire sur le domaine réel.
+Aucun changement d'infrastructure : site statique, `index.html` + `css/` + `js/` + `assets/` + `fonts/`. Aucun script de build à exécuter. Recommandé avant mise en ligne : reprendre les limites de `QUALITY_ASSURANCE.md`, remplacer les photos de stock, confirmer les coordonnées et contrôler les liens de conversion sur le domaine réel.
