@@ -3,3 +3,5 @@ node_modules/
 *.log
 .cache/
 tmp/
+qa-artifacts/
+scripts/__pycache__/
