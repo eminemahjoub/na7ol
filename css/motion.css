@@ -45,7 +45,7 @@ html.js .hero__eyebrow { animation-delay: 0.15s; }
 html.js .hero__title { animation-delay: 0.3s; }
 html.js .hero__sub { animation-delay: 0.55s; }
 html.js .hero__ctas { animation-delay: 0.72s; }
-html.js .hero__theatre { animation-delay: 0.9s; }
+html.js .hero__theatre { animation-delay: 0.65s; }
 
 @keyframes hero-rise {
   from {
@@ -90,12 +90,15 @@ html.js .honeycomb-rule.is-revealed {
   html.js .compare[data-reveal] {
     opacity: 1;
     transform: none;
+  }
+
+  html.js .compare[data-reveal] .compare__frame {
     clip-path: inset(0 100% 0 0);
     transition: clip-path var(--dur) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
-  html.js .compare[data-reveal].is-revealed {
+  html.js .compare[data-reveal].is-revealed .compare__frame {
     clip-path: inset(0 0 0 0);
   }
 }
