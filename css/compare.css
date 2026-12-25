@@ -57,6 +57,20 @@
   pointer-events: none;
 }
 
+.compare__frame::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px rgba(11, 11, 11, 0.25);
+  pointer-events: none;
+}
+
 /* — Étiquettes — */
 .compare__tag {
   position: absolute;
@@ -87,20 +101,21 @@
   top: 0;
   bottom: 0;
   left: var(--pos, 50%);
-  width: 2px;
-  transform: translateX(-50%);
-  background: var(--paper);
-  box-shadow: 0 0 0 1px rgba(11, 11, 11, 0.25);
+  z-index: 2;
+  width: 2.75rem;
+  transform: translateX(calc(-50% + var(--handle-shift, 0px)));
   display: grid;
   place-items: center;
   outline-offset: 4px;
 }
 
 .compare__handle span {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: var(--radius-xs);
   background: var(--paper);
   color: var(--noir);
