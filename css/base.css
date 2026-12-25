@@ -115,6 +115,11 @@ strong {
   border-radius: 2px;
 }
 
+#main:focus,
+#main section:focus {
+  outline: none;
+}
+
 /* Sur les salles noires, l'anneau passe en miel clair (13:1) */
 .hero,
 .section--noir,
