@@ -314,13 +314,28 @@ function setState(next) {
   state = next;
   root?.setAttribute('data-state', next);
   const open = next !== 'docked-out';
+  if (root) root.inert = !open;
   const expanded = next === 'docked';
-  document.querySelector('[data-devis-toggle]')?.setAttribute('aria-expanded', String(expanded));
+  const toggle = document.querySelector('[data-devis-toggle]');
+  toggle?.setAttribute('aria-expanded', String(expanded));
+  toggle?.setAttribute('aria-label', expanded ? 'Réduire le devis' : 'Ouvrir le devis');
   document.body.classList.toggle('devis-sheet-open', isMobile() && open);
+  if (isMobile() && open) {
+    root?.setAttribute('role', 'dialog');
+    root?.setAttribute('aria-modal', 'true');
+  } else {
+    root?.removeAttribute('role');
+    root?.removeAttribute('aria-modal');
+  }
   updatePill();
 }
 
 /* ---------- Vues : lignes ↔ rappel 24 h ---------- */
+
+function validTelephone(value) {
+  const digits = value.replace(/\D/g, '');
+  return /^\+?[0-9][0-9\s().-]{6,}$/.test(value) && digits.length >= 8 && digits.length <= 15;
+}
 
 function showView(name) {
   root?.querySelectorAll('[data-devis-view]').forEach((view) => {
@@ -333,6 +348,7 @@ function bindViews() {
   const callbackBtn = root?.querySelector('[data-devis-callback]');
   const form = root?.querySelector('[data-devis-callback-form]');
   const success = root?.querySelector('[data-devis-callback-success]');
+  callbackWhatsappEl = root?.querySelector('[data-devis-callback-whatsapp]');
 
   callbackBtn?.addEventListener('click', () => {
     showView('callback');
@@ -357,11 +373,24 @@ function bindViews() {
     const tel = String(data.get('telephone') || '').trim();
     const valid = form.querySelector('[name="nom"]');
     const validTel = form.querySelector('[name="telephone"]');
-    valid?.closest('.field')?.classList.toggle('is-invalid', !nom);
-    validTel?.closest('.field')?.classList.toggle('is-invalid', !tel);
-    if (!nom || !tel) return;
+    const nomOk = nom.length >= 2;
+    const telOk = validTelephone(tel);
+    valid?.closest('.field')?.classList.toggle('is-invalid', !nomOk);
+    validTel?.closest('.field')?.classList.toggle('is-invalid', !telOk);
+    valid?.setAttribute('aria-invalid', String(!nomOk));
+    validTel?.setAttribute('aria-invalid', String(!telOk));
+    if (!nomOk || !telOk) {
+      (!nomOk ? valid : validTel)?.focus();
+      return;
+    }
+    if (callbackWhatsappEl) {
+      callbackWhatsappEl.href = whatsappLink(callbackMessage(nom, tel));
+    }
     form.hidden = true;
-    if (success) success.hidden = false;
+    if (success) {
+      success.hidden = false;
+      success.focus();
+    }
   });
 }
 
