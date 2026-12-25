@@ -63,6 +63,13 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
+.site-footer__nav a,
+.site-footer__contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
 .site-footer a:hover {
   color: var(--gold-bright);
 }
