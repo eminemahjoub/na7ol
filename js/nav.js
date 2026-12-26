@@ -1,31 +1,50 @@
-// Bee Clean — navigation : en-tête, lien actif, menu mobile
-
-const HEADER_SOLID_AT = 24;
+// Bee Clean — navigation corporate : menu mobile, état actif, contraste sticky
 
 export function init() {
   const header = document.querySelector('[data-header]');
   const toggle = document.querySelector('[data-nav-toggle]');
   const mobileNav = document.querySelector('[data-mobile-nav]');
-  const navLinks = [...document.querySelectorAll('.nav__list a, .mobile-nav__list a')];
+  const navLinks = [...document.querySelectorAll('[data-nav-link]')];
 
-  /* — En-tête posé après le hero — */
+  /* — Ombre discrète après le premier défilement — */
   if (header) {
     const onScroll = () => {
-      header.classList.toggle('is-solid', window.scrollY > HEADER_SOLID_AT);
+      header.classList.toggle('is-solid', window.scrollY > 12);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* — Menu mobile — */
+  /* — État actif des liens — */
+  const linkedSections = navLinks
+    .map((link) => {
+      const id = link.getAttribute('href')?.slice(1);
+      return id ? [link, document.getElementById(id)] : null;
+    })
+   .filter((pair) => pair && pair[1]);
+
+  const updateActive = () => {
+    if (!linkedSections.length) return;
+    const probe = window.scrollY + (header?.offsetHeight || 0) + 96;
+    let activeId = linkedSections[0][1].id;
+    linkedSections.forEach(([, section]) => {
+      if (section.offsetTop <= probe) activeId = section.id;
+    });
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${activeId}`);
+    });
+  };
+  updateActive();
+  window.addEventListener('scroll', updateActive, { passive: true });
+  window.addEventListener('resize', updateActive);
+
+  /* — Menu mobile accessible — */
   if (toggle && mobileNav) {
     const setOpen = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
-      header?.classList.toggle('is-menu-open', open);
       if (open) {
         mobileNav.inert = false;
         mobileNav.removeAttribute('hidden');
-        // double rAF : le navigateur peint l'état initial, puis joue la transition
         requestAnimationFrame(() => {
           requestAnimationFrame(() => mobileNav.classList.add('is-open'));
         });
@@ -34,12 +53,11 @@ export function init() {
         mobileNav.inert = true;
         mobileNav.classList.remove('is-open');
         document.body.style.overflow = '';
-        // laisse la transition de sortie se terminer
         window.setTimeout(() => {
           if (!mobileNav.classList.contains('is-open')) {
             mobileNav.setAttribute('hidden', '');
           }
-        }, 550);
+        }, 520);
       }
     };
 
@@ -73,35 +91,11 @@ export function init() {
       }
     });
 
-    const wideViewport = window.matchMedia('(min-width: 60rem)');
+    const wideViewport = window.matchMedia('(min-width: 64rem)');
     const closeOnWide = (event) => {
       if (event.matches) setOpen(false);
     };
     if (wideViewport.addEventListener) wideViewport.addEventListener('change', closeOnWide);
     else wideViewport.addListener?.(closeOnWide);
-  }
-
-  /* — Lien actif selon la section visible — */
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if (sections.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => {
-            const active =
-              link.getAttribute('href') === `#${entry.target.id}`;
-            link.classList.toggle('is-active', active);
-            if (active) link.setAttribute('aria-current', 'true');
-            else link.removeAttribute('aria-current');
-          });
-        });
-      },
-      { rootMargin: '-35% 0px -55% 0px' }
-    );
-    sections.forEach((section) => io.observe(section));
   }
 }

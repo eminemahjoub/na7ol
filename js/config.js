@@ -1,16 +1,15 @@
 // Bee Clean — configuration centrale
-// ⚠️ Remplacez le numéro et l'URL par les coordonnées réelles de l'atelier.
+// ⚠️ Coordonnées reprises du projet existant. À confirmer par Bee Clean avant production.
 
 export const SITE = {
-  /** Numéro international sans « + » — sert aux liens wa.me et tel: */
+  /** Numéro international sans « + » — utilisé pour wa.me et tel: */
   phoneIntl: '21698412507',
-  /** Affichage humain : */
   phoneDisplay: '+216 98 412 507',
   email: 'atelier@beeclean.tn',
   url: 'https://beeclean.tn/',
-  /** Message par défaut quand on lance une conversation sans devis : */
+  serviceArea: 'Grand Tunis, Tunisie',
   whatsappHello:
-    'Bonjour Bee Clean 👋 Je souhaite un devis pour un nettoyage. Pouvez-vous me rappeler ?'
+    'Bonjour Bee Clean, je souhaite demander un devis pour une prestation de nettoyage.'
 };
 
 /** Construit un lien WhatsApp profond (wa.me) avec message pré-rempli. */

@@ -1,214 +1,41 @@
-/* Bee Clean — styles : motion */
-
 /* =========================================================
-   Bee Clean — Mouvement : révélations, entrées, parallaxe
-   États cachés uniquement si JS actif (html.js)
-
-   REGISTRE DES GESTES — une intention par section
-   (DESIGN_DIRECTION §5) :
-   · Défaut        → fade « se poser » (têtes de section, FAQ)
-   · Carte         → déroulé en fondu SANS montée (filet hover = dessin)
-   · Avant/Après   → volet clip horizontal        (compare.css ici)
-   · Atelier       → éventail latéral             (atelier.css)
-   · Engagements   → snap court + numéro qui claque (engagements.css)
-   · Chronique     → épinglé scroll               (chronique.css)
-   · Témoignages   → guillemet qui se pose        (temoignages.css)
-   · Couverture    → hero-rise + tampon mascotte  (hero.css)
-   Règle : zéro mouvement qui n'explique pas un état.
+   Bee Clean — Mouvement sobre
+   Une seule intention : aider la lecture, jamais décorer.
    ========================================================= */
 
 html.js [data-reveal] {
   opacity: 0;
-  transform: translateY(1.6rem);
+  transform: translateY(1.1rem);
   transition:
-    opacity var(--dur-slow) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
+    opacity 620ms var(--ease-out),
+    transform 620ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 html.js [data-reveal].is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* — Entrée du hero (une fois le DOM prêt) — */
-html.js .hero__eyebrow,
-html.js .hero__title,
-html.js .hero__sub,
-html.js .hero__ctas,
-html.js .hero__theatre {
-  opacity: 0;
-  animation: hero-rise 1s var(--ease-out) forwards;
+.service-card,
+.price-item,
+.why-card,
+.process-step {
+  will-change: transform;
 }
-
-html.js .hero__eyebrow { animation-delay: 0.15s; }
-html.js .hero__title { animation-delay: 0.3s; }
-html.js .hero__sub { animation-delay: 0.55s; }
-html.js .hero__ctas { animation-delay: 0.72s; }
-html.js .hero__theatre { animation-delay: 0.65s; }
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(2rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* — Filets alvéolaires qui se dessinent — */
-html.js .honeycomb-rule {
-  opacity: 0;
-  transform: scaleX(0.85);
-  transition:
-    opacity var(--dur-slow) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
-}
-
-html.js .honeycomb-rule.is-revealed {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-/* — La Carte : les lignes se déroulent en fondu, sans montée — */
-@media (prefers-reduced-motion: no-preference) {
-  html.js .carte__item[data-reveal] {
-    transform: none;
-    transition: opacity 0.5s var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  html.js .carte__item[data-reveal].is-revealed {
-    transform: none;
-  }
-}
-
-/* — Avant/Après : révélation en volet (intention « se découvrir ») — */
-@media (prefers-reduced-motion: no-preference) {
-  html.js .compare[data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-
-  html.js .compare[data-reveal] .compare__frame {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path var(--dur) var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  html.js .compare[data-reveal].is-revealed .compare__frame {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-/* — L'image du hero respire légèrement — */
-@media (prefers-reduced-motion: no-preference) {
-  html.js .hero__media img {
-    transition: transform 0.2s linear;
-  }
-}
-
-/* =========================================================
-   Mouvement réduit : tout devient instantané
-   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
-
-  html.js [data-reveal],
-  html.js .honeycomb-rule,
-  html.js .hero__eyebrow,
-  html.js .hero__title,
-  html.js .hero__sub,
-  html.js .hero__ctas,
-  html.js .hero__theatre {
+  html.js [data-reveal] {
     opacity: 1;
     transform: none;
-    animation: none;
+    transition: none;
   }
 
-  .compare__frame {
-    cursor: default;
-  }
-}
-
-/* =========================================================
-   Impression : la page devient un document sobre
-   ========================================================= */
-
-@media print {
-  .site-header,
-  .devis,
-  .devis-pill,
-  .sticky-bar,
-  .hero__scroll,
-  .mobile-nav,
-  .skip-link {
-    display: none !important;
-  }
-
-  body {
-    background: #fff;
-    color: #000;
-  }
-
-  .hero {
-    min-height: auto;
-    color: #000;
-    padding-top: 0;
-  }
-
-  .hero__media {
-    display: none;
-  }
-
-  .section,
-  .chronique {
-    padding-block: 1.5cm;
-    break-inside: avoid;
-  }
-
-  .section--noir,
-  .site-footer {
-    background: #fff !important;
-    color: #000 !important;
-  }
-
-  a[href^='http']::after {
-    content: ' (' attr(href) ')';
-    font-size: 0.8em;
-    color: #555;
-  }
-}
-
-/* Lisibilité après aplatissement des fonds verts à l'impression */
-@media print {
-  .section--noir .section-lede,
-  .section--noir .engagements__text p,
-  .section--noir .contact__channels li,
-  .site-footer p,
-  .site-footer li,
-  .site-footer__tagline {
-    color: #333 !important;
-  }
-
-  .section--noir .kicker,
-  .site-footer__title,
-  .site-footer__badges li {
-    color: #8a6a1f !important;
-    border-color: #8a6a1f !important;
+  .service-card__media img,
+  .price-item,
+  .why-card,
+  .process-step {
+    transition: none !important;
+    transform: none !important;
   }
 }

@@ -1,27 +1,7 @@
 /* =========================================================
    Bee Clean — Jetons de design
-   L'atelier de la propreté : noir d'abeille, jaune miel, papier.
+   Direction corporate : précision, clarté, confiance.
    ========================================================= */
-
-@font-face {
-  font-family: 'Fraunces';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('../fonts/fraunces-latin-full-normal.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Fraunces';
-  font-style: italic;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('../fonts/fraunces-latin-full-italic.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
 @font-face {
   font-family: 'Inter';
@@ -34,92 +14,83 @@
 }
 
 :root {
-  /* — Couleurs : la peau de l'abeille — */
-  --noir: #161616;
-  --noir-profond: #0b0b0b;
-  --cendre: #7a5c00;
-  --gold: #f9be00;
-  --gold-bright: #ffd84d;
-  --gold-deep: #8a6600;      /* 4,6:1 sur papier-dim — AA partout */
-  --paper: #faf8f4;
-  --paper-dim: #f2efe7;
-  --paper-warm: #f7f1e3;
-  --ink: #171717;
+  /* Palette imposée */
+  --yellow: #F5C928;
+  --black: #171717;
+  --white: #FFFFFF;
+  --light: #F4F4F1;
+  --grey: #6B7280;
+
+  /* Dérivés fonctionnels */
+  --black-deep: #0d0d0d;
+  --ink: var(--black);
+  --ink-80: rgba(23, 23, 23, 0.8);
   --ink-70: rgba(23, 23, 23, 0.7);
-  --ink-50: rgba(23, 23, 23, 0.62); /* AA sur papier ET papier-dim (4,9:1) */
-  --ink-30: rgba(23, 23, 23, 0.3);
+  --ink-60: rgba(23, 23, 23, 0.6);
+  --ink-45: rgba(23, 23, 23, 0.45);
+  --ink-18: rgba(23, 23, 23, 0.18);
   --ink-12: rgba(23, 23, 23, 0.12);
-  --white-90: rgba(250, 248, 244, 0.9);
-  --white-70: rgba(250, 248, 244, 0.7);
-  --white-45: rgba(250, 248, 244, 0.45);
-  --white-50: rgba(250, 248, 244, 0.5);
-  --white-18: rgba(250, 248, 244, 0.18);
-  --whatsapp: #25d366;
+  --ink-08: rgba(23, 23, 23, 0.08);
+  --white-90: rgba(255, 255, 255, 0.9);
+  --white-75: rgba(255, 255, 255, 0.75);
+  --white-60: rgba(255, 255, 255, 0.6);
+  --white-18: rgba(255, 255, 255, 0.18);
+  --white-12: rgba(255, 255, 255, 0.12);
+  --yellow-soft: rgba(245, 201, 40, 0.16);
+  --yellow-dark: #6f5600;
+  --error: #b42318;
+  --error-light: #ffb4aa;
+  --whatsapp: #1faa53;
 
-  /* — Typographie — */
-  --serif: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  /* Typographie */
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --step--1: clamp(0.84rem, 0.8rem + 0.16vw, 0.93rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.11rem);
+  --step-1: clamp(1.16rem, 1.08rem + 0.42vw, 1.42rem);
+  --step-2: clamp(1.42rem, 1.26rem + 0.78vw, 1.9rem);
+  --step-3: clamp(1.82rem, 1.52rem + 1.45vw, 2.75rem);
+  --step-4: clamp(2.35rem, 1.88rem + 2.35vw, 4rem);
+  --leading-tight: 1.05;
+  --leading-snug: 1.22;
+  --leading-normal: 1.65;
+  --tracking-caps: 0.12em;
 
-  --step--1: clamp(0.82rem, 0.78rem + 0.2vw, 0.92rem);
-  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
-  --step-2: clamp(1.5rem, 1.32rem + 0.9vw, 2rem);
-  --step-3: clamp(1.9rem, 1.6rem + 1.5vw, 2.75rem);
-  --step-4: clamp(2.4rem, 1.9rem + 2.6vw, 4rem);
-  --step-5: clamp(3rem, 2.1rem + 4.4vw, 6rem);
-  --step-6: clamp(3.4rem, 1.9rem + 7vw, 8.5rem);
-
-  --leading-tight: 1.02;
-  --leading-snug: 1.15;
-  --leading-normal: 1.6;
-  --tracking-caps: 0.16em;
-
-  /* — Espaces — */
-  --space-2xs: clamp(0.4rem, 0.35rem + 0.2vw, 0.55rem);
-  --space-xs: clamp(0.7rem, 0.6rem + 0.3vw, 0.9rem);
-  --space-s: clamp(1.1rem, 1rem + 0.5vw, 1.5rem);
+  /* Espacements */
+  --space-2xs: clamp(0.42rem, 0.38rem + 0.2vw, 0.55rem);
+  --space-xs: clamp(0.7rem, 0.62rem + 0.35vw, 0.95rem);
+  --space-s: clamp(1.1rem, 0.98rem + 0.55vw, 1.5rem);
   --space-m: clamp(1.8rem, 1.5rem + 1vw, 2.6rem);
-  --space-l: clamp(3rem, 2.4rem + 2.4vw, 4.5rem);
-  --space-xl: clamp(4.5rem, 3.4rem + 4.5vw, 7.5rem);
-  --space-2xl: clamp(6rem, 4.2rem + 7vw, 10rem);
+  --space-l: clamp(2.8rem, 2.25rem + 2.2vw, 4.5rem);
+  --space-xl: clamp(4.2rem, 3.1rem + 4.5vw, 7rem);
+  --space-2xl: clamp(5.5rem, 4rem + 6vw, 9rem);
 
-  /* — Traits & rayons — */
-  --rule: 1px solid var(--ink-12);
-  --rule-gold: 1px solid rgba(249, 190, 0, 0.55);
-  --rule-light: 1px solid var(--white-18);
-  --rule-strong: 1px solid var(--ink-30);
-  /* Rayons du « Journal » : rien d'arrondi qui ne le mérite.
-     --radius-pill est réservé au skip-link (cas d'usage accessibilité). */
-  --radius-none: 0;
-  --radius-xs: 2px;
-  --radius-s: 4px;
+  /* Forme */
+  --radius-xs: 3px;
+  --radius-s: 5px;
+  --radius-m: 8px;
   --radius-pill: 999px;
+  --rule: 1px solid var(--ink-12);
+  --rule-light: 1px solid var(--white-18);
+  --shadow-header: 0 1px 0 rgba(23, 23, 23, 0.08), 0 12px 34px rgba(23, 23, 23, 0.06);
+  --shadow-panel: 0 20px 50px rgba(0, 0, 0, 0.18);
 
-  /* — Ombres : deux flottants réels uniquement (DESIGN_SYSTEM §4.3) — */
-  --shadow-panel: -8px 0 40px rgba(0, 0, 0, 0.2);
-  --shadow-sticky: 0 -8px 24px rgba(0, 0, 0, 0.14);
+  /* Accessibilité */
+  --focus: #8a6800;
+  --focus-dark: var(--yellow);
 
-  /* — Focus adaptatif (WCAG 1.4.11 / 2.2) : ≥3:1 sur chaque surface — */
-  --focus: #8f6a00;       /* sur papier : 4,7:1 */
-  --focus-dark: #ffd84d;  /* sur noir   : 13:1  */
-
-  /* — Mouvement — */
+  /* Mouvement */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 0.28s;
-  --dur: 0.55s;
-  --dur-slow: 0.9s;
+  --dur-fast: 0.22s;
+  --dur: 0.48s;
+  --dur-slow: 0.75s;
 
-  /* — Z-index — */
-  --z-header: 60;
-  --z-pill: 78;
-  --z-stickybar: 80;
-  --z-devis: 85;
-  --z-nav-mobile: 90;
-
-  /* — Mesures — */
-  --container: 76rem;
-  --container-narrow: 54rem;
+  /* Mesures */
+  --container: 74rem;
+  --container-narrow: 52rem;
   --header-h: 4.5rem;
-  --devis-w: 23.5rem;
+
+  /* Z-index */
+  --z-header: 80;
+  --z-mobile-nav: 90;
 }

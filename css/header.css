@@ -1,139 +1,105 @@
 /* =========================================================
-   Bee Clean — En-tête : transparent sur le hero, posé ensuite
+   Bee Clean — Navigation corporate
    ========================================================= */
 
 .site-header {
-  position: fixed;
-  inset: 0 0 auto 0;
+  position: sticky;
+  top: 0;
   z-index: var(--z-header);
-  color: var(--paper);
-  transition:
-    background-color var(--dur) var(--ease-out),
-    color var(--dur) var(--ease-out),
-    box-shadow var(--dur) var(--ease-out);
+  height: var(--header-h);
+  background: var(--white);
+  color: var(--black);
+  border-bottom: 1px solid var(--ink-08);
+}
+
+.site-header.is-solid {
+  box-shadow: var(--shadow-header);
 }
 
 .site-header__inner {
   display: flex;
+  height: var(--header-h);
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-s);
-  height: var(--header-h);
+  gap: 1.5rem;
 }
 
-/* État « posé » : papier opaque + filet — imprimé, pas verre (D6) */
-.site-header.is-solid {
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 1px 0 var(--ink-12);
-}
-
-/* — Marque — */
 .brand {
   display: inline-flex;
+  min-height: 2.75rem;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
+  color: var(--black);
   text-decoration: none;
 }
 
-.brand__mark {
-  position: relative;
+.brand__badge {
   width: 2.75rem;
   height: 2.75rem;
   flex: 0 0 auto;
-  transition: transform var(--dur) var(--ease-out);
 }
 
-.brand:hover .brand__mark {
-  transform: rotate(8deg) scale(1.05);
-}
-
-/* Le vrai logo Bee Clean : cercle blanc sur photo sombre, cercle noir sur papier */
-.brand__badge {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.brand__badge--on-light {
-  display: none;
-}
-
-.site-header.is-solid .brand__badge--on-dark {
-  display: none;
-}
-
-.site-header.is-solid .brand__badge--on-light {
-  display: block;
-}
-
-/* Menu mobile ouvert : retour au fond noir */
-.site-header.is-menu-open .brand__badge--on-dark {
-  display: block;
-}
-
-.site-header.is-menu-open .brand__badge--on-light {
-  display: none;
+.brand__text {
+  display: grid;
+  line-height: 1.05;
 }
 
 .brand__name {
-  font-family: var(--serif);
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+  font-weight: 820;
+  letter-spacing: -0.025em;
 }
 
-.brand__name em {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold);
+.brand__baseline {
+  margin-top: 0.16rem;
+  color: var(--grey);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.site-header.is-solid .brand__name em {
-  color: var(--gold-deep);
-}
-
-/* — Navigation — */
-.nav__list {
+.nav {
   display: none;
+  min-width: 0;
+}
+
+.nav__list {
+  display: flex;
   align-items: center;
-  gap: clamp(0.8rem, 1.4vw, 1.35rem);
+  gap: clamp(1.1rem, 2.2vw, 2rem);
+  list-style: none;
 }
 
 .nav__list a {
   position: relative;
   display: inline-flex;
-  align-items: center;
   min-height: 2.75rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  align-items: center;
+  color: var(--ink-80);
+  font-size: 0.95rem;
+  font-weight: 650;
   text-decoration: none;
-  padding-block: 0.4em;
   white-space: nowrap;
-  opacity: 0.85;
-  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-/* Filet actif : 2 px, miel foncé (contraste 4,7:1 sur papier) */
 .nav__list a::after {
   content: '';
   position: absolute;
+  right: 0;
+  bottom: 0.2rem;
   left: 0;
-  bottom: 0;
-  width: 100%;
   height: 2px;
-  background: var(--gold-deep);
+  background: var(--yellow);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform var(--dur) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .nav__list a:hover,
 .nav__list a.is-active {
-  opacity: 1;
+  color: var(--black);
 }
 
 .nav__list a:hover::after,
@@ -141,181 +107,138 @@
   transform: scaleX(1);
 }
 
-/* — Actions — */
 .site-header__actions {
   display: flex;
   align-items: center;
-  gap: clamp(0.8rem, 1.5vw, 1.4rem);
+  gap: 0.75rem;
 }
 
-.header-phone {
-  display: none;
-  align-items: center;
-  min-height: 2.75rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-decoration: none;
-  white-space: nowrap;
-  opacity: 0.9;
-}
-
-.header-phone:hover {
-  opacity: 1;
-  color: var(--gold-deep);
-}
-
-.header-devis {
+.site-header__cta {
   display: none;
 }
 
-/* — Bascule mobile — */
 .nav-toggle {
+  display: inline-grid;
   width: 2.75rem;
   height: 2.75rem;
-  display: grid;
   place-items: center;
+  border: 1px solid var(--ink-18);
   border-radius: var(--radius-xs);
-  border: 1px solid currentColor;
-  opacity: 0.9;
+  background: var(--white);
+  color: var(--black);
+  cursor: pointer;
 }
 
 .nav-toggle__lines {
-  display: grid;
-  gap: 5px;
-  width: 1.05rem;
+  position: relative;
+  display: block;
+  width: 1.25rem;
+  height: 0.9rem;
 }
 
 .nav-toggle__lines i {
-  height: 1.5px;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
   background: currentColor;
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    top var(--dur-fast) var(--ease-out);
+}
+
+.nav-toggle__lines i:first-child {
+  top: 0;
+}
+
+.nav-toggle__lines i:last-child {
+  top: 0.65rem;
 }
 
 .nav-toggle[aria-expanded='true'] .nav-toggle__lines i:first-child {
-  transform: translateY(3.25px) rotate(45deg);
+  top: 0.32rem;
+  transform: rotate(42deg);
 }
 
 .nav-toggle[aria-expanded='true'] .nav-toggle__lines i:last-child {
-  transform: translateY(-3.25px) rotate(-45deg);
+  top: 0.32rem;
+  transform: rotate(-42deg);
 }
 
-/* — Panneau mobile — */
+/* — Menu mobile — */
 .mobile-nav {
   position: fixed;
-  inset: 0;
-  z-index: calc(var(--z-nav-mobile) - 1);
-  background: var(--noir);
-  color: var(--paper);
-  padding: calc(var(--header-h) + 2rem) clamp(1.5rem, 6vw, 3rem) 2.5rem;
+  inset: var(--header-h) 0 0 0;
+  z-index: var(--z-mobile-nav);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2rem;
+  padding: 1.3rem clamp(1rem, 5vw, 2rem) max(1.3rem, env(safe-area-inset-bottom));
   overflow-y: auto;
-  overscroll-behavior: contain;
-  opacity: 0;
+  background: var(--black);
+  color: var(--white);
+  transform: translateX(100%);
   visibility: hidden;
-  transform: translateY(-1.5%);
   transition:
-    opacity var(--dur) var(--ease-out),
     transform var(--dur) var(--ease-out),
     visibility var(--dur);
 }
 
 .mobile-nav.is-open {
-  opacity: 1;
+  transform: translateX(0);
   visibility: visible;
-  transform: translateY(0);
 }
 
 .mobile-nav__list {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.2rem;
+  list-style: none;
 }
 
 .mobile-nav__list a {
-  display: block;
-  font-family: var(--serif);
-  font-size: clamp(1.7rem, 6.5vw, 2.4rem);
-  font-weight: 500;
+  display: flex;
+  min-height: 3.6rem;
+  align-items: center;
+  border-bottom: 1px solid var(--white-12);
+  color: var(--white);
+  font-size: clamp(1.35rem, 6vw, 2rem);
+  font-weight: 760;
+  letter-spacing: -0.03em;
   text-decoration: none;
-  padding-block: 0.28em;
-  border-bottom: var(--rule-light);
-  transition: color var(--dur-fast) var(--ease-out), padding-left var(--dur-fast) var(--ease-out);
 }
 
-.mobile-nav__list a:hover,
-.mobile-nav__list a[aria-current] {
-  color: var(--gold-bright);
-  padding-left: 0.35em;
+.mobile-nav__list a.is-active {
+  color: var(--yellow);
 }
 
 .mobile-nav__foot {
-  display: grid;
-  gap: 0.8rem;
-  justify-items: start;
+  padding-top: 1.2rem;
 }
 
-.mobile-nav__foot p {
-  font-size: var(--step--1);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--white-50);
+@media (min-width: 48rem) {
+  .site-header__cta {
+    display: inline-flex;
+  }
 }
 
-@media (max-height: 48rem) {
+@media (min-width: 64rem) {
+  .nav {
+    display: block;
+  }
+
+  .nav-toggle,
   .mobile-nav {
-    padding-top: calc(var(--header-h) + 1rem);
-    padding-bottom: 1.25rem;
-    gap: 1rem;
-  }
-
-  .mobile-nav__list a {
-    padding-block: 0.18em;
-  }
-
-  .mobile-nav__foot {
-    gap: 0.6rem;
-  }
-}
-
-/* — Barre supérieure en mode « menu ouvert » — */
-.site-header.is-menu-open {
-  z-index: var(--z-nav-mobile);
-  color: var(--paper);
-  background: transparent;
-  box-shadow: none;
-}
-
-/* — Écrans larges — */
-/* 60–80rem : la nav tient à 7 liens — Témoignages n'apparaît qu'à 80rem */
-@media (min-width: 60rem) and (max-width: 79.99rem) {
-  .nav__list li:nth-child(6) {
     display: none;
   }
 }
 
-@media (min-width: 60rem) and (max-width: 74.99rem) {
-  .site-header .header-phone {
+@media (max-width: 30rem) {
+  .brand__baseline {
     display: none;
   }
-}
 
-@media (min-width: 60rem) {
-  .nav__list {
-    display: flex;
-  }
-
-  .header-phone {
-    display: inline-flex;
-  }
-
-  .header-devis {
-    display: inline-flex;
-  }
-
-  .nav-toggle {
-    display: none;
+  .brand__badge {
+    width: 2.45rem;
+    height: 2.45rem;
   }
 }

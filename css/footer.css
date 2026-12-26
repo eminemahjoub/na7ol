@@ -1,173 +1,96 @@
 /* =========================================================
-   Bee Clean — Pied de page : minimal, badges, mentions
+   Bee Clean — Pied de page corporate
    ========================================================= */
 
 .site-footer {
-  background: var(--noir-profond);
-  color: var(--white-70);
-  padding-top: var(--space-l);
-  padding-bottom: calc(var(--space-l) + 4.5rem); /* place pour la barre fixe mobile */
+  background: var(--black-deep);
+  color: var(--white-75);
+  padding-block: var(--space-l) var(--space-m);
 }
 
 .site-footer__grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-m);
-  padding-bottom: var(--space-m);
-  border-bottom: var(--rule-light);
+  padding-bottom: var(--space-l);
+  border-bottom: 1px solid var(--white-12);
 }
 
 .brand--footer {
-  color: var(--paper);
-  display: inline-block;
+  color: var(--white);
 }
 
-/* Le logo complet, lisible, sur le fond noir */
-.site-footer__logo {
-  width: clamp(6.5rem, 12vw, 8.5rem);
-  height: auto;
-  border-radius: 50%;
-  transition: transform var(--dur) var(--ease-out);
+.brand--footer .brand__baseline {
+  color: var(--white-60);
 }
 
-.brand--footer:hover .site-footer__logo {
-  transform: rotate(6deg) scale(1.04);
-}
-
-.site-footer__tagline {
-  margin-top: var(--space-xs);
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: var(--step-0);
-  color: var(--white-70);
-}
-
-.site-footer__title {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0.8rem;
-}
-
-.site-footer__nav ul,
-.site-footer__contact ul {
-  display: grid;
-  gap: 0.5rem;
+.site-footer__brand p {
+  margin-top: 1.1rem;
+  max-width: 24rem;
+  color: var(--white-60);
   font-size: var(--step--1);
 }
 
-.site-footer a {
-  text-decoration: none;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.site-footer__nav a,
-.site-footer__contact a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.5rem;
-}
-
-.site-footer a:hover {
-  color: var(--gold-bright);
-}
-
-/* — Badges — */
-/* Badges : caps sans fond, séparées par un filet — plus de capsules */
-.site-footer__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0;
-  padding-block: var(--space-s);
-  border-bottom: var(--rule-light);
-}
-
-.site-footer__badges li {
-  padding: 0;
-  border: 0;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+.site-footer__col h2 {
+  margin-bottom: 0.9rem;
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
-  color: var(--gold-bright);
 }
 
-.site-footer__badges li + li::before {
-  content: '·';
-  margin-inline: 0.9em;
-  color: var(--white-45);
+.site-footer__col ul {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
 }
 
-/* — Mentions — */
-.site-footer__legal {
-  display: flex;
-  flex-wrap: wrap;
+.site-footer__col a {
+  display: inline-flex;
+  min-height: 1.75rem;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs);
-  padding-top: var(--space-s);
-  font-size: 0.78rem;
-  color: var(--white-50);
-}
-
-/* Mentions réelles : divulgations natives, aucun lien mort (audit C2) */
-.site-footer__legalities {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.4rem;
-}
-
-.site-footer__legality summary {
-  padding-block: 0.2rem;
-  font-size: 0.78rem;
-  color: var(--white-50);
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--white-18);
-  text-underline-offset: 0.25em;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.site-footer__legality summary:hover {
-  color: var(--gold-bright);
-}
-
-.site-footer__legality p {
-  margin-top: 0.7rem;
-  max-width: 36rem;
-  font-size: 0.78rem;
-  line-height: 1.65;
-  color: var(--white-70);
-}
-
-.site-footer__legality p a {
-  text-decoration: underline;
-  text-decoration-color: var(--white-45);
+  color: var(--white-75);
+  font-size: 0.94rem;
+  text-decoration: none;
 }
 
 @media (pointer: coarse) {
-  .site-footer__nav a,
-  .site-footer__contact a {
-    display: inline-flex;
-    align-items: center;
+  .site-footer__col a {
     min-height: 2.75rem;
   }
+}
 
-  .site-footer__legality summary {
-    padding-block: 0.9rem;
-  }
+.site-footer__col a:hover {
+  color: var(--yellow);
+}
+
+.site-footer__bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+  padding-top: 1.2rem;
+  color: var(--white-60);
+  font-size: 0.8rem;
+}
+
+.site-footer__bottom p {
+  max-width: none;
 }
 
 @media (min-width: 48rem) {
   .site-footer__grid {
-    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 60rem) {
-  .site-footer {
-    padding-bottom: var(--space-l);
+@media (min-width: 72rem) {
+  .site-footer__grid {
+    grid-template-columns: minmax(18rem, 1.25fr) repeat(3, minmax(0, 0.72fr));
+  }
+
+  .site-footer__bottom {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
   }
 }

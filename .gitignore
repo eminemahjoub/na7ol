@@ -4,4 +4,5 @@ node_modules/
 .cache/
 tmp/
 qa-artifacts/
+qa-artifacts-*/
 scripts/__pycache__/

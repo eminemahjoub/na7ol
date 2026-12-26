@@ -1,67 +1,119 @@
 /* =========================================================
-   Bee Clean — Nos engagements : déclarations numérotées
+   Bee Clean — Pourquoi choisir Bee Clean + appel final
    ========================================================= */
 
-.engagements {
-  overflow: hidden;
-  overflow: clip;
-}
-
-/* Salle noire : aucune texture — un seul spot, les numéros */
-.engagements .container {
-  position: relative;
-}
-
-/* — Liste — */
-.engagements__list {
+.why__grid {
   display: grid;
   grid-template-columns: 1fr;
-  border-top: var(--rule-light);
+  gap: 1rem;
 }
 
-.engagements__item {
+.why-card {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: clamp(1rem, 3vw, 2rem);
-  padding-block: clamp(1.6rem, 4vw, 2.6rem);
-  border-bottom: var(--rule-light);
+  align-content: start;
+  gap: 0.8rem;
+  min-height: 14rem;
+  padding: 1.35rem;
+  border: 1px solid var(--ink-12);
+  border-radius: var(--radius-s);
+  background: var(--white);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.engagements__num {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
-  font-weight: 400;
-  line-height: 0.9;
-  color: var(--gold);
+.why-card:hover {
+  border-color: var(--ink-45);
+  transform: translateY(-2px);
 }
 
-.engagements__text h3 {
-  font-size: var(--step-2);
-  font-weight: 500;
+.why-card__icon {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  place-items: center;
+  border-radius: var(--radius-xs);
+  background: var(--yellow-soft);
+  color: var(--black);
 }
 
-.engagements__text p {
-  margin-top: 0.6em;
-  max-width: 34rem;
-  color: var(--white-70);
+.why-card__icon svg {
+  width: 1.55rem;
+  height: 1.55rem;
 }
 
-/* Déclarations pleine largeur : on écrit en grand (jamais 2 colonnes) */
+.why-card h3 {
+  font-size: var(--step-1);
+}
 
-/* — Mouvement : les déclarations s'affirment, les numéros claquent — */
-@media (prefers-reduced-motion: no-preference) {
-  html.js .engagements__item[data-reveal] {
-    transition-duration: 0.5s;
+.why-card p {
+  color: var(--ink-70);
+  font-size: var(--step--1);
+}
+
+/* — CTA final — */
+.final-cta {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--black);
+  color: var(--white);
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.final-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0.45rem;
+  background: var(--yellow);
+}
+
+.final-cta__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.final-cta h2 {
+  max-width: 16ch;
+  font-size: var(--step-3);
+}
+
+.final-cta p:not(.eyebrow) {
+  margin-top: 1rem;
+  color: var(--white-75);
+  font-size: var(--step-1);
+}
+
+.final-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@media (min-width: 42rem) {
+  .why__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .why__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  html.js .engagements__item[data-reveal] .engagements__num {
-    transform: scale(1.04);
-    transition: transform 0.5s var(--ease-out);
-    transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+  .final-cta__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
+}
 
-  html.js .engagements__item[data-reveal].is-revealed .engagements__num {
-    transform: scale(1);
+@media (max-width: 40rem) {
+  .final-cta__actions,
+  .final-cta__actions .btn {
+    width: 100%;
   }
 }

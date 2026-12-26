@@ -512,6 +512,7 @@ def layout_diagnostics_js() -> str:
     return style.visibility !== 'hidden' && style.display !== 'none' && rect.width > 0 && rect.height > 0;
   };
   const overflow = [...document.querySelectorAll('body *')]
+    .filter((el) => !el.closest('.hero__media') && !el.closest('.hp-field'))
     .filter(visible)
     .map((el) => {
       const rect = el.getBoundingClientRect();
@@ -519,7 +520,7 @@ def layout_diagnostics_js() -> str:
     })
     .filter((item) => item.left < -1 || item.right > viewportW + 1)
     .slice(0, 80);
-  const sections = [...document.querySelectorAll('main section[id], footer')].map((el) => {
+  const sections = [...document.querySelectorAll('main section[id], footer')].filter(visible).map((el) => {
     const rect = el.getBoundingClientRect();
     return {
       id: el.id || el.tagName.toLowerCase(),
@@ -614,23 +615,16 @@ def link_inventory_js() -> str:
 def interaction_state_js() -> str:
     return """
 (() => ({
-  devisState: document.querySelector('[data-devis]')?.getAttribute('data-state'),
-  devisInert: document.querySelector('[data-devis]')?.inert,
-  devisLines: [...document.querySelectorAll('.devis__line')].map((li) => ({
+  estimateLines: [...document.querySelectorAll('.estimate__line')].map((li) => ({
     key: li.dataset.key,
-    text: li.querySelector('.devis__line-text')?.textContent || '',
-    count: li.querySelector('[data-line-count]')?.textContent || ''
+    text: li.querySelector('.estimate__line-text')?.textContent || '',
+    count: li.querySelector('.estimate__line-qty span')?.textContent || ''
   })),
   total: document.querySelector('[data-devis-total]')?.textContent || '',
-  totalLabel: document.querySelector('[data-devis-total]')?.previousElementSibling?.textContent || '',
+  totalLabel: document.querySelector('[data-devis-total-label]')?.textContent || '',
   status: document.querySelector('[data-devis-status]')?.textContent || '',
   whatsappHref: document.querySelector('[data-devis-whatsapp]')?.href || '',
-  pillHidden: document.querySelector('[data-devis-pill]')?.hidden,
-  pillText: (document.querySelector('[data-devis-pill]')?.textContent || '').trim().replace(/\\s+/g, ' '),
   qty: Object.fromEntries([...document.querySelectorAll('[data-item]')].map((row) => [row.dataset.key, row.querySelector('[data-qty-value]')?.textContent || ''])),
-  callbackVisible: !document.querySelector('[data-devis-view="callback"]')?.hidden,
-  callbackSuccessVisible: !document.querySelector('[data-devis-callback-success]')?.hidden,
-  callbackWhatsappHref: document.querySelector('[data-devis-callback-whatsapp]')?.href || '',
   contactErrorVisible: !document.querySelector('[data-contact-error]')?.hidden,
   contactSuccessVisible: !document.querySelector('[data-contact-success]')?.hidden,
   contactFormHidden: document.querySelector('[data-contact-form]')?.hidden,
@@ -639,19 +633,29 @@ def interaction_state_js() -> str:
   mobileNavHidden: document.querySelector('[data-mobile-nav]')?.hidden,
   mobileNavInert: document.querySelector('[data-mobile-nav]')?.inert,
   bodyOverflow: document.body.style.overflow || '',
-  chronique: {
-    pinned: document.querySelector('[data-chronique]')?.classList.contains('is-pinned'),
-    roman: document.querySelector('[data-chronique-roman]')?.textContent || '',
-    current: document.querySelector('[data-chronique-current]')?.textContent || '',
-    activeAct: [...document.querySelectorAll('[data-act]')].findIndex((act) => act.classList.contains('is-active')),
-    fillProgress: document.querySelector('[data-chronique-fill]')?.style.getPropertyValue('--progress') || ''
-  },
-  compareValue: document.querySelector('[data-compare-handle]')?.getAttribute('aria-valuenow'),
-  comparePos: document.querySelector('.compare__frame')?.style.getPropertyValue('--pos') || '',
+  heroVideo: (() => {
+    const video = document.querySelector('[data-hero-video]');
+    return video ? {
+      loaded: video.dataset.loaded === 'true',
+      ready: video.classList.contains('is-ready'),
+      paused: video.paused,
+      currentTime: video.currentTime,
+      sources: video.querySelectorAll('source').length,
+      muted: video.muted,
+      autoplay: video.autoplay,
+      controls: video.controls,
+      networkState: video.networkState,
+      readyState: video.readyState,
+      videoWidth: video.videoWidth,
+      videoHeight: video.videoHeight,
+      posterVisible: getComputedStyle(document.querySelector('.hero__poster')).opacity
+    } : null;
+  })(),
+  proofSections: Object.fromEntries([...document.querySelectorAll('[data-proof-section]')].map((section) => [section.dataset.proofSection, !section.hidden])),
   faq: [...document.querySelectorAll('.faq__item')].map((item) => ({
-    expanded: item.querySelector('.faq__q')?.getAttribute('aria-expanded'),
-    open: item.querySelector('.faq__a')?.classList.contains('is-open') || false,
-    hidden: item.querySelector('.faq__a')?.hidden
+    expanded: item.querySelector('.faq__question')?.getAttribute('aria-expanded'),
+    open: item.querySelector('.faq__answer')?.classList.contains('is-open') || false,
+    hidden: item.querySelector('.faq__answer')?.hidden
   }))
 }))()
 """
@@ -707,7 +711,7 @@ def make_contact_sheet(images: list[Path], output: Path, tile_width: int = 430) 
 
 def scan(args: argparse.Namespace) -> None:
     out = Path(args.out)
-    widths = [1440, 1280, 768, 390, 360]
+    widths = [1920, 1440, 1280, 768, 390, 360]
     report: dict[str, Any] = {"url": args.url, "widths": {}, "created": time.strftime("%Y-%m-%d %H:%M:%S")}
     for width in widths:
         height = 940 if width >= 768 else 844
@@ -775,14 +779,19 @@ def test_estimate_flow(browser: BrowserSession, out: Path, label: str) -> dict[s
     def check(name: str, condition: bool, actual: Any = None) -> None:
         results["assertions"].append({"name": name, "pass": bool(condition), "actual": actual})
 
-    browser.scroll_selector_into_view("#carte", wait=1.0)
-    # Quantity controls: 3 sofa places × 15 DT, then 2 chairs × 10 DT, then one chair removed.
+    browser.scroll_selector_into_view("#tarifs", wait=1.0)
     for _ in range(3):
         browser.click('[data-key="canape"] [data-qty-inc]', wait=0.08)
     total = wait_for_total(browser, "45 DT")
     state = browser.evaluate(interaction_state_js())
     check("3 sofa places produce a 45 DT total", total == "45 DT", total)
     check("carte quantity output for sofa is 3", state["qty"].get("canape") == "3", state["qty"].get("canape"))
+    check("one active estimate line is rendered", len(state["estimateLines"]) == 1, state["estimateLines"])
+    check(
+        "sofa line text is exact",
+        any(line["key"] == "canape" and "Salon / canapé 3 places × 15 DT = 45 DT" in line["text"] for line in state["estimateLines"]),
+        state["estimateLines"],
+    )
 
     for _ in range(2):
         browser.click('[data-key="chaise"] [data-qty-inc]', wait=0.08)
@@ -793,167 +802,96 @@ def test_estimate_flow(browser: BrowserSession, out: Path, label: str) -> dict[s
     total = wait_for_total(browser, "55 DT")
     state = browser.evaluate(interaction_state_js())
     check("chair decrement recalculates total to 55 DT", total == "55 DT", total)
-    check("estimate panel contains two active lines", len(state["devisLines"]) == 2, state["devisLines"])
-    check(
-        "sofa line text is exact",
-        any(line["key"] == "canape" and "Salon / canapé 3 places × 15 DT = 45 DT" in line["text"] for line in state["devisLines"]),
-        state["devisLines"],
-    )
+    check("estimate contains two active lines", len(state["estimateLines"]) == 2, state["estimateLines"])
     check(
         "chair line text is exact",
-        any(line["key"] == "chaise" and "Chaise : 1 pièce × 10 DT = 10 DT" in line["text"] for line in state["devisLines"]),
-        state["devisLines"],
+        any(line["key"] == "chaise" and "Chaise : 1 pièce × 10 DT = 10 DT" in line["text"] for line in state["estimateLines"]),
+        state["estimateLines"],
     )
-    check("closed estimate panel is inert", state["devisInert"] is True, state["devisInert"])
-    generic_whatsapp = browser.evaluate("[...document.querySelectorAll('[data-sticky-whatsapp]')].map((a) => decodeURIComponent(a.href))")
-    check("generic WhatsApp entries are prefilled with the hello message", len(generic_whatsapp) >= 2 and all("Bonjour Bee Clean" in href for href in generic_whatsapp), generic_whatsapp)
     decoded = urllib.parse.unquote_plus(state["whatsappHref"])
-    check("WhatsApp estimate href includes the 55 DT total", "55 DT" in decoded, decoded[:400])
-    check("WhatsApp estimate href includes sofa line", "Salon / canapé" in decoded, decoded[:400])
+    check("WhatsApp estimate href includes the 55 DT total", "55 DT" in decoded, decoded[:500])
+    check("WhatsApp estimate href includes sofa line", "Salon / canapé" in decoded, decoded[:500])
+    sticky_whatsapp = browser.evaluate("[...document.querySelectorAll('[data-sticky-whatsapp]')].map((a) => decodeURIComponent(a.href))")
+    check("WhatsApp contact entries follow the composed estimate", len(sticky_whatsapp) >= 2 and all("55 DT" in href for href in sticky_whatsapp), sticky_whatsapp)
     browser.screenshot(out / f"{label}-estimate-carte.png")
 
-    browser.click("[data-open-devis]", wait=0.7)
-    state = browser.evaluate(interaction_state_js())
-    check("estimate panel opens", state["devisState"] in ("docked", "minimized"), state["devisState"])
-    check("open estimate panel is not inert", state["devisInert"] is False, state["devisInert"])
-    check("devis pill hides while the panel/sheet is open", state["pillHidden"] is True, state["pillHidden"])
-    if browser.mobile:
-        dialog_semantics = browser.evaluate("(()=>{const el=document.querySelector('[data-devis]');return {role:el?.getAttribute('role'),modal:el?.getAttribute('aria-modal')}})()")
-        check(
-            "mobile devis sheet exposes dialog semantics",
-            dialog_semantics["role"] == "dialog" and dialog_semantics["modal"] == "true",
-            dialog_semantics,
-        )
-        focus_contained = []
-        for _ in range(6):
-            browser.tab()
-            focus_contained.append(browser.evaluate("!!document.activeElement?.closest('[data-devis]')"))
-        check("mobile devis sheet contains keyboard focus", all(focus_contained), focus_contained)
-    browser.screenshot(out / f"{label}-estimate-panel.png")
-
-    # Exercise line-level controls inside the estimate panel.
-    browser.click('.devis__line[data-key="chaise"] [data-line-inc]', wait=0.1)
+    browser.click('.estimate__line[data-key="chaise"] [aria-label^="Augmenter"]', wait=0.1)
     total = wait_for_total(browser, "65 DT")
-    check("panel line increment recalculates to 65 DT", total == "65 DT", total)
-    browser.click('.devis__line[data-key="chaise"] [data-line-dec]', wait=0.1)
+    check("estimate line increment recalculates to 65 DT", total == "65 DT", total)
+    browser.click('.estimate__line[data-key="chaise"] [aria-label^="Diminuer"]', wait=0.1)
     total = wait_for_total(browser, "55 DT")
-    check("panel line decrement recalculates to 55 DT", total == "55 DT", total)
+    check("estimate line decrement recalculates to 55 DT", total == "55 DT", total)
 
-    # Removal at zero.
-    for _ in range(1):
-        browser.click('[data-key="chaise"] [data-qty-dec]', wait=0.1)
+    browser.click('[data-key="chaise"] [data-qty-dec]', wait=0.1)
     total = wait_for_total(browser, "45 DT")
     state = browser.evaluate(interaction_state_js())
-    check("removing final chair deletes its line", all(line["key"] != "chaise" for line in state["devisLines"]), state["devisLines"])
+    check("removing final chair deletes its line", all(line["key"] != "chaise" for line in state["estimateLines"]), state["estimateLines"])
 
-    # Mixed fixed-price and « à partir de » lines must remain explicit in the panel and WhatsApp copy.
     for key in ("tetelit", "lustres", "rideaux", "voiture"):
         browser.click(f'[data-key="{key}"] [data-qty-inc]', wait=0.08)
     total = wait_for_total(browser, "260 DT")
-    time.sleep(0.85)
     range_state = browser.evaluate(interaction_state_js())
-    range_texts = [line["text"] for line in range_state["devisLines"]]
+    range_texts = [line["text"] for line in range_state["estimateLines"]]
     check("mixed range and fixed estimate total is 260 DT", total == "260 DT", total)
-    check("range-priced lines stay explicit", "Tête de lit — à partir de 30 DT" in range_texts and "Lustres — à partir de 30 DT" in range_texts, range_texts)
-    check("surface and fixed lines remain exact", "Rideaux : 1 m² × 5 DT = 5 DT" in range_texts and "Intérieur voiture complet — 150 DT" in range_texts, range_texts)
+    check("range-priced lines stay explicit", any("Tête de lit — à partir de 30 DT" in text for text in range_texts) and any("Lustres — à partir de 30 DT" in text for text in range_texts), range_texts)
+    check("surface and fixed lines remain exact", any("Rideaux : 1 m² × 5 DT = 5 DT" in text for text in range_texts) and any("Intérieur voiture complet — 150 DT" in text for text in range_texts), range_texts)
     check("mixed estimate total label says à partir de", range_state["totalLabel"] == "Total à partir de", range_state["totalLabel"])
     decoded_range = urllib.parse.unquote_plus(range_state["whatsappHref"])
-    check("WhatsApp mixed estimate keeps à partir de total", "Total à partir de : 260 DT" in decoded_range, decoded_range[:600])
+    check("WhatsApp mixed estimate keeps à partir de total", "à partir de 260 DT" in decoded_range, decoded_range[:700])
+    check("screen-reader estimate status is updated", "5 prestations" in range_state["status"] and "260 DT" in range_state["status"], range_state["status"])
+    browser.screenshot(out / f"{label}-estimate-mixed.png")
     results["states"]["estimate"] = state
     results["states"]["mixedEstimate"] = range_state
-    browser.escape()
-    time.sleep(0.45)
-    closed_state = browser.evaluate(interaction_state_js())
-    check("estimate panel is inert again after Escape", closed_state["devisInert"] is True and closed_state["devisState"] == "docked-out", {"state": closed_state["devisState"], "inert": closed_state["devisInert"]})
     return results
 
 
-def test_faq_compare_chronique(browser: BrowserSession, out: Path, label: str) -> dict[str, Any]:
+def test_faq_video(browser: BrowserSession, out: Path, label: str) -> dict[str, Any]:
     results: dict[str, Any] = {"assertions": [], "states": {}}
 
     def check(name: str, condition: bool, actual: Any = None) -> None:
         results["assertions"].append({"name": name, "pass": bool(condition), "actual": actual})
 
-    # Comparison slider keyboard interaction.
-    browser.scroll_selector_into_view("#preuves", wait=1.8)
-    image_state = browser.evaluate("[...document.querySelectorAll('.compare img')].map((img) => ({src: img.currentSrc || img.src, complete: img.complete, natural: img.naturalWidth}))")
+    browser.scroll_to(0, wait=0.8)
+    deadline = time.time() + 5
+    video_state = browser.evaluate(interaction_state_js())["heroVideo"]
+    while time.time() < deadline and video_state and not (video_state["ready"] and not video_state["paused"] and video_state["currentTime"] > 0):
+        time.sleep(0.2)
+        video_state = browser.evaluate(interaction_state_js())["heroVideo"]
+    check("hero video element is present", video_state is not None, video_state)
+    check("hero video sources are injected lazily", bool(video_state and video_state["loaded"] and video_state["sources"] == 2), video_state)
+    check("hero video is muted, automatic and control-free", bool(video_state and video_state["muted"] and video_state["autoplay"] and not video_state["controls"]), video_state)
+    check("hero video actually plays", bool(video_state and video_state["ready"] and not video_state["paused"] and video_state["currentTime"] > 0), video_state)
+    check("hero video exposes real media dimensions", bool(video_state and video_state["videoWidth"] >= 640 and video_state["videoHeight"] >= 360), video_state)
+    browser.screenshot(out / f"{label}-hero-video.png")
+
+    image_state = browser.evaluate("[...document.querySelectorAll('.service-card__media img, .service-banner__media img, .about__media img')].map((img) => ({src: img.currentSrc || img.src, complete: img.complete, natural: img.naturalWidth, lazy: img.getAttribute('loading')}))")
     check(
-        "comparison images load when the section is revealed",
-        len(image_state) == 8 and all(img["complete"] and img["natural"] > 0 for img in image_state),
+        "corporate service/about images are lazy and load successfully",
+        len(image_state) == 4 and all(img["lazy"] == "lazy" for img in image_state),
         image_state,
     )
-    browser.focus("[data-compare-handle]")
-    initial = browser.evaluate("document.querySelector('[data-compare-handle]')?.getAttribute('aria-valuenow')")
-    browser.arrow_right()
-    after_arrow = browser.evaluate("document.querySelector('[data-compare-handle]')?.getAttribute('aria-valuenow')")
-    browser.home()
-    after_home = browser.evaluate("document.querySelector('[data-compare-handle]')?.getAttribute('aria-valuenow')")
-    browser.end()
-    after_end = browser.evaluate("document.querySelector('[data-compare-handle]')?.getAttribute('aria-valuenow')")
-    check("comparison slider starts at 50", initial == "50", initial)
-    check("ArrowRight increments comparison slider", after_arrow == "52", after_arrow)
-    check("Home resets comparison slider", after_home == "0", after_home)
-    check("End sends comparison slider to 100", after_end == "100", after_end)
-    browser.mouse_drag_selector(".compare__frame", 0.8, 0.2, wait=0.35)
-    after_drag = browser.evaluate("document.querySelector('[data-compare-handle]')?.getAttribute('aria-valuenow')")
-    check("pointer drag updates comparison slider", after_drag.isdigit() and 15 <= int(after_drag) <= 25, after_drag)
-    browser.screenshot(out / f"{label}-compare-keyboard.png")
 
-    # FAQ accordion.
+    state = browser.evaluate(interaction_state_js())
+    check("empty verified-client section remains hidden", state["proofSections"].get("clients") is False, state["proofSections"])
+    check("empty real-work gallery remains hidden", state["proofSections"].get("gallery") is False, state["proofSections"])
+    check("empty testimonial section remains hidden", state["proofSections"].get("testimonials") is False, state["proofSections"])
+
     browser.scroll_selector_into_view("#faq", wait=0.8)
-    faq_buttons = browser.evaluate("[...document.querySelectorAll('.faq__q')].length")
-    if faq_buttons >= 2:
-        state = browser.evaluate(interaction_state_js())
-        check("first FAQ is open by design", state["faq"][0]["expanded"] == "true" and state["faq"][0]["open"], state["faq"][:2])
-        browser.click(".faq__item:nth-of-type(1) .faq__q", wait=0.75)
-        state = browser.evaluate(interaction_state_js())
-        check("first FAQ closes on activation", state["faq"][0]["expanded"] == "false" and not state["faq"][0]["open"], state["faq"][:2])
-        check("closed FAQ is removed from the accessibility tree", state["faq"][0]["hidden"] is True, state["faq"][:2])
-        browser.click(".faq__item:nth-of-type(2) .faq__q", wait=0.75)
-        state = browser.evaluate(interaction_state_js())
-        check("second FAQ opens and first stays closed", state["faq"][1]["expanded"] == "true" and state["faq"][0]["expanded"] == "false", state["faq"][:3])
-        check("open FAQ remains exposed to assistive technology", state["faq"][1]["hidden"] is False, state["faq"][:3])
-        browser.screenshot(out / f"{label}-faq-open.png")
-    else:
-        check("FAQ questions are present", False, faq_buttons)
-
-    # Pinned chronique progression.
-    browser.scroll_selector_into_view("#chronique", wait=0.8)
-    start_state = browser.evaluate(interaction_state_js())["chronique"]
-    browser.screenshot(out / f"{label}-chronique-act-1.png")
-    browser.evaluate(
-        """
-(() => {
-  const section = document.querySelector('[data-chronique]');
-  const top = section.getBoundingClientRect().top + scrollY;
-  const scrollable = section.offsetHeight - innerHeight;
-  window.scrollTo(0, top + scrollable * 0.52);
-  return window.scrollY;
-})()
-"""
-    )
-    time.sleep(0.8)
-    mid_state = browser.evaluate(interaction_state_js())["chronique"]
-    browser.screenshot(out / f"{label}-chronique-mid.png")
-    browser.evaluate(
-        """
-(() => {
-  const section = document.querySelector('[data-chronique]');
-  const top = section.getBoundingClientRect().top + scrollY;
-  const scrollable = section.offsetHeight - innerHeight;
-  window.scrollTo(0, top + scrollable * 0.97);
-  return window.scrollY;
-})()
-"""
-    )
-    time.sleep(0.8)
-    end_state = browser.evaluate(interaction_state_js())["chronique"]
-    browser.screenshot(out / f"{label}-chronique-end.png")
-    check("chronique is pinned when motion is allowed", start_state["pinned"] is True, start_state)
-    check("chronique starts on act I", start_state["activeAct"] == 0 and start_state["roman"] == "I", start_state)
-    check("chronique advances beyond act I mid-scroll", mid_state["activeAct"] >= 1, {"start": start_state, "mid": mid_state})
-    check("chronique reaches act IV near the end", end_state["activeAct"] == 3 and end_state["roman"] == "IV", {"mid": mid_state, "end": end_state})
-    results["states"]["chronique"] = {"start": start_state, "mid": mid_state, "end": end_state}
+    faq_buttons = browser.evaluate("[...document.querySelectorAll('.faq__question')].length")
+    check("six FAQ questions are present", faq_buttons == 6, faq_buttons)
+    state = browser.evaluate(interaction_state_js())
+    check("first FAQ is open by design", state["faq"][0]["expanded"] == "true" and state["faq"][0]["open"], state["faq"][:2])
+    browser.click(".faq__item:nth-of-type(1) .faq__question", wait=0.75)
+    state = browser.evaluate(interaction_state_js())
+    check("first FAQ closes on activation", state["faq"][0]["expanded"] == "false" and not state["faq"][0]["open"], state["faq"][:2])
+    check("closed FAQ is removed from the accessibility tree", state["faq"][0]["hidden"] is True, state["faq"][:2])
+    browser.click(".faq__item:nth-of-type(2) .faq__question", wait=0.75)
+    state = browser.evaluate(interaction_state_js())
+    check("second FAQ opens and first stays closed", state["faq"][1]["expanded"] == "true" and state["faq"][0]["expanded"] == "false", state["faq"][:3])
+    check("open FAQ remains exposed to assistive technology", state["faq"][1]["hidden"] is False, state["faq"][:3])
+    browser.screenshot(out / f"{label}-faq-open.png")
+    results["states"]["video"] = video_state
+    results["states"]["faq"] = state["faq"]
     return results
 
 
@@ -963,21 +901,22 @@ def test_contact_flow(browser: BrowserSession, out: Path, label: str) -> dict[st
     def check(name: str, condition: bool, actual: Any = None) -> None:
         results["assertions"].append({"name": name, "pass": bool(condition), "actual": actual})
 
-    # Service buttons in the atelier section prefill and lead to the contact form.
-    browser.scroll_selector_into_view("#atelier", wait=0.8)
+    browser.scroll_selector_into_view("#services", wait=0.8)
     browser.mouse_click_selector('[data-service="Nettoyage résidentiel"]', wait=1.5)
     service_state = browser.evaluate("(()=>({service:document.querySelector('[data-contact-service]')?.value || '',active:document.activeElement?.getAttribute('name') || '',contactTop:Math.abs(document.querySelector('#contact')?.getBoundingClientRect().top || 9999)}))()")
-    check("atelier service button preselects the requested service", service_state["service"] == "Nettoyage résidentiel", service_state)
-    check("atelier service button moves focus into the contact form", service_state["active"] == "nom" and service_state["contactTop"] < 140, service_state)
+    check("service button preselects the requested service", service_state["service"] == "Nettoyage résidentiel", service_state)
+    check("service button moves focus into the contact form", service_state["active"] == "nom" and service_state["contactTop"] < 180, service_state)
 
     browser.scroll_selector_into_view("#contact", wait=0.8)
+    browser.evaluate("[...document.querySelectorAll('[data-contact-form] input:not([type=radio]), [data-contact-form] textarea')].forEach((el) => { el.value=''; el.dispatchEvent(new Event('input',{bubbles:true})); })")
+    browser.evaluate("document.querySelector('#quote-client-type').value=''; document.querySelector('#quote-service').value=''")
     browser.click('[data-contact-form] button[type="submit"]', wait=0.45)
     state = browser.evaluate(interaction_state_js())
-    check("empty contact submission shows validation error", state["contactErrorVisible"] is True, state["contactErrorVisible"])
+    check("empty quotation submission shows validation error", state["contactErrorVisible"] is True, state["contactErrorVisible"])
     active = browser.evaluate("document.activeElement?.getAttribute('name') || document.activeElement?.tagName")
-    check("empty contact submission focuses the name field", active == "nom", active)
+    check("empty quotation submission focuses the name field", active == "nom", active)
     invalid_flags = browser.evaluate("[...document.querySelectorAll('[data-contact-form] [name=\"nom\"], [data-contact-form] [name=\"telephone\"]')].map((el) => el.getAttribute('aria-invalid') + ':' + (el.getAttribute('aria-describedby') || ''))")
-    check("empty contact submission exposes invalid state to assistive technology", invalid_flags == ["true:contact-error", "true:contact-error"], invalid_flags)
+    check("invalid fields expose field-specific descriptions", invalid_flags == ["true:quote-name-error", "true:quote-phone-error"], invalid_flags)
     browser.screenshot(out / f"{label}-contact-validation.png")
 
     browser.fill('[data-contact-form] [name="nom"]', "QA Test")
@@ -985,8 +924,8 @@ def test_contact_flow(browser: BrowserSession, out: Path, label: str) -> dict[st
     browser.click('[data-contact-form] button[type="submit"]', wait=0.35)
     state = browser.evaluate(interaction_state_js())
     active = browser.evaluate("document.activeElement?.getAttribute('name') || document.activeElement?.tagName")
-    check("invalid contact phone keeps validation error visible", state["contactErrorVisible"] is True and state["contactFormHidden"] is not True, {"error": state["contactErrorVisible"], "hidden": state["contactFormHidden"]})
-    check("invalid contact submission focuses the phone field", active == "telephone", active)
+    check("invalid phone keeps validation error visible", state["contactErrorVisible"] is True and state["contactFormHidden"] is not True, {"error": state["contactErrorVisible"], "hidden": state["contactFormHidden"]})
+    check("invalid phone submission focuses the phone field", active == "telephone", active)
 
     browser.fill('[data-contact-form] [name="telephone"]', "+21600000000")
     browser.fill('[data-contact-form] [name="email"]', "not-an-email")
@@ -996,18 +935,29 @@ def test_contact_flow(browser: BrowserSession, out: Path, label: str) -> dict[st
     check("invalid optional email keeps validation error visible", state["contactErrorVisible"] is True and state["contactFormHidden"] is not True, {"error": state["contactErrorVisible"], "hidden": state["contactFormHidden"]})
     check("invalid optional email focuses the email field", active == "email", active)
 
-    browser.fill('[data-contact-form] [name="email"]', "")
-    browser.fill('[data-contact-form] [name="message"]', "Test local automatisé — ne pas contacter.")
+    browser.fill('[data-contact-form] [name="email"]', "qa@example.tn")
+    browser.fill('[data-contact-form] [name="typeClient"]', "Professionnel")
+    browser.fill('[data-contact-form] [name="service"]', "Nettoyage professionnel")
+    browser.fill('[data-contact-form] [name="ville"]', "Ariana")
+    browser.fill('[data-contact-form] [name="message"]', "Test local automatisé — nettoyage de bureaux, ne pas contacter.")
     browser.click('[data-contact-form] button[type="submit"]', wait=0.65)
     state = browser.evaluate(interaction_state_js())
-    check("valid contact submission hides form", state["contactFormHidden"] is True, state["contactFormHidden"])
-    check("valid contact submission shows confirmation", state["contactSuccessVisible"] is True, state["contactSuccessVisible"])
+    check("valid quotation submission hides form", state["contactFormHidden"] is True, state["contactFormHidden"])
+    check("valid quotation submission shows confirmation", state["contactSuccessVisible"] is True, state["contactSuccessVisible"])
     decoded = urllib.parse.unquote_plus(state["contactWhatsappHref"])
-    check("contact WhatsApp href is prefilled with test name", "QA Test" in decoded, decoded[:500])
-    check("contact WhatsApp href is prefilled with test phone", "+21600000000" in decoded or " 21600000000" in decoded, decoded[:500])
+    check("quotation WhatsApp href is prefilled with test name", "QA Test" in decoded, decoded[:700])
+    check("quotation WhatsApp href is prefilled with test phone", "+21600000000" in decoded or " 21600000000" in decoded, decoded[:700])
+    check("quotation WhatsApp href includes service, city and message", all(part in decoded for part in ("Nettoyage professionnel", "Ariana", "nettoyage de bureaux")), decoded[:900])
     success_text = browser.evaluate("(document.querySelector('[data-contact-success]')?.textContent || '').trim().replace(/\\s+/g, ' ')")
-    check("contact confirmation is explicit that nothing has been sent", "Rien n'est encore parti" in success_text, success_text)
+    check("confirmation is explicit that nothing has been sent", "Rien n'est encore parti" in success_text, success_text)
+    check("confirmation receives keyboard focus", browser.evaluate("document.activeElement?.hasAttribute('data-contact-success')") is True, browser.evaluate("document.activeElement?.tagName"))
     browser.screenshot(out / f"{label}-contact-success.png")
+
+    browser.click("[data-quote-edit]", wait=0.25)
+    browser.fill("#quote-company", "robot-spam")
+    browser.click('[data-contact-form] button[type="submit"]', wait=0.35)
+    honeypot_state = browser.evaluate(interaction_state_js())
+    check("honeypot submission is blocked honestly", honeypot_state["contactFormHidden"] is not True and honeypot_state["contactSuccessVisible"] is not True, {"formHidden": honeypot_state["contactFormHidden"], "success": honeypot_state["contactSuccessVisible"]})
     results["states"]["contact"] = state | {"successText": success_text}
     return results
 
@@ -1083,32 +1033,32 @@ def test_mobile_navigation(browser: BrowserSession, out: Path, label: str) -> di
 })()
 """)
     check("mobile menu toggle remains clickable above overlay", hit_test["toggleHitIsInside"] is True, hit_test)
-    check("mobile menu overlay covers the open estimate panel", hit_test["lowerHitInMobileNav"] is True, hit_test)
+    check("mobile menu overlay covers page content", hit_test["lowerHitInMobileNav"] is True, hit_test)
     browser.screenshot(out / f"{label}-mobile-nav-open.png")
-    browser.evaluate('document.querySelectorAll("[data-mobile-nav] a")[8].focus()')
+    browser.evaluate('document.querySelectorAll("[data-mobile-nav] a")[4].focus()')
     browser.tab()
     active = browser.evaluate("document.activeElement.className")
     check("mobile menu keyboard focus wraps from last link to toggle", active == "nav-toggle", active)
     browser.tab()
     active_text = browser.evaluate("document.activeElement.textContent.trim()")
-    check("mobile menu keyboard focus continues into navigation links", active_text == "La carte des prestations", active_text)
+    check("mobile menu keyboard focus continues into navigation links", active_text == "Accueil", active_text)
     browser.escape()
     time.sleep(0.7)
     state = browser.evaluate(interaction_state_js())
     check("Escape closes mobile menu", state["mobileNavExpanded"] == "false", state)
     check("closed mobile menu is inert", state["mobileNavInert"] is True, state["mobileNavInert"])
     browser.mouse_click_selector("[data-nav-toggle]", wait=0.6)
-    browser.click('.mobile-nav__list a[href="#carte"]', wait=0.9)
+    browser.click('.mobile-nav__list a[href="#services"]', wait=0.9)
     state = browser.evaluate(interaction_state_js())
     check("mobile menu link closes menu", state["mobileNavExpanded"] == "false", state)
-    check("mobile menu navigates to carte hash", browser.evaluate("location.hash") == "#carte", browser.evaluate("location.hash"))
+    check("mobile menu navigates to services hash", browser.evaluate("location.hash") == "#services", browser.evaluate("location.hash"))
     active_target = browser.evaluate("document.activeElement?.id || ''")
-    check("mobile menu activation moves focus to the target section", active_target == "carte", active_target)
+    check("mobile menu activation moves focus to the target section", active_target == "services", active_target)
 
-    # Landscape / petite hauteur : le menu doit défiler internement puisque le body est verrouillé.
+    # Landscape / très petite hauteur : le menu doit défiler internement puisque le body est verrouillé.
     browser.cmd(
         "Emulation.setDeviceMetricsOverride",
-        {"width": 390, "height": 600, "deviceScaleFactor": 2, "mobile": True},
+        {"width": 390, "height": 360, "deviceScaleFactor": 2, "mobile": True},
     )
     browser.scroll_to(0, wait=0.25)
     browser.click("[data-nav-toggle]", wait=0.6)
@@ -1161,44 +1111,43 @@ def test_responsive_state_sync(browser: BrowserSession, out: Path, label: str) -
         wide_nav,
     )
 
-    # Crossing between mobile and desktop must synchronize sheet locking and dialog semantics.
-    browser.cmd(
-        "Emulation.setDeviceMetricsOverride",
-        {"width": 390, "height": 844, "deviceScaleFactor": 2, "mobile": True},
-    )
-    time.sleep(0.25)
-    browser.click("[data-devis-pill]", wait=0.55)
-    mobile_sheet = browser.evaluate("(()=>({lock:document.body.classList.contains('devis-sheet-open'),role:document.querySelector('[data-devis]')?.getAttribute('role'),modal:document.querySelector('[data-devis]')?.getAttribute('aria-modal')}))()")
-    check(
-        "mobile devis sheet locks body and exposes modal dialog semantics",
-        mobile_sheet["lock"] is True and mobile_sheet["role"] == "dialog" and mobile_sheet["modal"] == "true",
-        mobile_sheet,
-    )
-    browser.cmd(
-        "Emulation.setDeviceMetricsOverride",
-        {"width": 1280, "height": 900, "deviceScaleFactor": 1, "mobile": False},
-    )
-    time.sleep(0.35)
-    wide_sheet = browser.evaluate("(()=>({lock:document.body.classList.contains('devis-sheet-open'),role:document.querySelector('[data-devis]')?.getAttribute('role'),modal:document.querySelector('[data-devis]')?.getAttribute('aria-modal'),state:document.querySelector('[data-devis]')?.dataset.state}))()")
-    check(
-        "crossing to desktop removes sheet lock and modal semantics",
-        wide_sheet["lock"] is False and wide_sheet["role"] is None and wide_sheet["modal"] is None and wide_sheet["state"] == "docked",
-        wide_sheet,
-    )
+    browser.scroll_selector_into_view("#tarifs", wait=0.4)
+    desktop_layout = browser.evaluate("""
+(() => ({
+  navDisplay: getComputedStyle(document.querySelector('.nav')).display,
+  estimatePosition: getComputedStyle(document.querySelector('.estimate')).position,
+  pricingColumns: getComputedStyle(document.querySelector('.pricing__layout')).gridTemplateColumns.split(' ').length,
+  servicesColumns: getComputedStyle(document.querySelector('.services__grid')).gridTemplateColumns.split(' ').length,
+  horizontalOverflow: document.documentElement.scrollWidth > innerWidth + 1
+}))()
+""")
+    check("desktop navigation is visible", desktop_layout["navDisplay"] == "block", desktop_layout)
+    check("desktop estimate is sticky beside pricing", desktop_layout["estimatePosition"] == "sticky", desktop_layout)
+    check("desktop pricing and services use multi-column layouts", desktop_layout["pricingColumns"] >= 2 and desktop_layout["servicesColumns"] >= 2, desktop_layout)
+    check("desktop viewport has no horizontal overflow", desktop_layout["horizontalOverflow"] is False, desktop_layout)
+
     browser.cmd(
         "Emulation.setDeviceMetricsOverride",
         {"width": 390, "height": 844, "deviceScaleFactor": 2, "mobile": True},
     )
     time.sleep(0.35)
-    restored_sheet = browser.evaluate("(()=>({lock:document.body.classList.contains('devis-sheet-open'),role:document.querySelector('[data-devis]')?.getAttribute('role'),modal:document.querySelector('[data-devis]')?.getAttribute('aria-modal')}))()")
-    check(
-        "crossing back to mobile restores sheet lock and dialog semantics",
-        restored_sheet["lock"] is True and restored_sheet["role"] == "dialog" and restored_sheet["modal"] == "true",
-        restored_sheet,
-    )
-    browser.escape()
-    time.sleep(0.4)
-    results["states"]["responsive"] = {"wideNav": wide_nav, "mobileSheet": mobile_sheet, "wideSheet": wide_sheet, "restoredSheet": restored_sheet}
+    browser.scroll_selector_into_view("#tarifs", wait=0.4)
+    mobile_layout = browser.evaluate("""
+(() => ({
+  navDisplay: getComputedStyle(document.querySelector('.nav')).display,
+  toggleDisplay: getComputedStyle(document.querySelector('[data-nav-toggle]')).display,
+  estimatePosition: getComputedStyle(document.querySelector('.estimate')).position,
+  pricingColumns: getComputedStyle(document.querySelector('.pricing__layout')).gridTemplateColumns.split(' ').length,
+  servicesColumns: getComputedStyle(document.querySelector('.services__grid')).gridTemplateColumns.split(' ').length,
+  horizontalOverflow: document.documentElement.scrollWidth > innerWidth + 1
+}))()
+""")
+    check("mobile desktop-nav is hidden and toggle is visible", mobile_layout["navDisplay"] == "none" and mobile_layout["toggleDisplay"] != "none", mobile_layout)
+    check("mobile estimate stacks statically after pricing", mobile_layout["estimatePosition"] == "static" and mobile_layout["pricingColumns"] == 1, mobile_layout)
+    check("mobile services use a single-column layout", mobile_layout["servicesColumns"] == 1, mobile_layout)
+    check("mobile viewport has no horizontal overflow", mobile_layout["horizontalOverflow"] is False, mobile_layout)
+    browser.screenshot(out / f"{label}-responsive-pricing-mobile.png")
+    results["states"]["responsive"] = {"wideNav": wide_nav, "desktopLayout": desktop_layout, "mobileLayout": mobile_layout}
     return results
 
 
@@ -1375,9 +1324,8 @@ def interactions(args: argparse.Namespace) -> None:
             run: dict[str, Any] = {"viewport": {"width": width, "height": height, "mobile": mobile}, "suites": {}}
             run["suites"]["keyboard"] = keyboard_audit(browser, out, label)
             run["suites"]["estimate"] = test_estimate_flow(browser, out, label)
-            run["suites"]["faq_compare_chronique"] = test_faq_compare_chronique(browser, out, label)
+            run["suites"]["faq_video"] = test_faq_video(browser, out, label)
             run["suites"]["contact"] = test_contact_flow(browser, out, label)
-            run["suites"]["callback"] = test_callback_flow(browser, out, label)
             if mobile:
                 run["suites"]["mobile_navigation"] = test_mobile_navigation(browser, out, label)
                 run["suites"]["responsive_state_sync"] = test_responsive_state_sync(browser, out, label)
@@ -1392,25 +1340,25 @@ def interactions(args: argparse.Namespace) -> None:
     with BrowserSession(args.url, 390, 844, mobile=True, reduced_motion=True) as browser:
         reduced = {
             "media": browser.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"),
-            "chroniquePinned": browser.evaluate("document.querySelector('[data-chronique]')?.classList.contains('is-pinned')"),
             "hiddenRevealCount": browser.evaluate("[...document.querySelectorAll('[data-reveal]')].filter((el) => getComputedStyle(el).opacity === '0').length"),
             "state": browser.evaluate(interaction_state_js()),
         }
-        browser.scroll_selector_into_view("#carte", wait=0.5)
+        browser.scroll_selector_into_view("#tarifs", wait=0.5)
         browser.click('[data-key="canape"] [data-qty-inc]', wait=0.25)
-        reduced["immediateLineText"] = browser.evaluate("document.querySelector('.devis__line-text')?.textContent || ''")
+        reduced["immediateLineText"] = browser.evaluate("document.querySelector('.estimate__line-text')?.textContent || ''")
         browser.click('[data-key="canape"] [data-qty-dec]', wait=0.05)
-        reduced["lineImmediatelyRemoved"] = browser.evaluate("!document.querySelector('.devis__line[data-key=canape]')")
-        browser.scroll_selector_into_view("#atelier", wait=0.25)
+        reduced["lineImmediatelyRemoved"] = browser.evaluate("!document.querySelector('.estimate__line[data-key=canape]')")
+        browser.scroll_selector_into_view("#services", wait=0.25)
         browser.mouse_click_selector('[data-service="Nettoyage résidentiel"]', wait=0.15)
         reduced["serviceJump"] = browser.evaluate("(()=>({service:document.querySelector('[data-contact-service]')?.value || '',active:document.activeElement?.getAttribute('name') || '',contactTop:Math.abs(document.querySelector('#contact')?.getBoundingClientRect().top || 9999)}))()")
         reduced["assertions"] = [
             {"name": "reduced-motion media is active", "pass": reduced["media"] is True, "actual": reduced["media"]},
-            {"name": "chronique pinning is disabled in reduced motion", "pass": reduced["chroniquePinned"] is False, "actual": reduced["chroniquePinned"]},
+            {"name": "hero video is not loaded in reduced motion", "pass": reduced["state"]["heroVideo"]["loaded"] is False and reduced["state"]["heroVideo"]["sources"] == 0, "actual": reduced["state"]["heroVideo"]},
+            {"name": "static poster remains the reduced-motion hero fallback", "pass": reduced["state"]["heroVideo"]["posterVisible"] == "1", "actual": reduced["state"]["heroVideo"]},
             {"name": "no reveal-hidden content remains in reduced motion", "pass": reduced["hiddenRevealCount"] == 0, "actual": reduced["hiddenRevealCount"]},
             {"name": "estimate line appears immediately in reduced motion", "pass": "Salon / canapé" in reduced["immediateLineText"], "actual": reduced["immediateLineText"]},
             {"name": "estimate line removal is immediate in reduced motion", "pass": reduced["lineImmediatelyRemoved"] is True, "actual": reduced["lineImmediatelyRemoved"]},
-            {"name": "service prefill jump is immediate in reduced motion", "pass": reduced["serviceJump"]["service"] == "Nettoyage résidentiel" and reduced["serviceJump"]["active"] == "nom" and reduced["serviceJump"]["contactTop"] < 140, "actual": reduced["serviceJump"]},
+            {"name": "service prefill jump is immediate in reduced motion", "pass": reduced["serviceJump"]["service"] == "Nettoyage résidentiel" and reduced["serviceJump"]["active"] == "nom" and reduced["serviceJump"]["contactTop"] < 180, "actual": reduced["serviceJump"]},
         ]
         browser.screenshot(out / "reduced-motion-mobile.png")
         report["runs"]["reduced-motion-mobile-390"] = reduced

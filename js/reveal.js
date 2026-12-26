@@ -1,45 +1,29 @@
-// Bee Clean — révélations au défilement (IntersectionObserver)
+// Bee Clean — révélations sobres au défilement
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function revealAll(root) {
-  root.querySelectorAll('[data-reveal], .honeycomb-rule').forEach((el) => {
+function revealAll() {
+  document.querySelectorAll('[data-reveal]').forEach((el) => {
     el.classList.add('is-revealed');
   });
 }
 
-const AUTO_REVEAL = [
-  '.section-head',
-  '.carte__item',
-  '.compare',
-  '.faq__item',
-  '.atelier__custom'
-];
-
 export function init() {
-  // Les éléments de mise en page récurrents héritent de la révélation
-  // sans devoir coller data-reveal partout dans le HTML.
-  AUTO_REVEAL.forEach((selector) => {
-    document.querySelectorAll(selector).forEach((el) => {
-      if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', '');
-    });
-  });
-
-  const targets = [...document.querySelectorAll('[data-reveal], .honeycomb-rule')];
+  const targets = [...document.querySelectorAll('[data-reveal]')];
   if (!targets.length) return;
 
   if (REDUCED || !('IntersectionObserver' in window)) {
-    revealAll(document);
+    revealAll();
     return;
   }
 
-  // Cascade : les frères d'un même parent entrent en file indienne.
+  // Petite cascade uniquement entre frères d'un même parent.
   const seen = new Map();
   targets.forEach((el) => {
     const parent = el.parentElement;
     const index = seen.get(parent) ?? 0;
     seen.set(parent, index + 1);
-    el.style.setProperty('--reveal-delay', `${Math.min(index, 6) * 90}ms`);
+    el.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 70}ms`);
   });
 
   const io = new IntersectionObserver(

@@ -1,15 +1,14 @@
 /* =========================================================
-   Bee Clean — Mise en page : conteneurs, sections, boutons,
-   motif alvéolaire (honeycomb)
+   Bee Clean — Mise en page et rythme éditorial corporate
    ========================================================= */
 
 .container {
-  width: min(100% - clamp(2.4rem, 6vw, 5rem), var(--container));
+  width: min(100% - clamp(2rem, 5vw, 4.5rem), var(--container));
   margin-inline: auto;
 }
 
 .container--narrow {
-  width: min(100% - clamp(2.4rem, 6vw, 5rem), var(--container-narrow));
+  width: min(100% - clamp(2rem, 5vw, 4.5rem), var(--container-narrow));
   margin-inline: auto;
 }
 
@@ -18,336 +17,94 @@
   padding-block: var(--space-xl);
 }
 
-.section--paper {
-  background: var(--paper);
+.section--light {
+  background: var(--light);
 }
 
-.section--dim {
-  background: var(--paper-dim);
+.section--dark {
+  background: var(--black);
+  color: var(--white);
 }
 
-.section--noir {
-  background: var(--noir);
-  color: var(--paper);
-}
-
-/* — En-tête de section : kicker + titre + chapô — */
 .section-head {
-  max-width: 46rem;
+  max-width: 48rem;
   margin-bottom: var(--space-l);
 }
 
-.kicker {
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-head--center .section-lede {
+  margin-inline: auto;
+}
+
+.eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.7em;
-  font-size: var(--step--1);
-  font-weight: 600;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+  color: var(--ink-70);
+  font-size: 0.78rem;
+  font-weight: 800;
   letter-spacing: var(--tracking-caps);
+  line-height: 1.2;
   text-transform: uppercase;
-  color: var(--gold-deep);
 }
 
-.section--noir .kicker {
-  color: var(--gold-bright);
-}
-
-.kicker::before {
+.eyebrow::before {
   content: '';
-  width: 1.6em;
-  height: 1.6em;
-  background: currentColor;
-  opacity: 0.85;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  width: 1.35rem;
+  height: 0.22rem;
+  background: var(--yellow);
+}
+
+.hero .eyebrow,
+.final-cta .eyebrow,
+.section--dark .eyebrow {
+  color: var(--white-75);
 }
 
 .section-title {
-  margin-top: var(--space-xs);
-  font-size: var(--step-4);
+  max-width: 15ch;
+  font-size: var(--step-3);
+  line-height: 1.08;
 }
 
-.section-title em {
-  font-style: italic;
-  font-weight: 500;
-  color: var(--gold-deep);
-}
-
-.section--noir .section-title em {
-  color: var(--gold-bright);
+.section-head--center .section-title {
+  margin-inline: auto;
 }
 
 .section-lede {
-  margin-top: var(--space-s);
+  margin-top: 1.1rem;
+  color: var(--ink-70);
   font-size: var(--step-1);
   line-height: 1.55;
-  color: var(--ink-70);
-  max-width: 40rem;
+  max-width: 43rem;
 }
 
-.section--noir .section-lede {
-  color: var(--white-70);
+.section--dark .section-lede {
+  color: var(--white-75);
 }
 
-/* — Types d'en-tête de section (DESIGN_SYSTEM §5.2) —
-   A · Folio · B · Menu · C · Sombre (défaut sur .section--noir) · D · Filet */
-
-.section-folio {
-  display: block;
-  margin-bottom: var(--space-2xs);
-  font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--ink-50);
-  font-variant-numeric: tabular-nums;
-}
-
-.section--noir .section-folio {
-  color: var(--white-50);
-}
-
-/* A · Folio : titre | chapô en deux colonnes */
-@media (min-width: 60rem) {
-  .section-head--folio {
-    max-width: none;
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: var(--space-l);
-    align-items: start;
-  }
-
-  .section-head--folio .section-folio,
-  .section-head--folio .kicker {
-    grid-column: 1 / -1;
-  }
-
-  .section-head--folio .section-title {
-    grid-column: 1;
-  }
-
-  /* Chapô traité en note de marge : filet vertical + retrait */
-  .section-head--folio .section-lede {
-    grid-column: 2;
-    margin-top: var(--space-xs);
-    border-left: var(--rule);
-    padding-left: var(--space-s);
-    font-size: var(--step-0);
-    color: var(--ink-70);
-  }
-}
-
-/* Rail de folio en marge (que si la marge existe réellement) */
-@media (min-width: 88rem) {
-  .section-head--folio {
-    position: relative;
-  }
-
-  .section-head--folio .section-folio {
-    position: absolute;
-    top: 0;
-    left: -5rem;
-    margin-bottom: 0;
-  }
-}
-
-/* B · Menu : filets doubles autour du titre */
-.section-head--menu {
-  margin-inline: auto;
-  text-align: center;
-  max-width: 46rem;
-}
-
-.section-head--menu .section-title {
-  margin-top: var(--space-s);
-  padding-block: var(--space-s);
-  border-top: var(--rule-strong);
-  border-bottom: var(--rule-strong);
-}
-
-/* D · Filet : titre nu souligné */
-.section-head--rule .section-title {
-  padding-bottom: var(--space-s);
-  border-bottom: var(--rule);
-}
-
-/* — Séparateur alvéolaire — */
-.honeycomb-rule {
-  display: flex;
-  align-items: center;
+.form-grid {
+  display: grid;
   gap: 1rem;
-  width: min(100% - clamp(2.4rem, 6vw, 5rem), var(--container));
-  margin: var(--space-m) auto;
-  color: var(--gold);
 }
 
-.honeycomb-rule::before,
-.honeycomb-rule::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, currentColor 20%, currentColor 80%, transparent);
-  opacity: 0.4;
+@media (min-width: 48rem) {
+  .form-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.honeycomb-rule__hexes {
-  display: flex;
-  gap: 0.45rem;
-}
+@media (max-width: 47.99rem) {
+  .section {
+    padding-block: clamp(3.4rem, 12vw, 5rem);
+  }
 
-.honeycomb-rule__hexes i {
-  width: 0.7rem;
-  height: 0.8rem;
-  background: currentColor;
-  opacity: 0.55;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}
-
-.honeycomb-rule__hexes i:nth-child(2) {
-  opacity: 0.95;
-  transform: scale(1.25);
-}
-
-/* — Boutons — */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55em;
-  min-height: 2.75rem;
-  padding: 0.95em 1.7em;
-  border-radius: var(--radius-xs);
-  border: 1px solid transparent;
-  font-family: var(--sans);
-  font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  text-align: center;
-  white-space: nowrap;
-  transition:
-    transform var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-.btn--primary {
-  background: var(--gold);
-  color: var(--noir-profond);
-}
-
-.btn--primary:hover {
-  background: var(--gold-bright);
-}
-
-.btn--noir {
-  background: var(--noir);
-  color: var(--paper);
-}
-
-.btn--noir:hover {
-  background: var(--cendre);
-}
-
-.btn--whatsapp {
-  background: var(--whatsapp);
-  color: #062b16;
-}
-
-.btn--whatsapp:hover {
-  background: #3ce07a;
-}
-
-.btn--outline {
-  background: transparent;
-  border-color: var(--ink-30);
-  color: var(--ink);
-}
-
-.btn--outline:hover {
-  border-color: var(--noir);
-  background: rgba(0, 0, 0, 0.05);
-}
-
-.btn--outline-light {
-  background: transparent;
-  border-color: var(--white-45);
-  color: var(--paper);
-}
-
-.btn--outline-light:hover {
-  background: var(--white-18);
-  border-color: var(--paper);
-}
-
-.btn--small {
-  padding: 0.7em 1.25em;
-  font-size: 0.8rem;
-}
-
-.btn--block {
-  width: 100%;
-}
-
-/* — Lien fléché — */
-.arrow-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  gap: 0.5em;
-  font-weight: 600;
-  font-size: var(--step--1);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--noir);
-}
-
-.arrow-link::after {
-  content: '→';
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.arrow-link:hover::after {
-  transform: translateX(0.4em);
-}
-
-/* — Coins alvéolés des cartes — */
-.hex-corners {
-  position: relative;
-}
-
-.hex-corners::before,
-.hex-corners::after {
-  content: '';
-  position: absolute;
-  width: 0.85rem;
-  height: 0.98rem;
-  background: currentColor;
-  color: var(--gold);
-  opacity: 0.55;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}
-
-.hex-corners::before {
-  top: -0.45rem;
-  left: -1.1rem;
-}
-
-.hex-corners::after {
-  bottom: -0.45rem;
-  right: -1.1rem;
-}
-
-@media (max-width: 59.99rem) {
-  .hex-corners::before {
-    left: -0.45rem;
+  .section-title {
+    max-width: 18ch;
   }
 }

@@ -1,102 +1,158 @@
-// Bee Clean — Contact : validation, pré-remplissage, état de succès
-
+// Bee Clean — demande de devis : validation honnête puis transfert WhatsApp
+// Le formulaire ne prétend jamais avoir envoyé automatiquement une demande.
 import { whatsappLink } from './config.js';
 
-function validTelephone(value) {
-  const digits = value.replace(/\D/g, '');
-  return /^\+?[0-9][0-9\s().-]{6,}$/.test(value) && digits.length >= 8 && digits.length <= 15;
-}
-
-function validEmail(value) {
-  return !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
-
-function formSummary(form) {
-  const data = new FormData(form);
-  const lines = [
-    'Bonjour Bee Clean 👋',
-    `Nom : ${String(data.get('nom') || '').trim()}`,
-    `Téléphone : ${String(data.get('telephone') || '').trim()}`
-  ];
-  const email = String(data.get('email') || '').trim();
-  const quartier = String(data.get('quartier') || '').trim();
-  const service = String(data.get('service') || '').trim();
-  const message = String(data.get('message') || '').trim();
-  if (email) lines.push(`Email : ${email}`);
-  if (quartier) lines.push(`Quartier : ${quartier}`);
-  if (service) lines.push(`Demande : ${service}`);
-  if (message) lines.push('', message);
-  return lines.join('\n');
-}
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^\+?[0-9][0-9\s().-]{5,19}$/;
 
 export function init() {
   const form = document.querySelector('[data-contact-form]');
-  if (!form) return;
-
-  const error = document.querySelector('[data-contact-error]');
   const success = document.querySelector('[data-contact-success]');
-  const serviceSelect = form.querySelector('[data-contact-service]');
-  const successWhatsapp = document.querySelector('[data-contact-whatsapp]');
+  const waLink = document.querySelector('[data-contact-whatsapp]');
+  const editBtn = document.querySelector('[data-quote-edit]');
+  const globalError = document.querySelector('[data-contact-error]');
+  if (!form || !success) return;
 
-  /* Pré-remplissage : boutons « Demander un devis » des panneaux atelier */
-  document.querySelectorAll('[data-service]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const wanted = btn.dataset.service;
-      if (serviceSelect) {
-        const match = [...serviceSelect.options].find((opt) => opt.value === wanted);
-        if (match) serviceSelect.value = wanted;
-      }
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.querySelector('#contact')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-      window.setTimeout(() => {
-        const active = document.activeElement;
-        if (active === document.body || active === btn) form.querySelector('[name="nom"]')?.focus();
-      }, reducedMotion ? 0 : 700);
-    });
+  const controls = {
+    name: form.querySelector('#quote-name'),
+    phone: form.querySelector('#quote-phone'),
+    email: form.querySelector('#quote-email'),
+    clientType: form.querySelector('#quote-client-type'),
+    service: form.querySelector('#quote-service'),
+    city: form.querySelector('#quote-city'),
+    message: form.querySelector('#quote-message'),
+    honeypot: form.querySelector('#quote-company')
+  };
+
+  function errorFor(control) {
+    if (!control?.id) return null;
+    return form.querySelector(`#${control.id}-error`);
+  }
+
+  function setInvalid(control, message = '') {
+    const error = errorFor(control);
+    const field = control?.closest('.field');
+    if (!control || !error || !field) return;
+    if (message) {
+      field.classList.add('is-invalid');
+      control.setAttribute('aria-invalid', 'true');
+      control.setAttribute('aria-describedby', error.id);
+      error.textContent = message;
+      error.hidden = false;
+    } else {
+      field.classList.remove('is-invalid');
+      control.removeAttribute('aria-invalid');
+      control.removeAttribute('aria-describedby');
+      error.textContent = '';
+      error.hidden = true;
+    }
+  }
+
+  function validate() {
+    const failures = [];
+    const check = (control, valid, message) => {
+      setInvalid(control, valid ? '' : message);
+      if (!valid) failures.push(control);
+    };
+
+    const name = controls.name?.value.trim() || '';
+    const phone = controls.phone?.value.trim() || '';
+    const email = controls.email?.value.trim() || '';
+    const city = controls.city?.value.trim() || '';
+    const message = controls.message?.value.trim() || '';
+
+    check(controls.name, name.length >= 2, 'Indiquez votre nom complet.');
+    check(controls.phone, PHONE_RE.test(phone), 'Indiquez un numéro de téléphone valide.');
+    check(controls.email, !email || EMAIL_RE.test(email), 'Indiquez une adresse e-mail valide ou laissez le champ vide.');
+    check(controls.clientType, Boolean(controls.clientType?.value), 'Choisissez votre type de client.');
+    check(controls.service, Boolean(controls.service?.value), 'Choisissez un type de prestation.');
+    check(controls.city, city.length >= 2, 'Indiquez votre ville.');
+    check(controls.message, message.length >= 10, 'Décrivez brièvement votre besoin.');
+
+    if (controls.honeypot?.value) failures.push(form);
+
+    return failures;
+  }
+
+  function selectedContactMethod() {
+    return form.querySelector('input[name="contactPref"]:checked')?.value || 'WhatsApp';
+  }
+
+  function buildMessage() {
+    const lines = [
+      'Bonjour Bee Clean,',
+      'Je souhaite demander un devis.',
+      '',
+      `Nom complet : ${controls.name.value.trim()}`,
+      `Téléphone : ${controls.phone.value.trim()}`,
+      `E-mail : ${controls.email.value.trim() || 'Non renseigné'}`,
+      `Type de client : ${controls.clientType.value}`,
+      `Type de prestation : ${controls.service.value}`,
+      `Ville : ${controls.city.value.trim()}`,
+      `Contact préféré : ${selectedContactMethod()}`,
+      '',
+      'Description du besoin :',
+      controls.message.value.trim()
+    ];
+    return lines.join('\n');
+  }
+
+  function showSuccess() {
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+    if (!REDUCED) {
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function showForm() {
+    success.hidden = true;
+    form.hidden = false;
+    controls.name?.focus();
+  }
+
+  Object.values(controls).forEach((control) => {
+    if (!control || control === controls.honeypot) return;
+    const clear = () => setInvalid(control, '');
+    control.addEventListener('input', clear);
+    control.addEventListener('change', clear);
   });
 
-  /* Soumission : validation locale + confirmation */
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const data = new FormData(form);
-    const nom = String(data.get('nom') || '').trim();
-    const tel = String(data.get('telephone') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    const nomOk = nom.length >= 2;
-    const telOk = validTelephone(tel);
-    const emailOk = validEmail(email);
-
-    const nomInput = form.querySelector('[name="nom"]');
-    const telInput = form.querySelector('[name="telephone"]');
-    const emailInput = form.querySelector('[name="email"]');
-    [
-      [nomInput, nomOk],
-      [telInput, telOk],
-      [emailInput, emailOk]
-    ].forEach(([input, valid]) => {
-      input?.closest('.field')?.classList.toggle('is-invalid', !valid);
-      input?.setAttribute('aria-invalid', String(!valid));
-      if (valid) input?.removeAttribute('aria-describedby');
-      else input?.setAttribute('aria-describedby', 'contact-error');
-    });
-
-    if (!nomOk || !telOk || !emailOk) {
-      if (error) error.hidden = false;
-      const firstInvalid = !nomOk
-        ? form.querySelector('[name="nom"]')
-        : !telOk
-          ? form.querySelector('[name="telephone"]')
-          : form.querySelector('[name="email"]');
-      firstInvalid?.focus();
+    const failures = validate();
+    if (failures.length) {
+      if (globalError) {
+        globalError.hidden = false;
+        globalError.textContent = 'Certains champs doivent être corrigés avant de préparer votre demande.';
+      }
+      const first = failures.find((node) => node instanceof HTMLElement && node !== form);
+      first?.focus();
       return;
     }
 
-    if (error) error.hidden = true;
-    if (successWhatsapp) successWhatsapp.href = whatsappLink(formSummary(form));
-    form.hidden = true;
-    if (success) {
-      success.hidden = false;
-      success.querySelector('h3')?.focus?.();
-    }
+    if (globalError) globalError.hidden = true;
+    if (waLink) waLink.href = whatsappLink(buildMessage());
+    showSuccess();
+  });
+
+  editBtn?.addEventListener('click', showForm);
+
+  /* — CTA des services : préfille la prestation puis conduit au formulaire — */
+  document.querySelectorAll('[data-service]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const serviceName = button.dataset.service;
+      if (controls.service) {
+        controls.service.value = serviceName;
+        setInvalid(controls.service, '');
+      }
+      const contact = document.getElementById('contact');
+      if (contact) {
+        contact.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+      }
+      window.setTimeout(() => controls.name?.focus({ preventScroll: true }), REDUCED ? 0 : 500);
+    });
   });
 }

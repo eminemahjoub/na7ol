@@ -1,15 +1,15 @@
-// Bee Clean — FAQ : accordéon accessible (aria-expanded + hauteur fluide)
+// Bee Clean — FAQ : accordéon accessible
 
 export function init() {
   const list = document.querySelector('[data-faq]');
   if (!list) return;
 
   const items = [...list.querySelectorAll('.faq__item')];
-  const hideDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 560;
+  const hideDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500;
 
   const close = (item) => {
-    const btn = item.querySelector('.faq__q');
-    const panel = item.querySelector('.faq__a');
+    const btn = item.querySelector('.faq__question');
+    const panel = item.querySelector('.faq__answer');
     if (!btn || !panel) return;
     window.clearTimeout(panel.hideTimer);
     btn.setAttribute('aria-expanded', 'false');
@@ -20,8 +20,8 @@ export function init() {
   };
 
   const open = (item) => {
-    const btn = item.querySelector('.faq__q');
-    const panel = item.querySelector('.faq__a');
+    const btn = item.querySelector('.faq__question');
+    const panel = item.querySelector('.faq__answer');
     if (!btn || !panel) return;
     window.clearTimeout(panel.hideTimer);
     panel.hidden = false;
@@ -31,7 +31,7 @@ export function init() {
   };
 
   items.forEach((item) => {
-    const btn = item.querySelector('.faq__q');
+    const btn = item.querySelector('.faq__question');
     const isOpen = btn?.getAttribute('aria-expanded') === 'true';
     if (isOpen) open(item);
 

@@ -1,250 +1,115 @@
 /* =========================================================
-   Bee Clean — La carte des prestations : mise en menu
+   Bee Clean — Prestations à la carte / estimation rapide
    ========================================================= */
 
-.carte {
-  background: var(--paper);
-}
-
-.carte .section-head {
-  max-width: 44rem;
-}
-
-.carte .section-lede {
-  font-size: var(--step-0);
-  max-width: 44rem;
-}
-
-/* — Liste deux colonnes, filets fins — */
-.carte__list {
+.pricing__layout {
   display: grid;
   grid-template-columns: 1fr;
-  border-top: var(--rule-strong);
+  gap: clamp(1.4rem, 3vw, 2rem);
+  align-items: start;
 }
 
-.carte__item {
-  position: relative;
+.pricing__list {
   display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    'head price'
-    'qty  qty';
-  align-items: baseline;
-  gap: 0.65rem 1.5rem;
-  padding: clamp(1.1rem, 2.5vw, 1.6rem) 1.8rem clamp(1.1rem, 2.5vw, 1.6rem) 0.15rem;
-  border-bottom: var(--rule-strong);
-  /* Filet miel qui se dessine sous la ligne (DESIGN_SYSTEM §5.3) */
-  background-image: linear-gradient(var(--gold), var(--gold));
-  background-repeat: no-repeat;
-  background-position: left calc(100% - 1px);
-  background-size: 0% 2px;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.price-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--ink-12);
+  border-radius: var(--radius-s);
+  background: var(--white);
   transition:
-    background-size var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.carte__item:hover,
-.carte__item:focus-within {
-  background-size: 100% 2px;
+.price-item:hover,
+.price-item.is-active {
+  border-color: rgba(23, 23, 23, 0.34);
 }
 
-.carte__item.is-active {
-  background-color: var(--paper-warm);
-  background-size: 100% 2px;
+.price-item.is-active {
+  box-shadow: inset 4px 0 0 var(--yellow);
 }
 
-/* Zebra du menu en une colonne (mobile) */
-@media (max-width: 59.99rem) {
-  .carte__item:nth-child(even) {
-    background-color: var(--paper-warm);
-  }
+.price-item__copy h3 {
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
 }
 
-.carte__head {
-  grid-area: head;
+.price-item__copy p {
+  margin-top: 0.22rem;
+  color: var(--grey);
+  font-size: 0.88rem;
 }
 
-.carte__name {
-  font-size: var(--step-1);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.carte__desc {
-  margin-top: 0.25em;
-  font-size: var(--step--1);
-  color: var(--ink-50);
-}
-
-/* — Prix, alignés comme sur une carte de restaurant — */
-.carte__price {
-  grid-area: price;
-  display: flex;
-  align-items: baseline;
-  gap: 0.45em;
+.price-item__price {
+  color: var(--ink-70);
+  font-size: 0.88rem;
   white-space: nowrap;
 }
 
-.carte__amount {
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+.price-item__price strong {
+  color: var(--black);
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
 }
 
-.carte__amount small {
-  font-size: 0.55em;
-  font-weight: 500;
-  color: var(--ink-50);
-}
-
-.carte__unit {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-}
-
-.carte__unit small {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  color: var(--ink-50);
-}
-
-/* — Sélecteur +/− — */
 .qty {
-  grid-area: qty;
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.15rem;
-  padding: 0.15rem;
-  border: var(--rule-strong);
+  display: inline-grid;
+  grid-template-columns: 2.75rem 2.3rem 2.75rem;
+  overflow: hidden;
+  overflow: clip;
+  border: 1px solid var(--ink-18);
   border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.65);
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+  background: var(--white);
 }
 
-.carte__item.is-active .qty {
-  border-color: rgba(249, 190, 0, 0.7);
-  background: #fff;
-}
-
-/* Cibles tactiles : 44 × 44 px minimum (WCAG 2.2) */
 .qty button {
+  display: grid;
   width: 2.75rem;
   height: 2.75rem;
-  display: grid;
   place-items: center;
-  border-radius: var(--radius-xs);
-  font-size: 1.15rem;
-  line-height: 1;
-  color: var(--ink-70);
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+  border: 0;
+  background: var(--light);
+  color: var(--black);
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 700;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .qty button:hover {
-  background: var(--noir);
-  color: var(--paper);
-}
-
-.qty button:active {
-  background: var(--noir-profond);
-  color: var(--gold-bright);
+  background: var(--yellow);
 }
 
 .qty output {
-  min-width: 2rem;
-  text-align: center;
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  color: var(--black);
+  font-weight: 760;
 }
 
 .qty output.is-zero {
-  color: var(--ink-50);
+  color: var(--grey);
 }
 
-/* — Pied de carte — */
-.carte__foot {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-  align-items: flex-start;
-  margin-top: var(--space-m);
-}
-
-.carte__footnote {
-  max-width: 42rem;
-  font-size: var(--step--1);
-  color: var(--ink-70);
-}
-
-.carte__footnote strong {
-  color: var(--ink);
-}
-
-.carte__footnote a {
-  color: var(--cendre);
-}
-
-/* — Grand écran : deux colonnes — */
-@media (min-width: 60rem) {
-  .carte__list {
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(2.5rem, 6vw, 5.5rem);
-    border-top: none;
-  }
-
-  .carte__item {
-    grid-template-areas: 'head price' 'qty qty';
-  }
-
-  .carte__item:nth-child(1),
-  .carte__item:nth-child(2) {
-    border-top: var(--rule-strong);
-  }
-
-  .carte__foot {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+@media (min-width: 40rem) {
+  .price-item {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding: 1rem 1.15rem;
   }
 }
 
-/* — Affordance : la ligne invite au geste — */
-.carte__item::after {
-  content: '＋';
-  position: absolute;
-  right: 0.15rem;
-  bottom: 1rem;
-  font-size: 1rem;
-  color: var(--gold-deep);
-  opacity: 0;
-  transform: translateY(0.3rem);
-  transition:
-    opacity var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-  pointer-events: none;
-}
-
-.carte__item:hover::after {
-  opacity: 0.7;
-  transform: translateY(0);
-}
-
-.carte__item.is-active::after {
-  content: '✓';
-  opacity: 0.9;
-  transform: none;
+@media (min-width: 64rem) {
+  .pricing__layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 0.75fr);
+  }
 }

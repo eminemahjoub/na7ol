@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bee Clean — L'atelier de la propreté · Nettoyage professionnel à Tunis</title>
-  <meta name="description" content="Bee Clean, l'atelier de la propreté à Tunis : nettoyage de canapé et matelas à domicile, nettoyage professionnel de bureaux, nettoyage après travaux, intérieur de voiture. Prix affichés, devis ferme, réponse en 24 h.">
+  <title>Bee Clean — Nettoyage professionnel en Tunisie</title>
+  <meta name="description" content="Bee Clean propose des solutions de nettoyage professionnelles pour les particuliers et les entreprises en Tunisie. Découvrez nos services et demandez un devis.">
   <link rel="canonical" href="https://beeclean.tn/">
 
   <!-- Open Graph -->
@@ -12,20 +12,20 @@
   <meta property="og:site_name" content="Bee Clean">
   <meta property="og:locale" content="fr_TN">
   <meta property="og:url" content="https://beeclean.tn/">
-  <meta property="og:title" content="Bee Clean — L'atelier de la propreté · Tunis">
-  <meta property="og:description" content="Nettoyage professionnel à Tunis : canapé, matelas, bureaux, fin de chantier, intérieur de voiture. Prix affichés, devis ferme, réponse en 24 h.">
-  <meta property="og:image" content="https://beeclean.tn/assets/img/hero.jpg">
-  <meta property="og:image:width" content="2336">
-  <meta property="og:image:height" content="1752">
-  <meta property="og:image:alt" content="Intérieur impeccable baigné de lumière après une intervention Bee Clean">
+  <meta property="og:title" content="Bee Clean — Nettoyage professionnel en Tunisie">
+  <meta property="og:description" content="Des solutions de nettoyage professionnelles pour les particuliers et les entreprises en Tunisie.">
+  <meta property="og:image" content="https://beeclean.tn/assets/img/corporate/og-beeclean.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nettoyage professionnel d'un bureau avec un chiffon et un vaporisateur">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bee Clean — L'atelier de la propreté · Tunis">
-  <meta name="twitter:description" content="Nettoyage professionnel à Tunis. Prix affichés, devis ferme, réponse en 24 h.">
-  <meta name="twitter:image" content="https://beeclean.tn/assets/img/hero.jpg">
+  <meta name="twitter:title" content="Bee Clean — Nettoyage professionnel en Tunisie">
+  <meta name="twitter:description" content="Des solutions de nettoyage professionnelles pour les particuliers et les entreprises en Tunisie.">
+  <meta name="twitter:image" content="https://beeclean.tn/assets/img/corporate/og-beeclean.webp">
 
-  <meta name="theme-color" content="#161616">
+  <meta name="theme-color" content="#171717">
   <meta name="author" content="Bee Clean">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,38 +35,31 @@
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/corporate/hero-poster-1280.webp" as="image" type="image/webp" fetchpriority="high">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/carte.css">
-  <link rel="stylesheet" href="css/compare.css">
   <link rel="stylesheet" href="css/atelier.css">
+  <link rel="stylesheet" href="css/carte.css">
+  <link rel="stylesheet" href="css/devis.css">
   <link rel="stylesheet" href="css/engagements.css">
   <link rel="stylesheet" href="css/chronique.css">
-  <link rel="stylesheet" href="css/temoignages.css">
+  <link rel="stylesheet" href="css/compare.css">
   <link rel="stylesheet" href="css/faq.css">
   <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/devis.css">
   <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/grain.css">
 
   <noscript>
     <style>
-      /* Sans JavaScript : tout reste lisible et utilisable au défilement. */
-      .faq__a { grid-template-rows: 1fr !important; }
-      .faq__a[hidden] { display: grid !important; }
-      .faq__q { pointer-events: none; }
-      .faq__icon { display: none; }
-      .qty { display: none; }
-      .devis, .devis-pill { display: none !important; }
-      .hero__media img { transform: none; }
+      .faq__answer { display: block !important; }
+      .faq__answer[hidden] { display: block !important; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .hero__video { display: none !important; }
     </style>
   </noscript>
 
@@ -78,52 +71,28 @@
     "@graph": [
       {
         "@type": ["CleaningService", "LocalBusiness"],
-        "@id": "https://beeclean.tn/#atelier",
+        "@id": "https://beeclean.tn/#entreprise",
         "name": "Bee Clean",
-        "alternateName": "L'atelier de la propreté",
-        "slogan": "L'atelier de la propreté",
         "url": "https://beeclean.tn/",
-        "image": "https://beeclean.tn/assets/img/hero.jpg",
+        "image": "https://beeclean.tn/assets/img/corporate/og-beeclean.webp",
         "logo": "https://beeclean.tn/assets/brand/logo-badge-dark.png",
         "telephone": "+21698412507",
         "email": "atelier@beeclean.tn",
-        "description": "Bee Clean, l'atelier de la propreté à Tunis : nettoyage professionnel de canapés, matelas, rideaux et lustres à domicile, nettoyage de bureaux sous contrat, nettoyage après travaux et intérieur de voiture. Produits éco-labellisés, devis ferme.",
-        "priceRange": "5 - 150 DT",
-        "currenciesAccepted": "TND",
-        "paymentAccepted": "Espèces, Carte bancaire, Virement",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Tunis",
-          "addressRegion": "Tunis",
-          "addressCountry": "TN"
-        },
-        "areaServed": [
-          { "@type": "City", "name": "Tunis" },
-          { "@type": "City", "name": "Ariana" },
-          { "@type": "City", "name": "Ben Arous" },
-          { "@type": "City", "name": "La Manouba" },
-          { "@type": "City", "name": "Carthage" },
-          { "@type": "City", "name": "La Marsa" },
-          { "@type": "City", "name": "Les Berges du Lac" }
-        ],
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "08:00",
-          "closes": "19:00"
+        "description": "Bee Clean propose des solutions de nettoyage professionnelles pour les particuliers et les entreprises en Tunisie.",
+        "areaServed": {
+          "@type": "Place",
+          "name": "Grand Tunis, Tunisie"
         },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "La carte des prestations",
+          "name": "Prestations de nettoyage Bee Clean",
           "itemListElement": [
-            { "@type": "Offer", "name": "Salon / canapé — nettoyage par place assise", "price": "15", "priceCurrency": "TND" },
-            { "@type": "Offer", "name": "Chaise — nettoyage", "price": "10", "priceCurrency": "TND" },
-            { "@type": "Offer", "name": "Matelas 1 place — nettoyage", "price": "35", "priceCurrency": "TND" },
-            { "@type": "Offer", "name": "Matelas 2 places — nettoyage", "price": "60", "priceCurrency": "TND" },
-            { "@type": "Offer", "name": "Tête de lit — nettoyage", "price": "30", "priceCurrency": "TND" },
-            { "@type": "Offer", "name": "Lustres — nettoyage", "price": "30", "priceCurrency": "TND" },
-            { "@type": "Offer", "name": "Rideaux — nettoyage au m²", "price": "5", "priceCurrency": "TND" },
-            { "@type": "Offer", "name": "Intérieur voiture complet", "price": "150", "priceCurrency": "TND" }
+            { "@type": "Offer", "name": "Nettoyage de salon ou canapé", "price": "15", "priceCurrency": "TND" },
+            { "@type": "Offer", "name": "Nettoyage de chaise", "price": "10", "priceCurrency": "TND" },
+            { "@type": "Offer", "name": "Nettoyage de matelas 1 place", "price": "35", "priceCurrency": "TND" },
+            { "@type": "Offer", "name": "Nettoyage de matelas 2 places", "price": "60", "priceCurrency": "TND" },
+            { "@type": "Offer", "name": "Nettoyage de rideaux", "price": "5", "priceCurrency": "TND" },
+            { "@type": "Offer", "name": "Nettoyage intérieur voiture complet", "price": "150", "priceCurrency": "TND" }
           ]
         }
       },
@@ -133,43 +102,33 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Quels types d'espaces nettoyez-vous ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Bee Clean intervient dans les maisons, appartements, bureaux, commerces et locaux professionnels. Des prestations à la carte sont également proposées pour certains textiles, lustres et intérieurs de voiture." }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment obtenir un devis ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Remplissez le formulaire de demande de devis ou composez une estimation à la carte. Le site prépare ensuite un message WhatsApp que vous envoyez vous-même à Bee Clean." }
+          },
+          {
+            "@type": "Question",
             "name": "Les prix affichés sont-ils définitifs ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Oui. Les tarifs de la carte sont fermes. Les fourchettes (tête de lit, lustres) sont confirmées à la visite avant l'intervention. Bureaux et fin de chantier : devis ferme signé avant tout début de travail." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Les prix affichés servent de première base d'estimation pour les prestations à la carte. Bee Clean confirme le tarif et le périmètre exact avant l'intervention." }
           },
           {
             "@type": "Question",
-            "name": "Vos produits sont-ils sans danger pour les enfants et les animaux ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Oui, produits éco-labellisés sans solvant agressif ni odeur persistante. Nous rinçons, aérons et indiquons l'heure de réoccupation de la pièce." }
+            "name": "Intervenez-vous pour les entreprises ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui. Bee Clean propose des prestations pour les bureaux, commerces, locaux professionnels et autres espaces de travail, ponctuellement ou selon un besoin récurrent." }
           },
           {
             "@type": "Question",
-            "name": "Combien de temps faut-il pour que ça sèche ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "2 à 4 heures pour un canapé, 4 à 6 heures pour un matelas avec une fenêtre ouverte, grâce à l'injection-extraction et la vapeur sèche." }
+            "name": "Quelle zone couvrez-vous ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Bee Clean intervient sur le Grand Tunis. Pour une demande située en dehors de cette zone, indiquez votre ville dans le formulaire afin que la faisabilité soit vérifiée." }
           },
           {
             "@type": "Question",
-            "name": "Dois-je être présent pendant l'intervention ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Ce n'est pas obligatoire : le prix est confirmé avant, les clés sont remises en main propre et chaque passage est consigné. Vous décidez." }
-          },
-          {
-            "@type": "Question",
-            "name": "Quelles zones couvrez-vous ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Tout le Grand Tunis : Tunis centre, La Marsa, Carthage, Sidi Bou Saïd, Les Berges du Lac, Ariana, Ennasr, Ben Arous, La Manouba, Ettadhamen." }
-          },
-          {
-            "@type": "Question",
-            "name": "Êtes-vous assurés ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Oui : responsabilité civile professionnelle pour l'entreprise et le matériel, équipes salariées et déclarées. Vos biens sont couverts pendant l'intervention." }
-          },
-          {
-            "@type": "Question",
-            "name": "Puis-je annuler ou déplacer un créneau ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Oui, sans frais jusqu'à 24 heures avant le créneau. Au-delà, appelez-nous : une solution est toujours trouvée." }
-          },
-          {
-            "@type": "Question",
-            "name": "Comment se passe le paiement ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Après validation du résultat : espèces, carte bancaire ou virement, avec facture remise à chaque passage." }
+            "name": "Que se passe-t-il après l'envoi de ma demande ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Votre message contient les informations nécessaires pour comprendre le besoin. Bee Clean peut ensuite préciser le périmètre, le tarif et la planification de la prestation." }
           }
         ]
       }
@@ -185,36 +144,27 @@
 
   <header class="site-header" data-header>
     <div class="site-header__inner container">
-      <a class="brand" href="#top">
-        <span class="brand__mark" aria-hidden="true">
-          <img class="brand__badge brand__badge--on-dark" src="assets/brand/logo-badge-light-132.webp"
-               srcset="assets/brand/logo-badge-light-132.webp 132w, assets/brand/logo-badge-light.webp 360w"
-               sizes="44px" alt="" width="44" height="44">
-          <img class="brand__badge brand__badge--on-light" src="assets/brand/logo-badge-dark-132.webp"
-               srcset="assets/brand/logo-badge-dark-132.webp 132w, assets/brand/logo-badge-dark.webp 360w"
-               sizes="44px" alt="" width="44" height="44">
+      <a class="brand" href="#accueil" aria-label="Bee Clean — retour à l'accueil">
+        <img class="brand__badge" src="assets/brand/logo-badge-dark-132.webp"
+             srcset="assets/brand/logo-badge-dark-132.webp 132w, assets/brand/logo-badge-dark.webp 360w"
+             sizes="44px" alt="" width="44" height="44">
+        <span class="brand__text">
+          <span class="brand__name">Bee Clean</span>
+          <span class="brand__baseline">Nettoyage professionnel</span>
         </span>
-        <span class="brand__name">Bee<em>Clean</em></span>
       </a>
 
       <nav class="nav" aria-label="Navigation principale">
         <ul class="nav__list">
-          <li><a href="#carte">La carte</a></li>
-          <li><a href="#preuves">Avant / Après</a></li>
-          <li><a href="#atelier">L'atelier</a></li>
-          <li><a href="#engagements">Engagements</a></li>
-          <li><a href="#chronique">Méthode</a></li>
-          <li><a href="#temoignages">Témoignages</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#accueil" data-nav-link>Accueil</a></li>
+          <li><a href="#services" data-nav-link>Nos services</a></li>
+          <li><a href="#a-propos" data-nav-link>À propos</a></li>
+          <li><a href="#contact" data-nav-link>Contact</a></li>
         </ul>
       </nav>
 
       <div class="site-header__actions">
-        <a class="header-phone" href="tel:+21698412507">+216&nbsp;98&nbsp;412&nbsp;507</a>
-        <button class="btn btn--primary btn--small header-devis" type="button" data-open-devis>
-          Composer mon devis
-        </button>
+        <a class="btn btn--primary btn--small site-header__cta" href="#contact">Demander un devis</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>
           <span class="nav-toggle__lines" aria-hidden="true"><i></i><i></i></span>
           <span class="sr-only">Menu</span>
@@ -225,711 +175,527 @@
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile" data-mobile-nav hidden inert>
     <ul class="mobile-nav__list">
-      <li><a href="#carte">La carte des prestations</a></li>
-      <li><a href="#preuves">Avant / Après</a></li>
-      <li><a href="#atelier">L'atelier</a></li>
-      <li><a href="#engagements">Nos engagements</a></li>
-      <li><a href="#chronique">La chronique</a></li>
-      <li><a href="#temoignages">Témoignages</a></li>
-      <li><a href="#faq">Questions</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#accueil" data-nav-link>Accueil</a></li>
+      <li><a href="#services" data-nav-link>Nos services</a></li>
+      <li><a href="#a-propos" data-nav-link>À propos</a></li>
+      <li><a href="#contact" data-nav-link>Contact</a></li>
     </ul>
     <div class="mobile-nav__foot">
-      <a class="btn btn--primary" href="tel:+21698412507">+216 98 412 507</a>
-      <p>Réponse sous 24 h — 7 j/7</p>
+      <a class="btn btn--primary btn--block" href="#contact">Demander un devis</a>
     </div>
   </nav>
 
   <main id="main" tabindex="-1">
 
     <!-- 1 · HERO -->
-    <section class="hero" id="accueil" tabindex="-1" aria-label="Bee Clean, l'atelier de la propreté">
+    <section class="hero" id="accueil" tabindex="-1" aria-labelledby="hero-title">
       <div class="hero__media">
-        <img src="assets/img/hero.jpg"
-             srcset="assets/img/hero-800.webp 800w, assets/img/hero-1100.webp 1100w, assets/img/hero-1280.webp 1280w, assets/img/hero-1440.webp 1440w, assets/img/hero-1600.webp 1600w, assets/img/hero-2336.webp 2336w"
-             sizes="100vw"
-             alt="Appartement baigné de lumière, impeccable après une intervention Bee Clean"
-             fetchpriority="high" width="2336" height="1752" data-hero-img>
-        <div class="hero__veil" aria-hidden="true"></div>
+        <img class="hero__poster" src="assets/img/corporate/hero-poster-1280.webp"
+             srcset="assets/img/corporate/hero-poster-768.webp 768w, assets/img/corporate/hero-poster-1280.webp 1280w, assets/img/corporate/hero-poster-1600.webp 1600w"
+             sizes="100vw" width="1280" height="674" fetchpriority="high"
+             alt="Nettoyage soigneux d'un bureau professionnel avec un chiffon et un vaporisateur">
+        <video class="hero__video" data-hero-video muted loop playsinline autoplay preload="none"
+               poster="assets/img/corporate/hero-poster-1280.webp" aria-hidden="true" tabindex="-1"
+               data-src-webm="assets/video/hero-cleaning.webm" data-src-mp4="assets/video/hero-cleaning.mp4">
+        </video>
+        <div class="hero__overlay" aria-hidden="true"></div>
       </div>
 
       <div class="container hero__inner">
-        <div class="hero__copy">
-          <p class="hero__eyebrow">
-            Tunis — maison de métier
+        <div class="hero__content" data-reveal>
+          <p class="eyebrow hero__eyebrow">Nettoyage professionnel en Tunisie</p>
+          <h1 class="hero__title" id="hero-title">La propreté, notre engagement.</h1>
+          <p class="hero__description">
+            Des solutions de nettoyage professionnelles pour les particuliers
+            et les entreprises en Tunisie.
           </p>
-
-          <h1 class="hero__title">
-            L'atelier de la <em>propreté.</em>
-          </h1>
-
-          <p class="hero__sub">Des espaces impeccables, sans effort&nbsp;— à Tunis.</p>
-
-          <div class="hero__ctas">
-            <button class="btn btn--primary" type="button" data-open-devis>Composer mon devis</button>
-            <a class="btn btn--outline-light" href="#atelier">Découvrir l'atelier</a>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contact">Demander un devis</a>
+            <a class="btn btn--outline-light" href="#services">Nos services</a>
           </div>
+          <ul class="hero__points" aria-label="Points clés">
+            <li>Particuliers &amp; professionnels</li>
+            <li>Prestations adaptées au besoin</li>
+            <li>Devis personnalisé</li>
+          </ul>
         </div>
-
-        <dl class="hero__theatre" aria-label="L'atelier en chiffres">
-          <div class="hero__stat">
-            <dt><span data-count="1200" data-suffix="+">1 200+</span></dt>
-            <dd>interventions menées</dd>
-          </div>
-          <div class="hero__stat">
-            <dt><span data-count="24" data-suffix="&nbsp;h">24&nbsp;h</span></dt>
-            <dd>pour vous répondre</dd>
-          </div>
-          <div class="hero__stat">
-            <dt><span data-count="98" data-suffix="&nbsp;%">98&nbsp;%</span></dt>
-            <dd>de clients satisfaits</dd>
-          </div>
-        </dl>
       </div>
-
-      <img class="hero__mascot" src="assets/brand/mascot-cutout-360.webp"
-           srcset="assets/brand/mascot-cutout-180.webp 180w, assets/brand/mascot-cutout-240.webp 240w, assets/brand/mascot-cutout-360.webp 360w, assets/brand/mascot-cutout.webp 469w"
-           sizes="(min-width: 60rem) 12rem, 5.5rem" width="469" height="900"
-           alt="La mascotte Bee Clean, gantée, vous présente l'atelier" decoding="async">
-
-      <a class="hero__scroll" href="#carte" aria-label="Faire défiler jusqu'à la carte des prestations">
-        <span class="hero__scroll-line" aria-hidden="true"></span>
-        La carte
-      </a>
     </section>
 
-    <div class="honeycomb-rule" aria-hidden="true">
-      <span class="honeycomb-rule__hexes"><i></i><i></i><i></i></span>
-    </div>
-
-    <!-- 2 · LA CARTE DES PRESTATIONS -->
-    <section class="section section--paper carte" id="carte" tabindex="-1" data-carte aria-labelledby="carte-title">
+    <!-- 2 · CONFiance — composant configurable, masqué tant qu'aucun logo vérifié n'existe -->
+    <section class="section section--light trust" id="confiance" tabindex="-1" aria-labelledby="confiance-title" data-proof-section="clients" hidden>
       <div class="container">
-        <header class="section-head section-head--menu">
-          <p class="kicker">La carte des prestations</p>
-          <h2 class="section-title" id="carte-title">Le menu de <em>l'atelier.</em></h2>
-          <p class="section-lede">
-            Injection-extraction et vapeur sèche, machines professionnelles, produits
-            éco-labellisés — sans danger pour les enfants et les animaux. Nous venons
-            avec tout&nbsp;: il ne vous reste rien à sortir. Le prix est confirmé avant
-            l'intervention.
-          </p>
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Références</p>
+          <h2 class="section-title" id="confiance-title">Ils nous font confiance</h2>
+          <p class="section-lede">La confiance de nos clients est au cœur de notre engagement.</p>
         </header>
-
-        <ul class="carte__list">
-          <li class="carte__item hex-corners"
-              data-item data-key="canape" data-label="Salon / canapé"
-              data-price="15" data-qtyfmt="count" data-unit="place" data-plural="places">
-            <div class="carte__head">
-              <h3 class="carte__name">Salon / canapé</h3>
-              <p class="carte__desc">Injection-extraction, fibre par fibre</p>
-            </div>
-            <p class="carte__price">
-              <span class="carte__amount">15</span>
-              <span class="carte__unit">DT <small>la place assise</small></span>
-            </p>
-            <div class="qty" data-qty>
-              <button type="button" data-qty-dec aria-label="Retirer une place de salon">−</button>
-              <output data-qty-value aria-live="off">0</output>
-              <button type="button" data-qty-inc aria-label="Ajouter une place de salon">+</button>
-            </div>
-          </li>
-
-          <li class="carte__item hex-corners"
-              data-item data-key="chaise" data-label="Chaise"
-              data-price="10" data-qtyfmt="noun" data-unit="pièce" data-plural="pièces">
-            <div class="carte__head">
-              <h3 class="carte__name">Chaise</h3>
-              <p class="carte__desc">Assise, dossier et piètement</p>
-            </div>
-            <p class="carte__price">
-              <span class="carte__amount">10</span>
-              <span class="carte__unit">DT <small>la pièce</small></span>
-            </p>
-            <div class="qty" data-qty>
-              <button type="button" data-qty-dec aria-label="Retirer une chaise">−</button>
-              <output data-qty-value aria-live="off">0</output>
-              <button type="button" data-qty-inc aria-label="Ajouter une chaise">+</button>
-            </div>
-          </li>
-
-          <li class="carte__item hex-corners"
-              data-item data-key="matelas1" data-label="Matelas 1 place"
-              data-price="35" data-qtyfmt="flat">
-            <div class="carte__head">
-              <h3 class="carte__name">Matelas 1 place</h3>
-              <p class="carte__desc">Taches, humidité, acariens</p>
-            </div>
-            <p class="carte__price">
-              <span class="carte__amount">35</span>
-              <span class="carte__unit">DT <small>l'unité</small></span>
-            </p>
-            <div class="qty" data-qty>
-              <button type="button" data-qty-dec aria-label="Retirer un matelas 1 place">−</button>
-              <output data-qty-value aria-live="off">0</output>
-              <button type="button" data-qty-inc aria-label="Ajouter un matelas 1 place">+</button>
-            </div>
-          </li>
-
-          <li class="carte__item hex-corners"
-              data-item data-key="matelas2" data-label="Matelas 2 places"
-              data-price="60" data-qtyfmt="flat">
-            <div class="carte__head">
-              <h3 class="carte__name">Matelas 2 places</h3>
-              <p class="carte__desc">Taches, humidité, acariens</p>
-            </div>
-            <p class="carte__price">
-              <span class="carte__amount">60</span>
-              <span class="carte__unit">DT <small>l'unité</small></span>
-            </p>
-            <div class="qty" data-qty>
-              <button type="button" data-qty-dec aria-label="Retirer un matelas 2 places">−</button>
-              <output data-qty-value aria-live="off">0</output>
-              <button type="button" data-qty-inc aria-label="Ajouter un matelas 2 places">+</button>
-            </div>
-          </li>
-
-          <li class="carte__item hex-corners"
-              data-item data-key="tetelit" data-label="Tête de lit"
-              data-price="30" data-from="30–60" data-qtyfmt="flat">
-            <div class="carte__head">
-              <h3 class="carte__name">Tête de lit</h3>
-              <p class="carte__desc">Selon format et matière</p>
-            </div>
-            <p class="carte__price">
-              <span class="carte__amount">30<small>–60</small></span>
-              <span class="carte__unit">DT <small>sur devis</small></span>
-            </p>
-            <div class="qty" data-qty>
-              <button type="button" data-qty-dec aria-label="Retirer une tête de lit">−</button>
-              <output data-qty-value aria-live="off">0</output>
-              <button type="button" data-qty-inc aria-label="Ajouter une tête de lit">+</button>
-            </div>
-          </li>
-
-          <li class="carte__item hex-corners"
-              data-item data-key="lustres" data-label="Lustres"
-              data-price="30" data-from="30–70" data-qtyfmt="flat">
-            <div class="carte__head">
-              <h3 class="carte__name">Lustres</h3>
-              <p class="carte__desc">Démontage, lavage, remontage</p>
-            </div>
-            <p class="carte__price">
-              <span class="carte__amount">30<small>–70</small></span>
-              <span class="carte__unit">DT <small>sur devis</small></span>
-            </p>
-            <div class="qty" data-qty>
-              <button type="button" data-qty-dec aria-label="Retirer un lustre">−</button>
-              <output data-qty-value aria-live="off">0</output>
-              <button type="button" data-qty-inc aria-label="Ajouter un lustre">+</button>
-            </div>
-          </li>
-
-          <li class="carte__item hex-corners"
-              data-item data-key="rideaux" data-label="Rideaux"
-              data-price="5" data-qtyfmt="noun" data-unit="m²" data-plural="m²">
-            <div class="carte__head">
-              <h3 class="carte__name">Rideaux</h3>
-              <p class="carte__desc">Traitement sur place, séchage maîtrisé</p>
-            </div>
-            <p class="carte__price">
-              <span class="carte__amount">5</span>
-              <span class="carte__unit">DT <small>le m²</small></span>
-            </p>
-            <div class="qty" data-qty>
-              <button type="button" data-qty-dec aria-label="Retirer un mètre carré de rideaux">−</button>
-              <output data-qty-value aria-live="off">0</output>
-              <button type="button" data-qty-inc aria-label="Ajouter un mètre carré de rideaux">+</button>
-            </div>
-          </li>
-
-          <li class="carte__item hex-corners"
-              data-item data-key="voiture" data-label="Intérieur voiture complet"
-              data-price="150" data-qtyfmt="flat">
-            <div class="carte__head">
-              <h3 class="carte__name">Intérieur voiture complet</h3>
-              <p class="carte__desc">Sièges, tapis, tableau de bord</p>
-            </div>
-            <p class="carte__price">
-              <span class="carte__amount">150</span>
-              <span class="carte__unit">DT <small>le forfait</small></span>
-            </p>
-            <div class="qty" data-qty>
-              <button type="button" data-qty-dec aria-label="Retirer un nettoyage de voiture">−</button>
-              <output data-qty-value aria-live="off">0</output>
-              <button type="button" data-qty-inc aria-label="Ajouter un nettoyage de voiture">+</button>
-            </div>
-          </li>
-        </ul>
-
-        <div class="carte__foot">
-          <p class="carte__footnote">
-            <strong>Prix affichés, prix fermes.</strong> Les fourchettes (tête de lit, lustres)
-            sont confirmées lors de la visite — jamais après l'intervention.
-            Bureaux, contrats et après-travaux : <a href="#atelier">sur devis</a>.
-          </p>
-          <button class="btn btn--noir" type="button" data-open-devis>Voir mon devis</button>
-        </div>
+        <div class="trust__grid" data-clients-list></div>
       </div>
     </section>
 
-    <!-- 3 · AVANT / APRÈS -->
-    <section class="section section--dim preuves" id="preuves" tabindex="-1" aria-labelledby="preuves-title">
-      <div class="container">
-        <header class="section-head section-head--folio">
-          <span class="section-folio" aria-hidden="true">§ 03</span>
-          <p class="kicker">Avant / Après</p>
-          <h2 class="section-title" id="preuves-title">La preuve, pas <em>la promesse.</em></h2>
-          <p class="section-lede">
-            Quatre interventions réelles, photographiées au même endroit, sous la même
-            lumière. Glissez le curseur&nbsp;: c'est toute la promesse de l'atelier,
-            sans un mot de plus.
-          </p>
-        </header>
-
-        <div class="preuves__grid">
-          <figure class="compare" data-compare>
-            <div class="compare__frame">
-              <img class="compare__after" src="assets/img/canape-apres-1280.webp"
-                   srcset="assets/img/canape-apres-640.webp 640w, assets/img/canape-apres-768.webp 768w, assets/img/canape-apres-1280.webp 1280w"
-                   sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
-                   width="1280" height="800"
-                   alt="Canapé en lin nettoyé, tissu immaculé — intervention Bee Clean" loading="lazy" decoding="async">
-              <div class="compare__before" data-compare-before>
-                <img src="assets/img/canape-avant-1280.webp"
-                     srcset="assets/img/canape-avant-640.webp 640w, assets/img/canape-avant-768.webp 768w, assets/img/canape-avant-1280.webp 1280w"
-                     sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
-                     width="1280" height="800"
-                     alt="Canapé en lin taché avant l'intervention" loading="lazy" decoding="async">
-              </div>
-              <span class="compare__tag compare__tag--before" aria-hidden="true">Avant</span>
-              <span class="compare__tag compare__tag--after" aria-hidden="true">Après</span>
-              <div class="compare__handle" data-compare-handle role="slider" tabindex="0"
-                   aria-label="Curseur avant / après du canapé" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-                <span aria-hidden="true">‹ ›</span>
-              </div>
-            </div>
-            <figcaption>Canapé en lin — <span>Lac 2</span></figcaption>
-          </figure>
-
-          <figure class="compare" data-compare>
-            <div class="compare__frame">
-              <img class="compare__after" src="assets/img/matelas-apres-1280.webp"
-                   srcset="assets/img/matelas-apres-640.webp 640w, assets/img/matelas-apres-768.webp 768w, assets/img/matelas-apres-1280.webp 1280w"
-                   sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
-                   width="1280" height="800"
-                   alt="Matelas deux places blanchi après extraction — intervention Bee Clean" loading="lazy" decoding="async">
-              <div class="compare__before" data-compare-before>
-                <img src="assets/img/matelas-avant-1280.webp"
-                     srcset="assets/img/matelas-avant-640.webp 640w, assets/img/matelas-avant-768.webp 768w, assets/img/matelas-avant-1280.webp 1280w"
-                     sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
-                     width="1280" height="800"
-                     alt="Matelas deux places taché avant l'intervention" loading="lazy" decoding="async">
-              </div>
-              <span class="compare__tag compare__tag--before" aria-hidden="true">Avant</span>
-              <span class="compare__tag compare__tag--after" aria-hidden="true">Après</span>
-              <div class="compare__handle" data-compare-handle role="slider" tabindex="0"
-                   aria-label="Curseur avant / après du matelas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-                <span aria-hidden="true">‹ ›</span>
-              </div>
-            </div>
-            <figcaption>Matelas 2 places — <span>Ennasr 2</span></figcaption>
-          </figure>
-
-          <figure class="compare" data-compare>
-            <div class="compare__frame">
-              <img class="compare__after" src="assets/img/voiture-apres-1280.webp"
-                   srcset="assets/img/voiture-apres-640.webp 640w, assets/img/voiture-apres-768.webp 768w, assets/img/voiture-apres-1280.webp 1280w"
-                   sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
-                   width="1280" height="800"
-                   alt="Intérieur de voiture complètement nettoyé — intervention Bee Clean" loading="lazy" decoding="async">
-              <div class="compare__before" data-compare-before>
-                <img src="assets/img/voiture-avant-1280.webp"
-                     srcset="assets/img/voiture-avant-640.webp 640w, assets/img/voiture-avant-768.webp 768w, assets/img/voiture-avant-1280.webp 1280w"
-                     sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
-                     width="1280" height="800"
-                     alt="Intérieur de voiture sale avant l'intervention" loading="lazy" decoding="async">
-              </div>
-              <span class="compare__tag compare__tag--before" aria-hidden="true">Avant</span>
-              <span class="compare__tag compare__tag--after" aria-hidden="true">Après</span>
-              <div class="compare__handle" data-compare-handle role="slider" tabindex="0"
-                   aria-label="Curseur avant / après de l'intérieur de voiture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-                <span aria-hidden="true">‹ ›</span>
-              </div>
-            </div>
-            <figcaption>Intérieur voiture — <span>Les Berges du Lac</span></figcaption>
-          </figure>
-
-          <figure class="compare" data-compare>
-            <div class="compare__frame">
-              <img class="compare__after" src="assets/img/chantier-apres-1280.webp"
-                   srcset="assets/img/chantier-apres-640.webp 640w, assets/img/chantier-apres-768.webp 768w, assets/img/chantier-apres-1280.webp 1280w"
-                   sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
-                   width="1280" height="800"
-                   alt="Pièce après nettoyage de fin de chantier, sol brillant — intervention Bee Clean" loading="lazy" decoding="async">
-              <div class="compare__before" data-compare-before>
-                <img src="assets/img/chantier-avant-1280.webp"
-                     srcset="assets/img/chantier-avant-640.webp 640w, assets/img/chantier-avant-768.webp 768w, assets/img/chantier-avant-1280.webp 1280w"
-                     sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 46vw, 90vw"
-                     width="1280" height="800"
-                     alt="Pièce couverte de poussière de plâtre avant nettoyage" loading="lazy" decoding="async">
-              </div>
-              <span class="compare__tag compare__tag--before" aria-hidden="true">Avant</span>
-              <span class="compare__tag compare__tag--after" aria-hidden="true">Après</span>
-              <div class="compare__handle" data-compare-handle role="slider" tabindex="0"
-                   aria-label="Curseur avant / après du chantier" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-                <span aria-hidden="true">‹ ›</span>
-              </div>
-            </div>
-            <figcaption>Fin de chantier — <span>Mutuelleville</span></figcaption>
-          </figure>
-        </div>
-
-        <p class="preuves__hint">
-          <span aria-hidden="true">↔</span> Glissez pour comparer — ou utilisez les flèches
-          du clavier après avoir sélectionné un curseur.
-        </p>
-      </div>
-    </section>
-
-    <!-- 4 · L'ATELIER (services sur devis) -->
-    <section class="section section--paper atelier" id="atelier" tabindex="-1" aria-labelledby="atelier-title">
-      <div class="container">
-        <header class="section-head section-head--folio">
-          <span class="section-folio" aria-hidden="true">§ 04</span>
-          <p class="kicker">L'atelier — services sur devis</p>
-          <h2 class="section-title" id="atelier-title">Trois univers, un seul niveau <em>d'exigence.</em></h2>
-          <p class="section-lede">
-            Au-delà de la carte, l'atelier prend les grands dossiers : votre maison
-            au complet, vos locaux sous contrat, le chantier livré. Chaque demande
-            démarre par une visite et un devis ferme.
-          </p>
-        </header>
-
-        <div class="atelier__panels">
-          <article class="panel" data-reveal>
-            <div class="panel__media">
-              <img src="assets/img/atelier-residentiel-640.webp" width="1280" height="960"
-                   srcset="assets/img/atelier-residentiel-640.webp 640w, assets/img/atelier-residentiel-768.webp 768w, assets/img/atelier-residentiel.webp 1280w"
-                   sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 40vw, 90vw"
-                   alt="Gants ambrés et brosse douce sur le tissu d'un fauteuil — nettoyage résidentiel"
-                   loading="lazy" decoding="async">
-            </div>
-            <div class="panel__body">
-              <span class="panel__index" aria-hidden="true">01</span>
-              <p class="panel__kicker">Résidentiel</p>
-              <h3>Votre maison, comme au premier jour.</h3>
-              <p class="panel__intro">
-                Du studio à la villa&nbsp;: un grand ménage d'atelier, ponctuel ou récurrent,
-                exécuté avec les mêmes gestes et les mêmes produits — jamais de
-                mélange de produits, jamais de raccourci.
-              </p>
-              <ul class="panel__list">
-                <li>Visite gratuite, devis ferme avant toute intervention</li>
-                <li>Produits éco-labellisés, sans danger pour enfants et animaux</li>
-                <li>Équipe dédiée : les mêmes visages à chaque passage</li>
-                <li>Créneaux matin ou soir, clés remises en main propre</li>
-              </ul>
-              <button class="arrow-link" type="button" data-service="Nettoyage résidentiel">
-                Demander un devis résidentiel
-              </button>
-            </div>
-          </article>
-
-          <article class="panel panel--flip" data-reveal>
-            <div class="panel__media">
-              <img src="assets/img/atelier-bureaux.webp" width="512" height="384"
-                   alt="Uniforme vert forêt et chariot de matériel dans un bureau baigné de lumière — nettoyage de bureaux"
-                   loading="lazy" decoding="async">
-            </div>
-            <div class="panel__body">
-              <span class="panel__index" aria-hidden="true">02</span>
-              <p class="panel__kicker">Bureaux &amp; commerces</p>
-              <h3>Vos locaux ouverts, rien à déplacer.</h3>
-              <p class="panel__intro">
-                Contrats quotidiens, hebdomadaires ou mensuels, interventions avant
-                ou après vos horaires. Vos bureaux fermés, vos clients pas au courant,
-                votre équipe pas dérangée.
-              </p>
-              <ul class="panel__list">
-                <li>Contrats quotidiens · hebdomadaires · mensuels</li>
-                <li>Interventions hors horaires, locaux fermés</li>
-                <li>Protocole de confidentialité pour clés, codes et documents</li>
-                <li>Interlocuteur unique et rapport à chaque passage</li>
-              </ul>
-              <button class="arrow-link" type="button" data-service="Bureaux & commerces">
-                Étudier un contrat
-              </button>
-            </div>
-          </article>
-
-          <article class="panel" data-reveal>
-            <div class="panel__media">
-              <img src="assets/img/atelier-chantier-640.webp" width="770" height="429"
-                   srcset="assets/img/atelier-chantier-640.webp 640w, assets/img/atelier-chantier.webp 770w"
-                   sizes="(min-width: 75rem) 36.8rem, (min-width: 60rem) 40vw, 90vw"
-                   alt="Aspirateur industriel sur un sol neuf après rénovation — nettoyage après travaux"
-                   loading="lazy" decoding="async">
-            </div>
-            <div class="panel__body">
-              <span class="panel__index" aria-hidden="true">03</span>
-              <p class="panel__kicker">Après travaux · fin de chantier</p>
-              <h3>Le chantier fini. La poussière aussi.</h3>
-              <p class="panel__intro">
-                Plâtre, résidus, films de protection, traces de colle : nous repartons
-                de zéro pour vous livrer un espace prêt à habiter ou à ouvrir —
-                vitres, sols, sanitaires, menuiseries.
-              </p>
-              <ul class="panel__list">
-                <li>Poussière de plâtre et résidus jusqu'au dernier coin</li>
-                <li>Sol, vitres, sanitaires, menuiseries : remise en état complète</li>
-                <li>Livraison prête à vivre, devis sous 24 h</li>
-                <li>Coordination possible avec votre entreprise de chantier</li>
-              </ul>
-              <button class="arrow-link" type="button" data-service="Nettoyage après travaux">
-                Planifier une fin de chantier
-              </button>
-            </div>
-          </article>
-        </div>
-
-        <div class="atelier__custom" data-reveal>
-          <p>
-            <strong>Une demande particulière ?</strong> Vitrine, canapé de bureau,
-            local artisanal, événement : l'atelier écoute et chiffre. Dites-nous
-            tout dans un message.
-          </p>
-          <button class="btn btn--noir" type="button" data-service="Demande particulière">
-            Écrire à l'atelier
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5 · NOS ENGAGEMENTS -->
-    <section class="section section--noir engagements" id="engagements" tabindex="-1" aria-labelledby="engagements-title">
+    <!-- 3 · SERVICES -->
+    <section class="section services" id="services" tabindex="-1" aria-labelledby="services-title">
       <div class="container">
         <header class="section-head">
-          <p class="kicker">Nos engagements</p>
-          <h2 class="section-title" id="engagements-title">Quatre principes, <em>sans astérisque.</em></h2>
+          <p class="eyebrow">Nos services</p>
+          <h2 class="section-title" id="services-title">Nos services de nettoyage</h2>
           <p class="section-lede">
-            Une maison de propreté se juge à ce qu'elle écrit en petit. Nous avons
-            écrit en grand.
+            Des prestations adaptées à vos besoins, pour des espaces propres,
+            sains et agréables au quotidien.
           </p>
         </header>
 
-        <ol class="engagements__list">
-          <li class="engagements__item" data-reveal>
-            <span class="engagements__num" aria-hidden="true">01</span>
-            <div class="engagements__text">
-              <h3>Produits éco-labellisés</h3>
+        <div class="services__grid">
+          <article class="service-card" data-reveal>
+            <figure class="service-card__media">
+              <img src="assets/img/corporate/service-residentiel-960.webp"
+                   srcset="assets/img/corporate/service-residentiel-640.webp 640w, assets/img/corporate/service-residentiel-960.webp 960w, assets/img/corporate/service-residentiel-1280.webp 1280w"
+                   sizes="(min-width: 64rem) 42vw, 92vw" width="960" height="600"
+                   alt="Nettoyage d'une table dans un intérieur résidentiel" loading="lazy" decoding="async">
+              <figcaption>Visuel d'illustration</figcaption>
+            </figure>
+            <div class="service-card__body">
+              <p class="service-card__label">Nettoyage résidentiel</p>
+              <h3>Pour les maisons et appartements</h3>
               <p>
-                Sans danger pour vos enfants et vos animaux. Efficaces là où le savon
-                s'arrête, agréables là où vous respirez. Aucun mélange hasardeux,
-                aucune odeur persistante.
+                Des interventions adaptées aux espaces de vie, aux textiles
+                et aux remises en état ponctuelles.
               </p>
+              <ul class="check-list">
+                <li>Grand nettoyage de maisons et appartements</li>
+                <li>Nettoyage de canapés, matelas et textiles</li>
+                <li>Remise en état après travaux ou rénovation</li>
+              </ul>
+              <button class="text-cta" type="button" data-service="Nettoyage résidentiel">
+                Demander un devis résidentiel
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
-          </li>
+          </article>
 
-          <li class="engagements__item" data-reveal>
-            <span class="engagements__num" aria-hidden="true">02</span>
-            <div class="engagements__text">
-              <h3>Toujours les mêmes</h3>
+          <article class="service-card" data-reveal>
+            <figure class="service-card__media">
+              <img src="assets/img/corporate/service-professionnel-960.webp"
+                   srcset="assets/img/corporate/service-professionnel-640.webp 640w, assets/img/corporate/service-professionnel-960.webp 960w, assets/img/corporate/service-professionnel-1280.webp 1280w"
+                   sizes="(min-width: 64rem) 42vw, 92vw" width="960" height="600"
+                   alt="Équipe de nettoyage professionnel avec matériel dans un espace de travail" loading="lazy" decoding="async">
+              <figcaption>Visuel d'illustration</figcaption>
+            </figure>
+            <div class="service-card__body">
+              <p class="service-card__label">Nettoyage professionnel</p>
+              <h3>Pour les bureaux et les commerces</h3>
               <p>
-                Des équipes salariées, formées et assurées. Pas d'intérimaire de
-                passage : les mains qui connaissent votre maison sont celles qui
-                reviennent.
+                Des prestations organisées selon vos contraintes d'exploitation,
+                pour les espaces de travail et les lieux recevant du public.
               </p>
+              <ul class="check-list">
+                <li>Entretien de bureaux et locaux professionnels</li>
+                <li>Nettoyage de commerces et espaces partagés</li>
+                <li>Interventions ponctuelles ou récurrentes selon besoin</li>
+              </ul>
+              <button class="text-cta" type="button" data-service="Nettoyage professionnel">
+                Demander un devis professionnel
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
-          </li>
+          </article>
+        </div>
 
-          <li class="engagements__item" data-reveal>
-            <span class="engagements__num" aria-hidden="true">03</span>
-            <div class="engagements__text">
-              <h3>Ponctualité &amp; confidentialité</h3>
-              <p>
-                Créneau confirmé la veille, équipe à l'heure. Protocole strict pour
-                vos clés, codes et documents : rien ne circule, rien ne s'improvise.
-              </p>
-            </div>
-          </li>
+        <aside class="service-banner" data-reveal>
+          <div class="service-banner__media">
+            <img src="assets/img/corporate/service-chantier-960.webp"
+                 srcset="assets/img/corporate/service-chantier-640.webp 640w, assets/img/corporate/service-chantier-960.webp 960w"
+                 sizes="(min-width: 64rem) 34vw, 92vw" width="960" height="600"
+                 alt="Professionnel en tenue de travail nettoyant une grande baie vitrée lors d'une remise en état" loading="lazy" decoding="async">
+          </div>
+          <div class="service-banner__body">
+            <p class="eyebrow">Après travaux</p>
+            <h3>Une remise en état avant d'occuper les lieux.</h3>
+            <p>
+              Poussières, traces et résidus : décrivez l'état du chantier
+              pour recevoir une proposition adaptée à la surface et au niveau de salissure.
+            </p>
+            <button class="text-cta" type="button" data-service="Nettoyage après travaux">
+              Demander une étude
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-          <li class="engagements__item" data-reveal>
-            <span class="engagements__num" aria-hidden="true">04</span>
-            <div class="engagements__text">
-              <h3>Devis ferme, zéro surprise</h3>
-              <p>
-                Le prix annoncé est le prix payé. Aucun supplément ne s'ajoute le
-                jour J — c'est écrit, c'est signé, c'est tenu.
+    <!-- 4 · ESTIMATION À LA CARTE -->
+    <section class="section section--light pricing" id="tarifs" tabindex="-1" aria-labelledby="tarifs-title" data-carte>
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Prestations à la carte</p>
+          <h2 class="section-title" id="tarifs-title">Estimation rapide et transparente</h2>
+          <p class="section-lede">
+            Sélectionnez les prestations concernées pour préparer une première estimation.
+            Bee Clean confirme toujours le périmètre et le tarif avant l'intervention.
+          </p>
+        </header>
+
+        <div class="pricing__layout">
+          <ul class="pricing__list">
+            <li class="price-item" data-item data-key="canape" data-label="Salon / canapé" data-price="15" data-qtyfmt="count" data-unit="place" data-plural="places" data-reveal>
+              <div class="price-item__copy">
+                <h3>Salon / canapé</h3>
+                <p>Nettoyage par place assise</p>
+              </div>
+              <p class="price-item__price"><strong>15</strong> DT <span>/ place</span></p>
+              <div class="qty" data-qty>
+                <button type="button" data-qty-dec aria-label="Retirer une place de salon">−</button>
+                <output data-qty-value aria-live="off">0</output>
+                <button type="button" data-qty-inc aria-label="Ajouter une place de salon">+</button>
+              </div>
+            </li>
+
+            <li class="price-item" data-item data-key="chaise" data-label="Chaise" data-price="10" data-qtyfmt="noun" data-unit="pièce" data-plural="pièces" data-reveal>
+              <div class="price-item__copy">
+                <h3>Chaise</h3>
+                <p>Assise, dossier et piètement</p>
+              </div>
+              <p class="price-item__price"><strong>10</strong> DT <span>/ pièce</span></p>
+              <div class="qty" data-qty>
+                <button type="button" data-qty-dec aria-label="Retirer une chaise">−</button>
+                <output data-qty-value aria-live="off">0</output>
+                <button type="button" data-qty-inc aria-label="Ajouter une chaise">+</button>
+              </div>
+            </li>
+
+            <li class="price-item" data-item data-key="matelas1" data-label="Matelas 1 place" data-price="35" data-qtyfmt="flat" data-reveal>
+              <div class="price-item__copy">
+                <h3>Matelas 1 place</h3>
+                <p>Nettoyage complet du matelas</p>
+              </div>
+              <p class="price-item__price"><strong>35</strong> DT <span>/ unité</span></p>
+              <div class="qty" data-qty>
+                <button type="button" data-qty-dec aria-label="Retirer un matelas 1 place">−</button>
+                <output data-qty-value aria-live="off">0</output>
+                <button type="button" data-qty-inc aria-label="Ajouter un matelas 1 place">+</button>
+              </div>
+            </li>
+
+            <li class="price-item" data-item data-key="matelas2" data-label="Matelas 2 places" data-price="60" data-qtyfmt="flat" data-reveal>
+              <div class="price-item__copy">
+                <h3>Matelas 2 places</h3>
+                <p>Nettoyage complet du matelas</p>
+              </div>
+              <p class="price-item__price"><strong>60</strong> DT <span>/ unité</span></p>
+              <div class="qty" data-qty>
+                <button type="button" data-qty-dec aria-label="Retirer un matelas 2 places">−</button>
+                <output data-qty-value aria-live="off">0</output>
+                <button type="button" data-qty-inc aria-label="Ajouter un matelas 2 places">+</button>
+              </div>
+            </li>
+
+            <li class="price-item" data-item data-key="tetelit" data-label="Tête de lit" data-price="30" data-from="30–60" data-qtyfmt="flat" data-reveal>
+              <div class="price-item__copy">
+                <h3>Tête de lit</h3>
+                <p>Selon format et matière</p>
+              </div>
+              <p class="price-item__price"><strong>30–60</strong> DT <span>estimation</span></p>
+              <div class="qty" data-qty>
+                <button type="button" data-qty-dec aria-label="Retirer une tête de lit">−</button>
+                <output data-qty-value aria-live="off">0</output>
+                <button type="button" data-qty-inc aria-label="Ajouter une tête de lit">+</button>
+              </div>
+            </li>
+
+            <li class="price-item" data-item data-key="lustres" data-label="Lustres" data-price="30" data-from="30–70" data-qtyfmt="flat" data-reveal>
+              <div class="price-item__copy">
+                <h3>Lustres</h3>
+                <p>Nettoyage selon taille et accessibilité</p>
+              </div>
+              <p class="price-item__price"><strong>30–70</strong> DT <span>estimation</span></p>
+              <div class="qty" data-qty>
+                <button type="button" data-qty-dec aria-label="Retirer un lustre">−</button>
+                <output data-qty-value aria-live="off">0</output>
+                <button type="button" data-qty-inc aria-label="Ajouter un lustre">+</button>
+              </div>
+            </li>
+
+            <li class="price-item" data-item data-key="rideaux" data-label="Rideaux" data-price="5" data-qtyfmt="noun" data-unit="m²" data-plural="m²" data-reveal>
+              <div class="price-item__copy">
+                <h3>Rideaux</h3>
+                <p>Nettoyage au mètre carré</p>
+              </div>
+              <p class="price-item__price"><strong>5</strong> DT <span>/ m²</span></p>
+              <div class="qty" data-qty>
+                <button type="button" data-qty-dec aria-label="Retirer un mètre carré de rideaux">−</button>
+                <output data-qty-value aria-live="off">0</output>
+                <button type="button" data-qty-inc aria-label="Ajouter un mètre carré de rideaux">+</button>
+              </div>
+            </li>
+
+            <li class="price-item" data-item data-key="voiture" data-label="Intérieur voiture complet" data-price="150" data-qtyfmt="flat" data-reveal>
+              <div class="price-item__copy">
+                <h3>Intérieur voiture complet</h3>
+                <p>Sièges, tapis et surfaces intérieures</p>
+              </div>
+              <p class="price-item__price"><strong>150</strong> DT <span>/ forfait</span></p>
+              <div class="qty" data-qty>
+                <button type="button" data-qty-dec aria-label="Retirer un nettoyage de voiture">−</button>
+                <output data-qty-value aria-live="off">0</output>
+                <button type="button" data-qty-inc aria-label="Ajouter un nettoyage de voiture">+</button>
+              </div>
+            </li>
+          </ul>
+
+          <aside class="estimate" data-devis aria-labelledby="estimate-title">
+            <div class="estimate__inner">
+              <p class="eyebrow">Votre estimation</p>
+              <h3 id="estimate-title">Sélection en cours</h3>
+              <p class="estimate__empty" data-devis-empty>
+                Ajoutez une prestation pour obtenir une première estimation.
               </p>
+              <ul class="estimate__lines" data-devis-lines></ul>
+              <div class="estimate__total">
+                <span data-devis-total-label>Total estimé</span>
+                <strong data-devis-total>0 DT</strong>
+              </div>
+              <a class="btn btn--primary btn--block" data-devis-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
+                Préparer sur WhatsApp
+              </a>
+              <p class="estimate__note">
+                Rien n'est envoyé automatiquement : le lien ouvre un message WhatsApp
+                pré-rempli que vous pouvez vérifier avant envoi.
+              </p>
+              <p class="sr-only" aria-live="polite" data-devis-status>Estimation vide.</p>
             </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · POURQUOI -->
+    <section class="section why" id="pourquoi" tabindex="-1" aria-labelledby="why-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Pourquoi Bee Clean</p>
+          <h2 class="section-title" id="why-title">Pourquoi choisir Bee Clean&nbsp;?</h2>
+          <p class="section-lede">
+            Une approche simple, organisée et adaptée aux besoins des particuliers
+            comme des professionnels.
+          </p>
+        </header>
+
+        <div class="why__grid">
+          <article class="why-card" data-reveal>
+            <span class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Une demande claire</h3>
+            <p>Décrivez votre espace et votre besoin : la demande est structurée pour faciliter l'étude.</p>
+          </article>
+
+          <article class="why-card" data-reveal>
+            <span class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Particuliers &amp; professionnels</h3>
+            <p>Des prestations pensées pour les habitations, les bureaux, les commerces et les locaux professionnels.</p>
+          </article>
+
+          <article class="why-card" data-reveal>
+            <span class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h4l2-6 4 12 2-6h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Prestations adaptées</h3>
+            <p>Le périmètre est ajusté au lieu, à la surface, au type de salissure et à vos contraintes.</p>
+          </article>
+
+          <article class="why-card" data-reveal>
+            <span class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 3h10v18H7z" stroke="currentColor" stroke-width="1.8"/><path d="M10 7h4M10 11h4M10 15h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Tarification visible</h3>
+            <p>Les prestations à la carte affichent leurs prix de base avant même la prise de contact.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · À PROPOS -->
+    <section class="section section--light about" id="a-propos" tabindex="-1" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <figure class="about__media" data-reveal>
+          <img src="assets/img/corporate/about-cart-960.webp"
+               srcset="assets/img/corporate/about-cart-640.webp 640w, assets/img/corporate/about-cart-960.webp 960w"
+               sizes="(min-width: 64rem) 38vw, 92vw" width="960" height="1200"
+               alt="Chariot de matériel de nettoyage professionnel dans un espace intérieur" loading="lazy" decoding="async">
+          <figcaption>Visuel d'illustration</figcaption>
+        </figure>
+
+        <div class="about__content" data-reveal>
+          <p class="eyebrow">À propos</p>
+          <h2 class="section-title" id="about-title">À propos de Bee Clean</h2>
+          <p class="about__intro">
+            Bee Clean est une entreprise de services de nettoyage qui intervient
+            auprès des particuliers et des professionnels en Tunisie.
+          </p>
+          <p>
+            Son approche repose sur une compréhension précise du besoin, une
+            prestation adaptée au lieu et une organisation claire avant l'intervention.
+            L'objectif : rendre les espaces propres, sains et agréables à utiliser,
+            sans compliquer la démarche du client.
+          </p>
+          <div class="about__mission">
+            <h3>Notre approche</h3>
+            <ul class="check-list">
+              <li>Écouter le besoin avant de proposer une prestation</li>
+              <li>Adapter l'intervention au lieu et à son usage</li>
+              <li>Clarifier le périmètre et le tarif avant le début des travaux</li>
+            </ul>
+          </div>
+          <div class="about__actions">
+            <a class="btn btn--primary" href="#contact">Demander un devis</a>
+            <a class="btn btn--outline-dark" href="#services">Découvrir nos services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · GALERIE — composant configurable, masqué tant qu'aucune photo réelle n'existe -->
+    <section class="section gallery" id="realisations" tabindex="-1" aria-labelledby="gallery-title" data-proof-section="gallery" hidden>
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Nos réalisations</p>
+          <h2 class="section-title" id="gallery-title">Nos interventions en images</h2>
+          <p class="section-lede">
+            Une sélection de réalisations Bee Clean, documentées avec l'accord des clients.
+          </p>
+        </header>
+        <div class="gallery__grid" data-gallery-list></div>
+      </div>
+    </section>
+
+    <!-- 8 · PROCESS -->
+    <section class="section process" id="processus" tabindex="-1" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Le parcours client</p>
+          <h2 class="section-title" id="process-title">Comment ça marche&nbsp;?</h2>
+          <p class="section-lede">
+            Un parcours simple pour transformer votre demande en intervention planifiée.
+          </p>
+        </header>
+
+        <ol class="process__steps">
+          <li class="process-step" data-reveal>
+            <span class="process-step__number">01</span>
+            <h3>Contactez-nous</h3>
+            <p>Utilisez le formulaire, WhatsApp ou le téléphone pour présenter votre besoin.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <span class="process-step__number">02</span>
+            <h3>Décrivez votre besoin</h3>
+            <p>Indiquez le type d'espace, la ville, la prestation souhaitée et les contraintes utiles.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <span class="process-step__number">03</span>
+            <h3>Recevez votre devis</h3>
+            <p>Bee Clean précise le périmètre, le tarif et les modalités de l'intervention.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <span class="process-step__number">04</span>
+            <h3>Planifiez votre prestation</h3>
+            <p>Choisissez le créneau qui convient à votre domicile ou à votre activité professionnelle.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 6 · LA CHRONIQUE (comment ça marche) -->
-    <section class="section section--noir chronique" id="chronique" tabindex="-1" data-chronique aria-labelledby="chronique-title">
-      <div class="chronique__pin" data-chronique-pin>
-        <div class="container chronique__stage">
-          <header class="section-head chronique__head">
-            <p class="kicker">La chronique</p>
-            <h2 class="section-title" id="chronique-title">Une intervention, <em>en quatre actes.</em></h2>
-          </header>
+    <!-- 9 · TÉMOIGNAGES — composant configurable, masqué tant qu'aucun avis vérifié n'existe -->
+    <section class="section section--light testimonials" id="temoignages" tabindex="-1" aria-labelledby="testimonials-title" data-proof-section="testimonials" hidden>
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Témoignages</p>
+          <h2 class="section-title" id="testimonials-title">Ce que disent nos clients</h2>
+          <p class="section-lede">Des retours clients publiés uniquement avec accord.</p>
+        </header>
+        <div class="testimonials__grid" data-testimonials-list></div>
+      </div>
+    </section>
 
-          <div class="chronique__frame">
-            <p class="chronique__roman" data-chronique-roman aria-hidden="true">I</p>
+    <!-- 10 · CTA FINAL -->
+    <section class="final-cta" aria-labelledby="final-cta-title">
+      <div class="container final-cta__inner" data-reveal>
+        <div>
+          <p class="eyebrow">Votre espace mérite attention</p>
+          <h2 id="final-cta-title">Besoin d'un service de nettoyage professionnel&nbsp;?</h2>
+          <p>Contactez Bee Clean et obtenez une proposition adaptée à vos besoins.</p>
+        </div>
+        <div class="final-cta__actions">
+          <a class="btn btn--primary" href="#contact">Demander un devis</a>
+          <a class="btn btn--outline-light" href="#contact">Nous contacter</a>
+        </div>
+      </div>
+    </section>
 
-            <ol class="chronique__acts" data-chronique-acts>
-              <li class="chronique__act" data-act="0">
-                <p class="chronique__label">Acte I</p>
-                <h3>Vous nous confiez votre espace</h3>
-                <p class="chronique__text">
-                  Un message WhatsApp, un appel ou le formulaire. Vous décrivez le
-                  lieu et ce qui vous gêne — nous posons les bonnes questions,
-                  jamais les mêmes.
-                </p>
-              </li>
-              <li class="chronique__act" data-act="1">
-                <p class="chronique__label">Acte II</p>
-                <h3>Visite &amp; devis ferme</h3>
-                <p class="chronique__text">
-                  Sous 24 h, nous venons voir. Mesures, état des lieux, recommandations —
-                  puis un prix ferme et daté. Vous décidez tranquillement,
-                  sans pression.
-                </p>
-              </li>
-              <li class="chronique__act" data-act="2">
-                <p class="chronique__label">Acte III</p>
-                <h3>Intervention d'atelier</h3>
-                <p class="chronique__text">
-                  Équipe dédiée, machines professionnelles, produits éco-labellisés.
-                  Nous arrivons avec tout le matériel : vous n'avez rien à sortir,
-                  rien à préparer.
-                </p>
-              </li>
-              <li class="chronique__act" data-act="3">
-                <p class="chronique__label">Acte IV</p>
-                <h3>Contrôle qualité final</h3>
-                <p class="chronique__text">
-                  Check-list passage par passage, contrôle à la lumière du jour,
-                  photos avant / après. Vous signez, nous garantissons —
-                  et nous revenons si un détail ne va pas.
-                </p>
-              </li>
-            </ol>
+    <!-- 11 · FAQ -->
+    <section class="section faq" id="faq" tabindex="-1" aria-labelledby="faq-title">
+      <div class="container faq__layout">
+        <header class="section-head">
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2 class="section-title" id="faq-title">Vos questions, nos réponses</h2>
+          <p class="section-lede">
+            Les informations essentielles avant de demander un devis.
+          </p>
+        </header>
 
-            <div class="chronique__rail" aria-hidden="true">
-              <span class="chronique__rail-fill" data-chronique-fill></span>
-              <i data-chronique-dot="0" class="is-on"></i>
-              <i data-chronique-dot="1"></i>
-              <i data-chronique-dot="2"></i>
-              <i data-chronique-dot="3"></i>
+        <div class="faq__items" data-faq>
+          <div class="faq__item">
+            <h3>
+              <button class="faq__question" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+                <span>Quels types d'espaces nettoyez-vous&nbsp;?</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer is-open" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="faq__answer-inner">
+                <p>
+                  Bee Clean intervient dans les maisons, appartements, bureaux,
+                  commerces et locaux professionnels. Des prestations à la carte sont
+                  également proposées pour certains textiles, lustres et intérieurs de voiture.
+                </p>
+              </div>
             </div>
           </div>
 
-          <p class="chronique__counter" aria-hidden="true">
-            <span data-chronique-current>01</span> — 04
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7 · TÉMOIGNAGES -->
-    <section class="section section--paper temoignages" id="temoignages" tabindex="-1" aria-labelledby="temoignages-title">
-      <div class="container">
-        <header class="section-head section-head--rule">
-          <p class="kicker">Témoignages</p>
-          <h2 class="section-title" id="temoignages-title">Ce que disent <em>les maisons.</em></h2>
-          <p class="section-lede">
-            Des mots laissés sur les lieux, recopiés tels quels — prénoms et quartiers.
-          </p>
-        </header>
-
-        <div class="notes">
-          <figure class="cite" data-reveal>
-            <blockquote>
-              <p>Ils ont fait disparaître trois ans de café sur mon canapé.
-              En une après-midi, comme ça.</p>
-            </blockquote>
-            <figcaption>
-              <cite>Sonia</cite>
-              <span>Lac 2</span>
-            </figcaption>
-          </figure>
-
-          <figure class="cite" data-reveal>
-            <blockquote>
-              <p>Ponctuels, discrets. Mon bureau était prêt avant l'ouverture —
-              personne n'a rien vu passer.</p>
-            </blockquote>
-            <figcaption>
-              <cite>Karim</cite>
-              <span>Les Berges du Lac</span>
-            </figcaption>
-          </figure>
-
-          <figure class="cite" data-reveal>
-            <blockquote>
-              <p>Matelas comme au premier jour. Les enfants dorment enfin tranquilles,
-              et l'odeur est partie.</p>
-            </blockquote>
-            <figcaption>
-              <cite>Rym</cite>
-              <span>Ennasr 2</span>
-            </figcaption>
-          </figure>
-
-          <figure class="cite" data-reveal>
-            <blockquote>
-              <p>Fin de chantier impeccable, livré une journée avant la date.
-              La poussière avait disparu de partout.</p>
-            </blockquote>
-            <figcaption>
-              <cite>Mehdi</cite>
-              <span>Mutuelleville</span>
-            </figcaption>
-          </figure>
-
-          <figure class="cite" data-reveal>
-            <blockquote>
-              <p>Même équipe à chaque visite. On reconnaît les visages, les gestes —
-              ça change tout.</p>
-            </blockquote>
-            <figcaption>
-              <cite>Amel</cite>
-              <span>Ain Zaghouan</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8 · FAQ -->
-    <section class="section section--dim faq" id="faq" tabindex="-1" aria-labelledby="faq-title">
-      <div class="container container--narrow">
-        <header class="section-head section-head--folio">
-          <span class="section-folio" aria-hidden="true">§ 08</span>
-          <p class="kicker">Questions</p>
-          <h2 class="section-title" id="faq-title">Tout est <em>écrit noir sur blanc.</em></h2>
-        </header>
-
-        <div class="faq__list" data-faq>
           <div class="faq__item">
             <h3>
-              <button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+                <span>Comment obtenir un devis&nbsp;?</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+              <div class="faq__answer-inner">
+                <p>
+                  Remplissez le formulaire de demande de devis ou composez une estimation
+                  à la carte. Le site prépare ensuite un message WhatsApp que vous
+                  envoyez vous-même à Bee Clean.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <h3>
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
                 <span>Les prix affichés sont-ils définitifs&nbsp;?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
             </h3>
-            <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
-              <div class="faq__a-inner">
+            <div class="faq__answer" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+              <div class="faq__answer-inner">
                 <p>
-                  Oui. Les tarifs de <a href="#carte">la carte</a> sont fermes : le prix
-                  que vous calculez dans le devis est celui que vous payez. Pour les
-                  fourchettes (tête de lit, lustres), le montant exact est confirmé
-                  à la visite, avant l'intervention. Bureaux et fin de chantier :
-                  devis ferme signé avant tout début de travail.
+                  Les prix affichés servent de première base d'estimation pour les
+                  prestations à la carte. Bee Clean confirme le tarif et le périmètre
+                  exact avant l'intervention.
                 </p>
               </div>
             </div>
@@ -937,18 +703,17 @@
 
           <div class="faq__item">
             <h3>
-              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
-                <span>Vos produits sont-ils sans danger pour les enfants et les animaux&nbsp;?</span>
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+                <span>Intervenez-vous pour les entreprises&nbsp;?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
             </h3>
-            <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
-              <div class="faq__a-inner">
+            <div class="faq__answer" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+              <div class="faq__answer-inner">
                 <p>
-                  Ce sont des produits éco-labellisés, sans solvant agressif ni
-                  odeur persistante. Nous rinçons, nous aérons, et nous vous
-                  indiquons l'heure exacte à laquelle la pièce peut être réoccupée —
-                  animaux et enfants compris.
+                  Oui. Bee Clean propose des prestations pour les bureaux, commerces,
+                  locaux professionnels et autres espaces de travail, ponctuellement
+                  ou selon un besoin récurrent.
                 </p>
               </div>
             </div>
@@ -956,18 +721,17 @@
 
           <div class="faq__item">
             <h3>
-              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
-                <span>Combien de temps faut-il pour que ça sèche&nbsp;?</span>
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+                <span>Quelle zone couvrez-vous&nbsp;?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
             </h3>
-            <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
-              <div class="faq__a-inner">
+            <div class="faq__answer" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+              <div class="faq__answer-inner">
                 <p>
-                  Avec notre méthode (injection-extraction et vapeur sèche) : comptez
-                  2 à 4 heures pour un canapé, 4 à 6 heures pour un matelas, une
-                  fenêtre ouverte et le tour est fait. Nous vous le disons sur place,
-                  avant de partir.
+                  Bee Clean intervient sur le Grand Tunis. Pour une demande située
+                  en dehors de cette zone, indiquez votre ville dans le formulaire
+                  afin que la faisabilité soit vérifiée.
                 </p>
               </div>
             </div>
@@ -975,90 +739,17 @@
 
           <div class="faq__item">
             <h3>
-              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
-                <span>Dois-je être présent pendant l'intervention&nbsp;?</span>
+              <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+                <span>Que se passe-t-il après l'envoi de ma demande&nbsp;?</span>
                 <span class="faq__icon" aria-hidden="true"></span>
               </button>
             </h3>
-            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
-              <div class="faq__a-inner">
+            <div class="faq__answer" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
+              <div class="faq__answer-inner">
                 <p>
-                  Ce n'est pas obligatoire : le prix est confirmé avant, les clés
-                  sont remises en main propre et chaque passage est consigné par
-                  écrit. Beaucoup de clients restent néanmoins le premier passage —
-                  c'est vous qui décidez.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq__item">
-            <h3>
-              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
-                <span>Quelles zones couvrez-vous&nbsp;?</span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
-              <div class="faq__a-inner">
-                <p>
-                  Tout le Grand Tunis : Tunis centre, La Marsa, Carthage, Sidi Bou
-                  Saïd, Les Berges du Lac, Ariana, Ennasr, Ben Arous, La Manouba,
-                  Ettadhamen… Un peu plus loin, ça se demande — écrivez-nous.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq__item">
-            <h3>
-              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
-                <span>Êtes-vous assurés&nbsp;?</span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
-              <div class="faq__a-inner">
-                <p>
-                  Oui : responsabilité civile professionnelle pour l'entreprise et
-                  le matériel, équipes salariées et déclarées. Vos biens sont
-                  couverts pendant l'intervention — c'est écrit sur le devis.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq__item">
-            <h3>
-              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
-                <span>Puis-je annuler ou déplacer un créneau&nbsp;?</span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden>
-              <div class="faq__a-inner">
-                <p>
-                  Oui, sans frais jusqu'à 24 heures avant le créneau. Un imprévu le
-                  jour même ? Appelez-nous : on trouve toujours une solution —
-                  l'atelier vit de clients qui reviennent, pas de pénalités.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq__item">
-            <h3>
-              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">
-                <span>Comment se passe le paiement&nbsp;?</span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="faq__a" id="faq-a8" role="region" aria-labelledby="faq-q8" hidden>
-              <div class="faq__a-inner">
-                <p>
-                  Après l'intervention, une fois que vous avez validé le résultat :
-                  espèces, carte bancaire ou virement. Facture remise à chaque
-                  passage, mention claire du tarif convenu.
+                  Votre message contient les informations nécessaires pour comprendre
+                  le besoin. Bee Clean peut ensuite préciser le périmètre, le tarif
+                  et la planification de la prestation.
                 </p>
               </div>
             </div>
@@ -1067,160 +758,148 @@
       </div>
     </section>
 
-    <div class="honeycomb-rule" aria-hidden="true">
-      <span class="honeycomb-rule__hexes"><i></i><i></i><i></i></span>
-    </div>
-
-    <!-- 9 · CONTACT / CTA FINAL -->
-    <section class="section section--noir contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
+    <!-- 12 · CONTACT / DEVIS -->
+    <section class="section section--dark contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
       <div class="container">
         <header class="section-head">
-          <p class="kicker">Contact</p>
-          <h2 class="section-title" id="contact-title">Confiez-nous <em>votre espace.</em></h2>
+          <p class="eyebrow">Contact</p>
+          <h2 class="section-title" id="contact-title">Demander un devis</h2>
           <p class="section-lede">
-            Une description, deux coordonnées — votre message est préparé ici,
-            puis vous l'envoyez sur WhatsApp. Réponse sous 24 h, sans engagement.
+            Renseignez votre besoin. Le site prépare un message structuré ;
+            vous choisissez ensuite de l'envoyer sur WhatsApp.
           </p>
         </header>
 
         <div class="contact__grid">
-          <!-- Formulaire -->
-          <form class="contact__form" data-contact-form novalidate>
-            <div class="contact__row">
-              <label class="field field--light">
-                <span>Nom complet *</span>
-                <input type="text" name="nom" autocomplete="name" required placeholder="Votre nom">
-              </label>
-              <label class="field field--light">
-                <span>Téléphone *</span>
-                <input type="tel" name="telephone" autocomplete="tel" required placeholder="+216 …">
-              </label>
-            </div>
+          <div class="contact__form-wrap">
+            <form class="quote-form" data-contact-form novalidate>
+              <div class="form-grid form-grid--two">
+                <div class="field">
+                  <label for="quote-name">Nom complet *</label>
+                  <input id="quote-name" type="text" name="nom" autocomplete="name" required placeholder="Votre nom">
+                  <p class="field__error" id="quote-name-error" hidden>Indiquez votre nom complet.</p>
+                </div>
+                <div class="field">
+                  <label for="quote-phone">Téléphone *</label>
+                  <input id="quote-phone" type="tel" name="telephone" autocomplete="tel" required placeholder="+216 …">
+                  <p class="field__error" id="quote-phone-error" hidden>Indiquez un numéro de téléphone valide.</p>
+                </div>
+              </div>
 
-            <div class="contact__row">
-              <label class="field field--light">
-                <span>Email</span>
-                <input type="email" name="email" autocomplete="email" placeholder="vous@exemple.tn">
-              </label>
-              <label class="field field--light">
-                <span>Quartier</span>
-                <select name="quartier">
-                  <option value="">Choisir…</option>
-                  <option>Tunis centre</option>
-                  <option>Lac 1 / 2 / 3</option>
-                  <option>Les Berges du Lac</option>
-                  <option>Ariana</option>
-                  <option>Ennasr</option>
-                  <option>Carthage / Sidi Bou Saïd</option>
-                  <option>La Marsa</option>
-                  <option>Ben Arous</option>
-                  <option>La Manouba</option>
-                  <option>Autre (préciser dans le message)</option>
-                </select>
-              </label>
-            </div>
+              <div class="form-grid form-grid--two">
+                <div class="field">
+                  <label for="quote-email">Adresse e-mail</label>
+                  <input id="quote-email" type="email" name="email" autocomplete="email" placeholder="vous@exemple.tn">
+                  <p class="field__error" id="quote-email-error" hidden>Indiquez une adresse e-mail valide ou laissez le champ vide.</p>
+                </div>
+                <div class="field">
+                  <label for="quote-client-type">Type de client *</label>
+                  <select id="quote-client-type" name="typeClient" required>
+                    <option value="">Choisir…</option>
+                    <option>Particulier</option>
+                    <option>Professionnel</option>
+                  </select>
+                  <p class="field__error" id="quote-client-type-error" hidden>Choisissez votre type de client.</p>
+                </div>
+              </div>
 
-            <label class="field field--light">
-              <span>Votre demande</span>
-              <select name="service" data-contact-service>
-                <option value="La carte des prestations">La carte des prestations</option>
-                <option value="Nettoyage résidentiel">Nettoyage résidentiel</option>
-                <option value="Bureaux & commerces">Bureaux &amp; commerces</option>
-                <option value="Nettoyage après travaux">Nettoyage après travaux</option>
-                <option value="Demande particulière">Demande particulière</option>
-              </select>
-            </label>
+              <div class="form-grid form-grid--two">
+                <div class="field">
+                  <label for="quote-service">Type de prestation *</label>
+                  <select id="quote-service" name="service" data-contact-service required>
+                    <option value="">Choisir…</option>
+                    <option>Nettoyage résidentiel</option>
+                    <option>Nettoyage professionnel</option>
+                    <option>Nettoyage après travaux</option>
+                    <option>Prestations à la carte</option>
+                    <option>Autre demande</option>
+                  </select>
+                  <p class="field__error" id="quote-service-error" hidden>Choisissez un type de prestation.</p>
+                </div>
+                <div class="field">
+                  <label for="quote-city">Ville *</label>
+                  <input id="quote-city" type="text" name="ville" autocomplete="address-level2" required placeholder="Tunis, Ariana, Ben Arous…">
+                  <p class="field__error" id="quote-city-error" hidden>Indiquez votre ville.</p>
+                </div>
+              </div>
 
-            <label class="field field--light">
-              <span>Message</span>
-              <textarea name="message" rows="4" placeholder="Décrivez le lieu, la surface, ce qui vous gêne…"></textarea>
-            </label>
+              <div class="field">
+                <label for="quote-message">Description du besoin *</label>
+                <textarea id="quote-message" name="message" rows="5" required placeholder="Décrivez le lieu, la surface approximative, les éléments à nettoyer et vos contraintes…"></textarea>
+                <p class="field__error" id="quote-message-error" hidden>Décrivez brièvement votre besoin.</p>
+              </div>
 
-            <div class="contact__submit">
-              <button class="btn btn--primary" type="submit">Préparer ma demande</button>
-              <p class="contact__promise">
-                WhatsApp pré-rempli — réponse sous 24 h, 7 j/7
+              <fieldset class="field contact-method">
+                <legend>Méthode de contact préférée</legend>
+                <label><input type="radio" name="contactPref" value="WhatsApp" checked> WhatsApp</label>
+                <label><input type="radio" name="contactPref" value="Téléphone"> Téléphone</label>
+                <label><input type="radio" name="contactPref" value="E-mail"> E-mail</label>
+              </fieldset>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="quote-company">Entreprise</label>
+                <input id="quote-company" type="text" name="entreprise" tabindex="-1" autocomplete="off">
+              </div>
+
+              <p class="privacy-note">
+                Les informations saisies servent uniquement à préparer votre demande.
+                Elles ne sont pas stockées par ce site ; elles sont transférées dans
+                votre application WhatsApp uniquement si vous choisissez d'envoyer le message.
               </p>
+
+              <p class="form-error" id="contact-error" data-contact-error hidden role="alert">
+                Merci de vérifier les champs indiqués avant de préparer votre demande.
+              </p>
+
+              <button class="btn btn--primary" type="submit">Préparer ma demande</button>
+            </form>
+
+            <div class="quote-success" data-contact-success hidden tabindex="-1" aria-labelledby="quote-success-title">
+              <span class="quote-success__mark" aria-hidden="true">✓</span>
+              <h3 id="quote-success-title">Votre demande est prête.</h3>
+              <p>
+                Rien n'est encore parti : le message est préparé. Vérifiez-le,
+                puis envoyez-le sur WhatsApp pour transmettre votre demande à Bee Clean.
+              </p>
+              <div class="quote-success__actions">
+                <a class="btn btn--whatsapp" data-contact-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
+                  Envoyer sur WhatsApp
+                </a>
+                <button class="btn btn--outline-light" type="button" data-quote-edit>Modifier ma demande</button>
+              </div>
             </div>
-
-            <p class="contact__error" id="contact-error" data-contact-error hidden role="alert">
-              Merci de vérifier votre nom, votre téléphone et, si renseigné, votre email.
-            </p>
-          </form>
-
-          <div class="contact__side" data-contact-success hidden>
-            <p class="contact__success-mark" aria-hidden="true">✓</p>
-            <h3 tabindex="-1">Votre demande est prête.</h3>
-            <p>
-              Rien n'est encore parti&nbsp;: le message est déjà écrit. Envoyez-le sur
-              WhatsApp — l'atelier vous répond sous 24 h, 7 j/7.
-            </p>
-            <a class="btn btn--whatsapp" data-contact-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
-              Envoyer sur WhatsApp
-            </a>
-            <a class="btn btn--outline-light" href="tel:+21698412507">Appeler l'atelier</a>
           </div>
 
-          <!-- Voies directes + carte -->
-          <aside class="contact__side" aria-label="Coordonnées et zone d'intervention">
-            <ul class="contact__channels">
-              <li>
-                <span class="contact__channel-label">WhatsApp</span>
-                <a href="https://wa.me/21698412507" target="_blank" rel="noopener" data-sticky-whatsapp>+216 98 412 507</a>
-              </li>
-              <li>
-                <span class="contact__channel-label">Téléphone</span>
-                <a href="tel:+21698412507">+216 98 412 507</a>
-              </li>
-              <li>
-                <span class="contact__channel-label">Email</span>
-                <a href="mailto:atelier@beeclean.tn">atelier@beeclean.tn</a>
-              </li>
-              <li>
-                <span class="contact__channel-label">Atelier</span>
-                <span>Grand Tunis — déplacement inclus</span>
-              </li>
-            </ul>
+          <aside class="contact__aside" aria-label="Coordonnées Bee Clean">
+            <div class="contact-card">
+              <h3>Coordonnées</h3>
+              <ul class="contact-list">
+                <li>
+                  <span>Téléphone</span>
+                  <a href="tel:+21698412507">+216 98 412 507</a>
+                </li>
+                <li>
+                  <span>WhatsApp</span>
+                  <a href="https://wa.me/21698412507" target="_blank" rel="noopener" data-sticky-whatsapp>+216 98 412 507</a>
+                </li>
+                <li>
+                  <span>E-mail</span>
+                  <a href="mailto:atelier@beeclean.tn">atelier@beeclean.tn</a>
+                </li>
+                <li>
+                  <span>Zone d'intervention</span>
+                  <p>Grand Tunis, Tunisie</p>
+                </li>
+              </ul>
+            </div>
 
-            <figure class="contact__map">
-              <svg viewBox="0 0 420 300" role="img" aria-label="Carte stylisée du Grand Tunis : Tunis, Ariana, Ennasr, Les Berges, Carthage, La Marsa, Ben Arous, La Manouba">
-                <!-- Mer -->
-                <path d="M300 0 C 330 60, 350 120, 420 150 L 420 0 Z" fill="rgba(249,190,0,0.14)"/>
-                <path d="M300 0 C 330 60, 350 120, 420 150" fill="none" stroke="rgba(249,190,0,0.7)" stroke-width="1.4"/>
-                <text x="340" y="62" class="map-sea" text-anchor="middle" transform="rotate(38 340 62)">Mer Méditerranée</text>
-
-                <!-- Axes -->
-                <path d="M40 210 C 120 190, 200 175, 305 130" fill="none" stroke="rgba(250,248,244,0.28)" stroke-width="1.2" stroke-dasharray="1 6" stroke-linecap="round"/>
-                <path d="M150 40 C 165 110, 175 180, 168 265" fill="none" stroke="rgba(250,248,244,0.28)" stroke-width="1.2" stroke-dasharray="1 6" stroke-linecap="round"/>
-
-                <!-- Points -->
-                <g class="map-point">
-                  <circle cx="158" cy="152" r="5"/><text x="158" y="136" text-anchor="middle">Tunis</text>
-                </g>
-                <g class="map-point">
-                  <circle cx="150" cy="92" r="4"/><text x="150" y="78" text-anchor="middle">Ariana</text>
-                </g>
-                <g class="map-point">
-                  <circle cx="196" cy="64" r="4"/><text x="196" y="50" text-anchor="middle">Ennasr</text>
-                </g>
-                <g class="map-point">
-                  <circle cx="238" cy="104" r="4"/><text x="238" y="90" text-anchor="middle">Les Berges</text>
-                </g>
-                <g class="map-point">
-                  <circle cx="278" cy="92" r="4"/><text x="278" y="78" text-anchor="middle">Carthage</text>
-                </g>
-                <g class="map-point">
-                  <circle cx="310" cy="62" r="4"/><text x="310" y="46" text-anchor="middle">La Marsa</text>
-                </g>
-                <g class="map-point">
-                  <circle cx="196" cy="216" r="4"/><text x="196" y="236" text-anchor="middle">Ben Arous</text>
-                </g>
-                <g class="map-point">
-                  <circle cx="92" cy="176" r="4"/><text x="92" y="162" text-anchor="middle">La Manouba</text>
-                </g>
-              </svg>
-              <figcaption>Zone d'intervention — Grand Tunis, déplacement inclus.</figcaption>
-            </figure>
+            <div class="contact-card contact-card--muted">
+              <h3>Avant d'envoyer</h3>
+              <p>
+                Plus votre description est précise, plus la réponse peut être adaptée :
+                type d'espace, surface approximative, éléments à nettoyer, accès et délais souhaités.
+              </p>
+            </div>
           </aside>
         </div>
       </div>
@@ -1228,159 +907,67 @@
 
   </main>
 
+  <!-- 13 · FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="site-footer__grid">
         <div class="site-footer__brand">
-          <a class="brand brand--footer" href="#top">
-            <img class="site-footer__logo" src="assets/brand/logo-badge-light.webp"
+          <a class="brand brand--footer" href="#accueil" aria-label="Bee Clean — retour à l'accueil">
+            <img class="brand__badge" src="assets/brand/logo-badge-light-132.webp"
                  srcset="assets/brand/logo-badge-light-132.webp 132w, assets/brand/logo-badge-light.webp 360w"
-                 sizes="132px" alt="Bee Clean — Bee Smart, Bee Clean" width="132" height="132" loading="lazy">
+                 sizes="48px" alt="" width="48" height="48">
+            <span class="brand__text">
+              <span class="brand__name">Bee Clean</span>
+              <span class="brand__baseline">Nettoyage professionnel</span>
+            </span>
           </a>
-          <p class="site-footer__tagline">L'atelier de la propreté.<br>Nettoyage professionnel à Tunis et Grand Tunis.</p>
+          <p>
+            Des solutions de nettoyage professionnelles pour les particuliers
+            et les entreprises en Tunisie.
+          </p>
         </div>
 
-        <nav class="site-footer__nav" aria-label="Pied de page">
-          <p class="site-footer__title">L'atelier</p>
+        <nav class="site-footer__col" aria-label="Navigation du pied de page">
+          <h2>Navigation</h2>
           <ul>
-            <li><a href="#carte">La carte des prestations</a></li>
-            <li><a href="#preuves">Avant / Après</a></li>
-            <li><a href="#atelier">Services sur devis</a></li>
-            <li><a href="#chronique">Comment ça marche</a></li>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Nos services</a></li>
+            <li><a href="#a-propos">À propos</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
 
-        <div class="site-footer__contact">
-          <p class="site-footer__title">Nous joindre</p>
+        <nav class="site-footer__col" aria-label="Services Bee Clean">
+          <h2>Services</h2>
           <ul>
-            <li><a href="https://wa.me/21698412507" target="_blank" rel="noopener" data-sticky-whatsapp>WhatsApp — +216 98 412 507</a></li>
+            <li><a href="#services">Nettoyage résidentiel</a></li>
+            <li><a href="#services">Nettoyage professionnel</a></li>
+            <li><a href="#services">Nettoyage après travaux</a></li>
+            <li><a href="#tarifs">Prestations à la carte</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__col">
+          <h2>Contact</h2>
+          <ul>
             <li><a href="tel:+21698412507">+216 98 412 507</a></li>
             <li><a href="mailto:atelier@beeclean.tn">atelier@beeclean.tn</a></li>
-            <li>Grand Tunis — 7 j/7</li>
+            <li><a href="https://wa.me/21698412507" target="_blank" rel="noopener" data-sticky-whatsapp>WhatsApp</a></li>
+            <li>Grand Tunis, Tunisie</li>
           </ul>
         </div>
       </div>
 
-      <ul class="site-footer__badges" aria-label="Garanties">
-        <li>Produits éco-labellisés</li>
-        <li>Équipes salariées &amp; assurées</li>
-        <li>Devis ferme, zéro surprise</li>
-        <li>Intervention Grand Tunis</li>
-      </ul>
-
-      <div class="site-footer__legal">
-        <p>© 2026 Bee Clean — Tunis. Tous droits réservés.</p>
-        <div class="site-footer__legalities">
-          <details class="site-footer__legality">
-            <summary>Mentions légales</summary>
-            <p>
-              Éditeur : Bee Clean — L'atelier de la propreté, Tunis et Grand Tunis.
-              Contact : <a href="mailto:atelier@beeclean.tn">atelier@beeclean.tn</a> ·
-              <a href="tel:+21698412507">+216 98 412 507</a>.
-              Directeur de publication : l'atelier Bee Clean.
-            </p>
-          </details>
-          <details class="site-footer__legality">
-            <summary>Confidentialité</summary>
-            <p>
-              Ce site ne dépose aucun cookie et ne collecte aucune donnée :
-              les formulaires préparent un message que vous envoyez vous-même à l'atelier
-              (WhatsApp, téléphone ou email). Rien n'est stocké, rien n'est revendu.
-            </p>
-          </details>
-        </div>
+      <div class="site-footer__bottom">
+        <p>
+          Confidentialité : ce site ne dépose pas de cookie et ne stocke pas les données
+          du formulaire. Les demandes sont préparées localement, puis transmises par vos soins.
+        </p>
+        <p>© <span data-current-year>2025</span> Bee Clean. Tous droits réservés.</p>
       </div>
     </div>
   </footer>
-
-  <!-- Le Devis vivant : panneau latéral (desktop) / feuille basse (mobile) -->
-  <aside class="devis" id="devis-panel" data-devis data-state="docked-out" aria-label="Devis en cours" inert>
-    <div class="devis__chrome">
-      <div class="devis__ident">
-        <span class="devis__bee" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="22" height="22" focusable="false">
-            <path d="M16 2.5 27.3 9v14L16 29.5 4.7 23V9Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
-          </svg>
-        </span>
-        <div>
-          <p class="devis__title">Devis atelier</p>
-          <p class="devis__subtitle" data-devis-subtitle>Estimation en direct</p>
-        </div>
-      </div>
-      <button class="devis__toggle" type="button" data-devis-toggle aria-expanded="false" aria-controls="devis-panel" aria-label="Ouvrir le devis">
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="devis__toggle-plus" d="M8 2v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-
-    <!-- Vue 1 : lignes du devis -->
-    <div class="devis__view" data-devis-view="lines">
-      <div class="devis__body">
-        <div class="devis__empty" data-devis-empty>
-          <img class="devis__mascot" src="assets/brand/mascot-avatar.webp" width="72" height="72" alt="" loading="lazy">
-          <p>
-            Votre devis est vide.<br>
-            Ajoutez des prestations depuis <a href="#carte">la carte</a> — les lignes
-            s'écrivent ici, en direct.
-          </p>
-        </div>
-        <ul class="devis__lines" data-devis-lines></ul>
-        <p class="sr-only" role="status" data-devis-status></p>
-      </div>
-
-      <div class="devis__foot">
-        <p class="devis__note">Prix confirmé avant l'intervention — aucun supplément le jour&nbsp;J.</p>
-        <div class="devis__total">
-          <span>Total estimé</span>
-          <strong data-devis-total>0 DT</strong>
-        </div>
-        <div class="devis__actions">
-          <a class="btn btn--whatsapp" data-devis-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
-            Envoyer sur WhatsApp
-          </a>
-          <button class="btn btn--outline" type="button" data-devis-callback>Demander un rappel</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Vue 2 : rappel sous 24 h -->
-    <div class="devis__view" data-devis-view="callback" hidden>
-      <form class="devis__form" data-devis-callback-form novalidate>
-        <button class="devis__back" type="button" data-devis-back>← Retour au devis</button>
-        <p class="devis__form-intro">Laissez vos deux coordonnées : nous préparons le message de rappel sur WhatsApp. Rien ne part sans votre validation.</p>
-        <label class="field">
-          <span>Nom complet</span>
-          <input type="text" name="nom" autocomplete="name" required placeholder="Votre nom">
-        </label>
-        <label class="field">
-          <span>Téléphone</span>
-          <input type="tel" name="telephone" autocomplete="tel" required placeholder="+216 …">
-        </label>
-        <button class="btn btn--primary btn--block" type="submit">Préparer ma demande</button>
-      </form>
-      <div class="devis__success" data-devis-callback-success hidden tabindex="-1">
-        <p class="devis__success-mark" aria-hidden="true">✓</p>
-        <p><strong>Votre demande de rappel est prête.</strong><br>Rien n'est encore parti&nbsp;: envoyez-la sur WhatsApp — l'atelier vous rappelle sous 24 h.</p>
-        <a class="btn btn--whatsapp btn--block" data-devis-callback-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
-        <button class="btn btn--outline btn--block" type="button" data-devis-back>Retour au devis</button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Pilote mobile du devis (apparaît au-dessus de la barre fixe) -->
-  <button class="devis-pill" type="button" data-devis-pill hidden>
-    <span class="devis-pill__count" data-devis-pill-count>0</span>
-    <span class="devis-pill__label">Voir le devis</span>
-    <strong data-devis-pill-total>0 DT</strong>
-  </button>
-
-  <!-- Barre fixe mobile : WhatsApp + promesse 24 h -->
-  <div class="sticky-bar" data-sticky-bar>
-    <a class="sticky-bar__wa" data-sticky-whatsapp href="https://wa.me/21698412507" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.34.99 2.5c.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-      WhatsApp
-    </a>
-    <span class="sticky-bar__text">Devis gratuit<br>Réponse sous 24 h</span>
-  </div>
 
 </body>
 </html>
