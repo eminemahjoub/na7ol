@@ -1,5 +1,15 @@
 # WEBSITE_AUDIT — Bee Clean · L'atelier de la propreté
 
+> ⚠️ **DOCUMENT ARCHIVÉ — direction éditoriale rejetée.**
+> Ce document décrit l'ancienne direction « Le Journal de l'Atelier »,
+> **remplacée** par le redesign corporate « Precision, clarity, trust ».
+> Il est conservé pour l'historique uniquement et **ne s'applique pas** au site
+> actuel. Documents en vigueur : `README.md`, `IMPLEMENTATION_REPORT.md`,
+> `QUALITY_ASSURANCE.md`, `NOTICE.md`.
+
+---
+
+
 > **Phase 1** du programme de transformation UI/UX.
 > **Périmètre inspecté :** page unique `index.html` (1 334 lignes), 17 feuilles de style (2 785 lignes),
 > 12 modules JS (618 lignes), assets (18 images, 3 polices), `site.webmanifest`, `robots.txt`,

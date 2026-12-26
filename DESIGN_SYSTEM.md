@@ -1,5 +1,15 @@
 # DESIGN_SYSTEM — Bee Clean · « Le Journal de l'Atelier »
 
+> ⚠️ **DOCUMENT ARCHIVÉ — direction éditoriale rejetée.**
+> Ce document décrit l'ancienne direction « Le Journal de l'Atelier »,
+> **remplacée** par le redesign corporate « Precision, clarity, trust ».
+> Il est conservé pour l'historique uniquement et **ne s'applique pas** au site
+> actuel. Documents en vigueur : `README.md`, `IMPLEMENTATION_REPORT.md`,
+> `QUALITY_ASSURANCE.md`, `NOTICE.md`.
+
+---
+
+
 > **Phase 4** du programme de transformation. Spécification complète, implémentable telle quelle.
 > Toute décision ci-dessous est justifiée ; une décision sans justification n'a pas sa place ici.
 > Convention : **SPEC** = vérité d'implémentation · **RAISON** = pourquoi.

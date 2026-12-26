@@ -1,12 +1,12 @@
-# Bee Clean — L'atelier de la propreté
+# Bee Clean — Nettoyage professionnel en Tunisie
 
-Site vitrine immersif, page unique, pour **Bee Clean** — société de nettoyage
-professionnel à Tunis. Positionnement : **« Le Journal de l'Atelier »** —
-publication d'atelier (folios, planche de couverture, citations, menu imprimé)
-autour de la peau noire et or de l'abeille. Direction complète :
-`DESIGN_DIRECTION.md` · système : `DESIGN_SYSTEM.md` · rapport : `IMPLEMENTATION_REPORT.md`.
+Site vitrine corporate, page unique, pour **Bee Clean** — société de services
+de nettoyage intervenant en Tunisie auprès des particuliers et des
+professionnels. Direction créative : **« Precision, clarity, trust »** —
+corporate premium noir/jaune abeille, typographie Inter, vidéo de nettoyage en
+héros, conversion orientée demande de devis.
 
-> Dépôt de travail : `eminemahjoub/na7ol` · branche `arena/aafa2454-na7ol`
+> Dépôt de travail : `eminemahjoub/na7ol`
 
 ## Démarrage rapide
 
@@ -18,121 +18,89 @@ npm start          # sert le site sur http://localhost:4173
 python3 -m http.server 4173 --bind 0.0.0.0
 ```
 
-Vérification statique (ancres, ressources, images, JSON-LD) :
+Vérifications :
 
 ```bash
-npm run check      # node scripts/check.mjs
+npm run check      # ressources, ancres, imbrication HTML, JSON-LD
+npm run check:js   # syntaxe de tous les modules
+npm test           # 67 assertions jsdom sur le DOM réel
+python3 scripts/browser_qa.py scan          # captures responsives + diagnostics Chrome
+python3 scripts/browser_qa.py interactions  # QA interactive Chrome (devis, formulaire, nav, vidéo)
+python3 scripts/firefox_qa.py               # QA croisée Firefox (geckodriver)
 ```
 
 ## Pile
 
 - **HTML sémantique** unique (`index.html`), français `fr-TN`
-- **CSS** découpé en 18 feuilles (jetons, base, mise en page, grain **dernier**,
-  une par section) — rayons none/xs/s, 2 ombres, 4 graisses, or budgété
-- **JavaScript ES modules** sans dépendance — `type="module"`, chargement différé
-- **Typographie auto-hébergée** : Fraunces (titres, italique expressif) + Inter
-  (texte), woff2 variables dans `fonts/`
-- **Zéro framework, zéro build** : déployable sur n'importe quel hébergeur statique
+- **CSS** en 15 feuilles modulaires — palette noir `#171717` / jaune `#F5C928`
+  / blanc / gris clair `#F4F4F1` / gris `#6B7280`, rayons stricts, ombres
+  minimales
+- **JavaScript ES modules** sans dépendance — `type="module"`, chargement
+  différé
+- **Typographie auto-hébergée** : Inter variable (woff2, latin)
+- **Vidéo de héros** : H.264 + VP9, boucle sans couture, poster WebP
+  responsive, repli statique en `prefers-reduced-motion`
+- **Zéro framework, zéro build** : déployable sur n'importe quel hébergeur
+  statique
 
 ## Structure
 
 ```
-index.html            page unique (9 sections, du hero au footer)
-css/                  tokens · base · layout · header · hero · carte · compare
-                      · atelier · engagements · chronique · temoignages · faq
-                      · contact · footer · devis · motion · grain (dernier)
-js/                   config · main · reveal · counters · nav · devis
-                      · compare · chronique · faq · contact · stickybar
-assets/brand/         logos, mascotte, favicon
-assets/img/           photographie + hero WebP responsives (1100/1600w)
-fonts/                Fraunces + Inter (woff2 variables, latin)
-scripts/check.mjs     contrôles statiques du site
-scripts/smoke.mjs     32 assertions sur DOM réel (jsdom)
-WEBSITE_AUDIT.md · COMPETITOR_RESEARCH.md · DESIGN_DIRECTION.md
-DESIGN_SYSTEM.md · REDESIGN_PLAN.md · IMPLEMENTATION_REPORT.md · QUALITY_ASSURANCE.md
+index.html            page unique (héros → services → estimation → à propos
+                      → processus → FAQ → contact → footer)
+css/                  tokens · base · layout · header · hero · atelier · carte
+                      · devis · engagements · chronique · compare · faq
+                      · contact · footer · motion  (noms de fichiers historiques,
+                      contenu corporate)
+js/                   main · config · content · nav · reveal · devis · faq · contact
+assets/brand/         logos Bee Clean, favicon
+assets/img/corporate/ photographie sous licence Pexels (voir NOTICE.md)
+assets/video/         vidéo de héros mp4/webm + posters WebP
+fonts/                Inter (woff2 variable, latin)
+scripts/check.mjs     contrôles statiques
+scripts/smoke.mjs     67 assertions jsdom
+scripts/browser_qa.py harness QA Chrome (CDP, sans dépendance)
+scripts/firefox_qa.py harness QA Firefox (WebDriver, sans dépendance)
+NOTICE.md             licences et provenance des assets
+IMPLEMENTATION_REPORT.md · QUALITY_ASSURANCE.md
 sitemap.xml robots.txt site.webmanifest
 ```
 
-## Sections
+Les sections de preuve (logos clients, galerie, témoignages) existent dans le
+markup mais restent **masquées tant que `js/content.js` ne contient pas de
+contenu réel et autorisé** — aucune preuve fictive n'est affichée.
 
-1. **Planche de couverture** — héros coupé à 58 % (photo + filet doré),
-   mascotte en tampon, bandeau théâtral à 25 % (1 200+ · 5 ans · 98 %)
-2. **La Carte** (§01, folio) — menu imprimé : filets, zébrure, prix à la place,
-   filet d'or qui se dessine, sélecteurs +/−
-3. **Avant / Après** (§02) — 4 comparateurs glissants, cadre à angles vifs
-4. **L'atelier** (§03, folio) — 3 panneaux : résidentiel · bureaux · après travaux
-5. **Nos engagements** (§04, folio) — 4 principes numérotés, filets d'abeille
-6. **La chronique** (§05) — salle sombre : 4 actes épinglés, compteurs en or
-7. **Témoignages** (§06) — 5 citations éditoriales (guillemet doré, `— Sonia · Lac 2`)
-8. **FAQ** (§07, folio) — 8 questions, accordéon accessible
-9. **Contact** (§08) — salle sombre, champs soulignés, promesse honnête
-10. Footer — badges sans boîte, mentions **réelles** (éditeur, confidentialité)
-
-## Interactions signature
-
-### Le Devis vivant
-Panneau docké à droite (desktop) / feuille basse (mobile) qui se remplit tout
-seul : chaque `+` de la carte écrit une ligne typographique en direct
-(« Salon 3 places × 15 DT = 45 DT »), calcule le total animé, puis propose :
-
-- **Envoyer sur WhatsApp** — lien `wa.me` pré-rempli avec le devis complet ;
-- **Être rappelé sous 24h** — mini-formulaire dans le panneau.
-
-Ouverture automatique du panneau dès que la section *Carte* entre dans le champ
-(desktop) ; sur mobile, un pilote flottant prend le relais au-dessus de la barre
-WhatsApp fixe.
-
-### Autres mécaniques
-- **Avant / Après** : comparateurs au pointeur + clavier (`role="slider"`)
-- **Chronique épinglée** : 4 actes superposés pilotés par le scroll, repli
-  statique complet sans JS ou en `prefers-reduced-motion`
-- **Number theatre** : compteurs `Intl.NumberFormat('fr-FR')` + easeOutExpo
-- **Révélations** : IntersectionObserver, cascades `--reveal-delay`
-
-## À personnaliser avant mise en ligne
+## Mettre à jour le contenu
 
 | Quoi | Où |
 |---|---|
-| **Numéro WhatsApp / téléphone** | `js/config.js` (`phoneIntl`, `phoneDisplay`) + liens `wa.me` / `tel:` dans `index.html` |
+| **Téléphone / WhatsApp** | `js/config.js` (`phoneIntl`, `phoneDisplay`) + liens `wa.me`/`tel:` dans `index.html` |
 | **Email** | `js/config.js` + `index.html` |
+| **Zone d'intervention** | `js/config.js` (`serviceArea`) + contenu visible + JSON-LD |
 | **Domaine** | `canonical`, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` |
-| **Formulaire** | `js/contact.js` — brancher un endpoint (Formspree, fonction serverless…) à la place de la confirmation locale |
-| **Photographies** | `assets/img/` — voir crédits ci-dessous |
+| **Logos clients** | `OPTIONAL_CONTENT.clients` dans `js/content.js` (images dans `assets/img/clients/`) |
+| **Galerie / réalisations** | `OPTIONAL_CONTENT.gallery` dans `js/content.js` — photos réelles uniquement |
+| **Témoignages** | `OPTIONAL_CONTENT.testimonials` dans `js/content.js` — avis réels autorisés uniquement |
+| **Prestations à la carte** | lignes `[data-item]` dans `index.html` (`data-price`, `data-unit`, `data-qtyfmt`) |
 
-## Crédits photographiques
+## Conversion honnête
 
-- `hero`, `canape-*`, `matelas-*`, `voiture-*`, `chantier-*`,
-  `atelier-residentiel` : images générées pour ce projet.
-- `atelier-bureaux`, `atelier-chantier`, `macro-vapeur` : photographies de
-  banque d'images libres (StockCake / blogs professionnels) — **à remplacer par
-  vos propres prises de vue** avant toute exploitation commerciale.
-- Logos et mascotte : assets fournis par la marque Bee Clean.
+Le site ne simule jamais un envoi : le formulaire de devis et l'estimation à la
+carte **préparent un message WhatsApp structuré** que le visiteur relit et
+envoie lui-même. Aucune donnée n'est stockée ni transmise par le site. Un point
+d'extension documenté dans `js/contact.js` permet de brancher un endpoint
+serveur le moment venu.
 
-## Accessibilité & SEO
+## Accessibilité, performance, SEO
 
-- `lang="fr-TN"`, skip-link, landmarks, **anneaux de focus adaptatifs**
-  (or foncé sur clair / jaune sur noir), ARIA complet (accordion, slider,
-  menu mobile, aria-live des lignes de devis), cibles tactiles ≥ 44 px
-- **Contrastes WCAG mesurés** : 12 paires ≥ 4,5:1 (détail `QUALITY_ASSURANCE.md` §4)
-- Mouvement réduit géré (`prefers-reduced-motion`) + repli `noscript`
-- JSON-LD `CleaningService` + `FAQPage`, Open Graph / Twitter Cards
-- Mots-clés Grand Tunis intégrés aux titres, textes, alt (pas de
-  `<meta keywords>` — sans effet SEO, supprimé)
+- WCAG 2.2 AA visé : navigation clavier complète, focus visibles, contrastes
+  mesurés, formulaire labellisé avec erreurs associées, menu mobile accessible
+- `prefers-reduced-motion` : vidéo remplacée par le poster, animations coupées
+- Lighthouse local : voir `QUALITY_ASSURANCE.md` (mobile 99+ / desktop 100)
+- JSON-LD `CleaningService` + `FAQPage` construits uniquement sur des faits
+  confirmés — pas d'horaires, notes ou avis inventés
 
 ## Licence
 
-Contenu et assets : Bee Clean — tous droits réservés.
-
-## Qualité
-
-```bash
-npm run check       # ressources, ancres, imbrication HTML, CSS, JSON-LD
-npm run check:js    # syntaxe de tous les modules
-npm test            # 32 assertions jsdom : devis, faq, comparateurs, contact…
-```
-
-Le test de fumée exécute les vrais modules sur le vrai `index.html` :
-composition d'un devis ligne par ligne, total animé, lien WhatsApp pré-rempli,
-accordéon, curseur clavier, état de succès du formulaire, compteurs — plus les
-**10 invariants du redesign** (types d'en-tête, citations, honnêteté du contact,
-srcset WebP, alignement des menus, grain dernier, classes mortes).
+Contenu et assets de marque : Bee Clean — tous droits réservés.
+Photographies et vidéo de stock : licence Pexels, détail dans `NOTICE.md`.

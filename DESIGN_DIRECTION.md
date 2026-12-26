@@ -1,5 +1,15 @@
 # DESIGN_DIRECTION — « Le Journal de l'Atelier »
 
+> ⚠️ **DOCUMENT ARCHIVÉ — direction éditoriale rejetée.**
+> Ce document décrit l'ancienne direction « Le Journal de l'Atelier »,
+> **remplacée** par le redesign corporate « Precision, clarity, trust ».
+> Il est conservé pour l'historique uniquement et **ne s'applique pas** au site
+> actuel. Documents en vigueur : `README.md`, `IMPLEMENTATION_REPORT.md`,
+> `QUALITY_ASSURANCE.md`, `NOTICE.md`.
+
+---
+
+
 > **Phase 3** du programme de transformation. Direction visuelle originale née de
 > `WEBSITE_AUDIT.md` (Phase 1) et `COMPETITOR_RESEARCH.md` (Phase 2).
 > **Objectif :** une identité qui ne peut appartenir qu'à Bee Clean — et qui ne ressemble

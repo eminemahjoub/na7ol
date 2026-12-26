@@ -1,5 +1,15 @@
 # REDESIGN_PLAN — Bee Clean
 
+> ⚠️ **DOCUMENT ARCHIVÉ — direction éditoriale rejetée.**
+> Ce document décrit l'ancienne direction « Le Journal de l'Atelier »,
+> **remplacée** par le redesign corporate « Precision, clarity, trust ».
+> Il est conservé pour l'historique uniquement et **ne s'applique pas** au site
+> actuel. Documents en vigueur : `README.md`, `IMPLEMENTATION_REPORT.md`,
+> `QUALITY_ASSURANCE.md`, `NOTICE.md`.
+
+---
+
+
 > **Phase 5** du programme. Découpage d'implémentation de `DESIGN_DIRECTION.md` +
 > `DESIGN_SYSTEM.md`, dans l'ordre, par jalons testables.
 > Chaque **G** = jalon vert (les 3 passerelles doivent être vertes) · chaque **C** = séquence de

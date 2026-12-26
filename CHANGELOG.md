@@ -1,5 +1,15 @@
 # Changelog — Bee Clean
 
+> ⚠️ **DOCUMENT ARCHIVÉ — direction éditoriale rejetée.**
+> Ce document décrit l'ancienne direction « Le Journal de l'Atelier »,
+> **remplacée** par le redesign corporate « Precision, clarity, trust ».
+> Il est conservé pour l'historique uniquement et **ne s'applique pas** au site
+> actuel. Documents en vigueur : `README.md`, `IMPLEMENTATION_REPORT.md`,
+> `QUALITY_ASSURANCE.md`, `NOTICE.md`.
+
+---
+
+
 Toutes les notables évolutions du site, format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [2.0.0] — 2026-12-22

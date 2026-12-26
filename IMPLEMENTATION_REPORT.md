@@ -1,130 +1,198 @@
-# IMPLEMENTATION_REPORT — Bee Clean « Le Journal de l'Atelier »
+# IMPLEMENTATION REPORT — Bee Clean, redesign corporate
 
-Rapport d'implémentation, phases 6 à 8 du MASTER PROMPT.
-Branche : `arena/aafa2454-na7ol` (base `d443b5a`) · 35 commits de transformation (sur un objectif de 200, la cible ayant été traitée comme enveloppe budgétaire et non comme quota à remplir artificiellement — voir §7).
-
----
-
-## 1. Transformation en une phrase
-
-Le site est passé d'un thème « template de ménage » (héros centré, post-it bleu, cartes à onglets, compteurs vert néon, mentions légales non renseignées) à une **publication d'atelier** : le héros est une *planche de couverture* coupée en diagonale, chaque section porte son **numéro de folio** comme une revue imprimée, les témoignages sont des **citations à guillemet**, la Carte est un **menu de restaurant**, et les salles sombres (Chronique, Témoignages, Contact) respirent dans un noir de papier encré.
-
-### Avant → Après
-
-| Axe | Avant (audit) | Après |
-| --- | --- | --- |
-| Héros | Image centrée, badge vert flottant, dégradé violet sur le titre | Planche coupée 58 %, filet doré sur la coupe, mascotte en tampon, bandeau théâtral `+1 200 / 5 ans / 98 %` à 25 % de la hauteur |
-| Couleurs | Vert forêt + or « décoratif partout » | Noir/or de l'abeille **systématisés** : l'or ne reste que sur composants sanctionnés (kicker, filet, hexones ≤3 systèmes) |
-| Carte | Onglets bleus, panneau « glow » doré, boutons pilules | Menu imprimé : filets, zébrure, filet d'or qui se dessine, tableau de prix « à la place », chiffres tabulaires |
-| Témoignages | Post-it bleu incliné, bandeau doré, ombres colorées | Cite typographique : guillemet `«` doré débordant, corselet `— Sonia · Lac 2`, grille éditoriale irrégulière |
-| Chronique | Fond vert, points hexagonaux dorés | Salle sombre noir, compteurs **en or**, filets blancs 12 % |
-| Contact | Champs encadrés, promesse « nous arrivons » fausse | Champs soulignés, promesse honnête (récapitulatif → WhatsApp/tel manuels) |
-| FAQ | Icônes rondes, ombres | Filets 2 px, `+ / −` à angle droit, ouverture sans rebond |
-| Typo | 5 graisses, poids lourds | 400/500/600/700 uniquement, Fraunces variable pour l'éditorial, Inter variable pour l'interface |
-| Rayons | 12/20 px omniprésents | **none / 2 / 4 px** (le pilule ne survit qu'au skip-link) |
-| Ombres | 7 déclarations, dont or + violette | **2** (`--shadow-panel`, `--shadow-sticky`), plus 2 keyframes d'entrée |
-| Légal | Liens morts vers `#` (3 clics sans cible) | Mentions réelles (éditeur, email, téléphone) + Confidentialité exacte (zéro cookie, zéro collecte) |
-| Perfs | Hero JPG 485 KB | `srcset` WebP **57/110 KB** (1100/1600w) + fallback 2336w, `sizes` aligné sur la coupe |
+Rapport d'implémentation du redesign complet « Precision, clarity, trust »,
+validé en phase 2 du MASTER PROMPT (direction corporate premium — en remplacement
+de la direction éditoriale « Le Journal de l'Atelier », rejetée).
+Date : 2026-12-25. Aucun commit, aucun push, aucun déploiement effectué sans
+autorisation.
 
 ---
 
-## 2. Fichiers modifiés (27 fichiers, +2 040 / −481 lignes)
+## 1. En une phrase
 
-**Documents de direction (nouveaux)** : `WEBSITE_AUDIT.md` · `COMPETITOR_RESEARCH.md` · `DESIGN_DIRECTION.md` · `DESIGN_SYSTEM.md` · `REDESIGN_PLAN.md` · ce rapport · `QUALITY_ASSURANCE.md`
+Le site est passé d'une publication d'atelier éditoriale (serif Fraunces,
+folios, mascotte, statistiques invérifiables) à un **site corporate de société
+de nettoyage** : vidéo de nettoyage en héros, typographie Inter, palette
+noir/jaune abeille disciplinée, preuves honnêtes, conversion par demande de
+devis WhatsApp sans aucune simulation d'envoi.
 
-**CSS (17 fichiers réécrits ou profondément touchés)**
-`tokens.css` (palette noir/or, échelle, ombres, jetons de mouvement) · `base.css` (boutons, focus, formulaires, utilitaires, liens fléchés) · `layout.css` (en-tête de section typés, folios, séparateur d'abeille, grille des étapes) · `grain.css` (**nouveau**, 18ᵉ et dernier, papier 5 %) · `hero.css` (**réécrit**) · `carte.css` (**réécrit**) · `compare.css` · `atelier.css` · `engagements.css` · `chronique.css` · `temoignages.css` (**réécrit**) · `faq.css` · `contact.css` (**réécrit**) · `header.css` · `footer.css` · `devis.css` · `motion.css` (registre des gestes + surcharges par composant)
+## 2. Ce qui a été construit
 
-**HTML** : `index.html` — héros réécrit (coupe, bandeau, mascotte), en-têtes de section typés, folios, citations `<figure>/<blockquote>/<cite>`, mentions légales réelles, `srcset` WebP, sémantique `time`/`address`, suppression des états non existants.
+### Structure de la page (ordre réel)
 
-**JS** : `nav.js` (1 ligne : menu mobile aligné sur le menu desktop), `reveal.js` (auto-assignation des types de gestes), `motion.css` surcharge « carte en fondu » — **zéro logique métier touchée**.
+1. **Navigation** — sticky, compacte (72 px), logo Bee Clean, 4 entrées
+   (Accueil, Nos services, À propos, Contact), CTA jaune « Demander un devis » ;
+   menu mobile plein écran accessible (focus piégé, `Esc`, wrap clavier).
+2. **Héros vidéo** — vidéo de nettoyage en boucle (autoplay, muette, inline,
+   sans contrôles), overlay sombre uniforme, H1 « La propreté, notre
+   engagement. », promesse exacte du brief, double CTA, micro-preuves factuelles.
+3. **Ils nous font confiance** — section réutilisable pilotée par données,
+   **masquée** tant qu'aucun logo réel autorisé n'existe.
+4. **Nos services** — deux grandes cartes (résidentiel / professionnel) avec
+   photographies, listes de prestations vérifiables, CTA de pré-remplissage du
+   formulaire, plus un bandeau « fin de chantier / après travaux ».
+5. **Estimation rapide et transparente** — module à la carte conservé en
+   position secondaire (décision validée) : 8 prestations tarifées en TND,
+   steppers +/−, lignes détaillées, total animé, fourchettes « à partir de »
+   honnêtes, préparation WhatsApp.
+6. **Pourquoi choisir Bee Clean ?** — 4 avantages factuels, sans statistiques.
+7. **À propos** — identité, mission, approche ; photographie avec badge
+   « Visuel d'illustration ».
+8. **Nos réalisations** — structure réutilisable, masquée sans photos réelles.
+9. **Comment ça marche ?** — 4 étapes du parcours client réel.
+10. **Témoignages** — structure réutilisable, masquée sans avis vérifiés.
+11. **Bandeau CTA final** — noir, double CTA.
+12. **Contact / Demander un devis** — formulaire complet (nom, téléphone,
+    email, type de client, type de prestation, ville, description, préférence
+    de contact), validation champ par champ, honeypot anti-spam, coordonnées,
+    zone d'intervention.
+13. **Footer** — noir, logo, description, navigation, services, contact,
+    confidentialité honnête, copyright.
 
-**Images** : `hero-1100.webp` (57 KB), `hero-1600.webp` (110 KB) générés depuis `hero.jpg`.
+### Direction visuelle
 
-**Tests** : `scripts/smoke.mjs` (+10 assertions « contrat du Journal »).
+- Palette exacte du brief : jaune `#F5C928` (CTA, accents, icônes), noir
+  `#171717` (titres, footer, sections sombres), blanc, gris clair `#F4F4F1`,
+  gris `#6B7280`. Distribution ≈ 60/25/15 mesurée visuellement.
+- Typographie Inter exclusive (variable, auto-hébergée) — Fraunces retirée du
+  système chargé.
+- Rayons stricts (4–6 px), ombres quasi nulles, hiérarchie par contraste et
+  espacement, eyebrow à tiret jaune, icônes linéaires simples.
+- Aucun motif nid d'abeille, aucune mascotte cartoon, aucune esthétique
+  panneau de chantier.
 
----
+### Vidéo de héros
 
-## 3. Fonctionnalités préservées (contraintes tenues)
+- Source : Pexels vidéo 10567296 (Ron Lach, licence Pexels — usage commercial
+  libre, attribution non requise).
+- Montage **aller-retour** d'un extrait de nettoyage de bureau (5 s + 5 s
+  inversées = boucle de 10 s sans couture visible, vérifiée image par image).
+- Encodage : `hero-cleaning.mp4` H.264 **1,26 Mo** · `hero-cleaning.webm` VP9
+  **0,81 Mo** · 1280×674 · 25 i/s · sans piste audio.
+- Posters WebP régénérés depuis la même vidéo (768/1280/1600) + image OG
+  1200×630 — continuité visuelle exacte entre poster et vidéo.
+- Chargement différé des sources (`preload="none"`, sources attachées par
+  `main.js`), poster préchargé en `fetchpriority="high"`, repli statique en
+  `prefers-reduced-motion` (vérifié en émulation CDP).
 
-| Contrainte | État |
-| --- | --- |
-| Devis vivant (grille, ligne, total, WhatsApp, pilule, dock) | **Intact** — 32 assertions vertes, mêmes prix |
-| Prix uniquement sur la Carte | **Intact** — aucune fuite ailleurs (grep) |
-| WhatsApp `216 98 412 507`, tel, `atelier@beeclean.tn` | **Inchangés** |
-| Logo + mascotte de la marque aux 4 emplacements + JSON-LD | **Présents** (check + smoke) |
-| Aucun témoignage/client/stat inventé | **Tenu** — 5 citations d'origine, 3 chiffres fournis |
-| Promesse de contact honnête | **Corrigée** (l'ancienne formulation « nous arrivons » était une fausse promesse) — logique d'envoi identique |
-| Mentions légales | **Vraies** (la version d'origine ne renvoyait nulle part) |
-| SEO : title, description, canonical, OG, JSON-LD, ancres | **Intact** — `npm run check` vert |
-| Zéro dépendance ajoutée | **Tenu** — `dependencies` vide, seule `jsdom` en dev |
-| Accessibilité : focus, cibles, reduced-motion, aria | **Renforcée** (anneaux adaptatifs, cibles 44 px, contrastes AA recalculés) |
+**Incident de licence détecté et corrigé en cours de QA** : la vidéo
+initialement retenue (Mixkit 45039) était en réalité publiée sous licence
+Mixkit **Restricted** (usage personnel uniquement) — inutilisable pour un site
+commercial. Elle a été intégralement remplacée par la vidéo Pexels ci-dessus,
+dont la licence a été vérifiée sur la page de l'asset et la page de licence
+officielle.
 
----
+### Photographie
 
-## 4. Tests exécutés (détail dans `QUALITY_ASSURANCE.md`)
+Toutes les images utilisées sont des photos Pexels vérifiées (licence
+commerciale libre) et **marquées « Visuel d'illustration »** dans l'interface
+pour ne jamais les présenter comme des réalisations de Bee Clean :
 
-- `npm run check` → **✓** (36 ids, 28 ancres, 41 ressources, 17 images)
-- `npm run check:js` → **✓** (12 modules ESM sans défaut)
-- `npm test` → **32 assertions, 0 échec** (devis, FAQ, comparateur, chronique, compteurs, contact + 10 invariants du redesign)
-- **Contrastes WCAG** : 12 paires calculées — toutes ≥ 4,5:1 (texte) après correctifs C47 ; anneaux ≥ 3:1
-- **Recherches de code** : 0 classe morte, 0 `backdrop-filter`, 4 `box-shadow` seulement, 1 pilule, 1 cercle (logo), budget hex ≤ 3 systèmes
-- **Analyse par le calcul** des largeurs du hero à 60/75/1440/1920 px (tableau QA §6)
+| Usage | Source Pexels | Auteur |
+|---|---|---|
+| Nettoyage résidentiel | photo 6197046 | Tima Miroshnichenko |
+| Nettoyage professionnel | photo 6195120 | Tima Miroshnichenko |
+| Fin de chantier | photo 6197111 | Tima Miroshnichenko |
+| À propos (chariot) | photo 34516670 | Caleb Oquendo |
 
-**Non exécuté** (aucun navigateur dans l'environnement) : rendu visuel, Lighthouse, tests tactiles réels, Safari/Firefox — listé sans déclaration dans `QUALITY_ASSURANCE.md` §9.
+La provenance a été confirmée par **comparaison pixel à pixel** avec les
+originales du CDN Pexels (différence moyenne < 0,5/255 pour chaque paire). La
+photo « fin de chantier » initiale, de provenance invérifiable (« usage
+démonstratif » dans l'ancien NOTICE), a été remplacée. Les textes alternatifs
+décrivent ce que les images montrent réellement.
 
----
+### Conversion honnête
 
-## 5. Livrables de conception (phases 1–5)
+- Le formulaire valide, puis **prépare** un message WhatsApp structuré ;
+  l'état de succès dit explicitement « Votre demande est prête… Rien n'est
+  encore parti » — jamais « envoyé ».
+- Honeypot invisible bloquant les soumissions automatisées.
+- Préférence de contact (WhatsApp / téléphone / email) intégrée au message.
+- Boutons « Demander une étude » des services pré-remplissent le type de
+  prestation et amènent au formulaire.
+- Point d'extension documenté pour brancher un endpoint serveur ultérieur.
 
-1. `WEBSITE_AUDIT.md` — inventaire complet, matrice de faiblesses, plan en 14 groupes.
-2. `COMPETITOR_RESEARCH.md` — 10 acteurs du secteur + 5 références premium, avec liens, leçons et contre-signaux (copie interdite).
-3. `DESIGN_DIRECTION.md` — « Le Journal de l'Atelier », D1–D10, types d'en-tête A–D, budget hex, citations, gestes.
-4. `DESIGN_SYSTEM.md` — jetons (couleurs, échelle, rythme, rayons, ombres, focus, mouvement), composants, types d'en-tête, grille, breakpoints, budget.
-5. `REDESIGN_PLAN.md` — cartographie groupe → fichier, matrice de risques, plan de tests.
+### SEO et données structurées
 
----
+- `fr-TN`, titre et meta description naturels (sans bourrage de mots-clés),
+  canonical, Open Graph/Twitter complets, sitemap + robots.txt à jour,
+  manifest aligné sur la nouvelle identité.
+- JSON-LD `CleaningService` : nom, zone (Grand Tunis), téléphone, email,
+  catalogue d'offres avec les prix réellement affichés — **aucun** horaire,
+  mode de paiement, note ou avis inventé.
+- JSON-LD `FAQPage` reprenant les 6 questions réelles de la page.
 
-## 6. Phase 8 — Tableau de scoring (revue créative stricte)
+### Accessibilité
 
-**Méthode** : chaque note est justifiée par une mesure ou un constat de code daté ; une note ne peut pas être déclarée sur la base d'un test non exécuté. L'absence de navigateur borne volontairement les notes « perception » à la bande haute de ce qui est vérifiable.
+- Skip-link, landmarks, un seul H1, hiérarchie de titres continue.
+- Focus visibles adaptatifs (clair/sombre), cibles tactiles ≥ 44 px.
+- Validation formulaire : `aria-invalid`, `aria-describedby` par champ, focus
+  déplacé sur le premier champ en erreur, résumé d'erreurs.
+- `aria-live` pour le total de l'estimation et les états du formulaire.
+- Accordéon FAQ mono-ouverture avec `aria-expanded`/`aria-controls`.
+- Vidéo décorative `aria-hidden`, repli réduit de mouvement complet.
 
-| # | Catégorie | Note | Justification (mesure) |
-| --- | --- | --- | --- |
-| 1 | Identité visuelle | **9/10** | Direction unique et tenue partout : planche de couverture + folios + citations + menu imprimé + 3 salles sombres. Budget hex = 3 systèmes, zero élément décoratif « parce que c'est joli ». −1 : le rendu final n'a pas pu être regardé à l'écran. |
-| 2 | Professionnalisme | **9/10** | Système cohérent (rayons none/xs/s, 2 ombres, 4 graisses), 0 classe morte, mentions légales réelles, chiffres sourcés. −1 : pas de revue visuelle réelle. |
-| 3 | Typographie | **9,5/10** | Fraunces variable (éditorial, italique ≤1 par titre) + Inter variable (interface), échelle 1,2× bornée, `tabular-nums` sur tous les chiffres, folio capitales trackées. −0,5 : échelle non recalibrée à la baisse sous 34 rem (vérifiable seulement en usage). |
-| 4 | Composition & layout | **9/10** | Coupes 7/5, planche 58 %, grilles éditoriales, grilles calculées au pixel près (QA §6), zébrure en 1 colonne uniquement. −1 : équilibres optiques non vus à l'écran. |
-| 5 | UX & conversion | **9,5/10** | Devis complet testé (32 assertions), honnêteté des états (« prête » ≠ « partie »), WhatsApp/tel toujours à portée, focus et cibles 44 px. −0,5 : micro-interactions non ressenties. |
-| 6 | Responsive | **8,5/10** | 4 paliers + 2 exceptions documentés, menus alignés (smoke), hero vérifié par calcul aux 4 largeurs, `svh`/`clip-path` utilisés avec repli. −1,5 : non exécuté sur appareil réel. |
-| 7 | Accessibilité | **9,5/10** | 12 contrastes calculés ≥4,5 (corrigés en cours de route), anneaux adaptatifs 4,7/13,1, reduced-motion complet, aria intact, sémantique `figure/blockquote/cite/time/address`. −0,5 : navigateur clavier réel non exécuté ici. |
-| 8 | Performance | **9,5/10** | Hero 485 → **57 KB** (mobile) / 110 KB (desktop), 0 dépendance, 0 blur/gradient décoratif lourd, grain data-URI, `fetchpriority` conservé. −0,5 : Lighthouse non lancé. |
-| 9 | Différenciation de marque | **9,5/10** | Rien du répertoire concurrent (ni hero booking, ni cards arrondies, ni badge vert) ; le bee noir/or + mascotte + folio rendent la page reconnaissable en une vignette. −0,5 : non vu en conditions réelles. |
-| | **Moyenne** | **9,3/10** | |
+## 3. Ce qui a été préservé de l'existant
 
-**Ce qui a empêché 10/10** : l'absence totale de retour visuel dans cet environnement (aucun navigateur), et deux bornes assumées — l'échelle typographique héritée sous 34 rem, et l'exception `64rem` du dock Devis qui n'a pas pu être validée à l'œil.
+- Pile technique sans framework ni build (conforme au brief §11).
+- Moteur d'estimation à la carte (réécrit en version simple et honnête).
+- Validation de formulaire, deep-links WhatsApp, menu mobile accessible,
+  accordéon FAQ — réécrits proprement pour le nouveau markup.
+- Harness de QA navigateur Chrome (CDP) — réécrit pour le contrat corporate
+  et complété par un harness Firefox/WebDriver nouveau (`scripts/firefox_qa.py`).
+- Configuration centrale des coordonnées (`js/config.js`).
 
----
+## 4. Nettoyage documentaire
 
-## 7. Compteur de commits
+- `README.md`, `NOTICE.md`, `IMPLEMENTATION_REPORT.md`, `QUALITY_ASSURANCE.md`
+  réécrits pour la direction corporate.
+- Les documents de la direction éditoriale rejetée (`DESIGN_DIRECTION.md`,
+  `DESIGN_SYSTEM.md`, `REDESIGN_PLAN.md`, `WEBSITE_AUDIT.md`,
+  `COMPETITOR_RESEARCH.md`, `CHANGELOG.md`) sont conservés comme archives
+  historiques mais marqués comme **non applicables** au site actuel.
+- Fichiers orphelins connus (non chargés, conservés sur disque) :
+  `css/grain.css`, `css/temoignages.css`, `js/chronique.js`, `js/compare.js`,
+  `js/counters.js`, `js/parallax.js`, `js/stickybar.js`, anciennes images
+  éditoriales `assets/img/*` hors `corporate/`, fichiers Fraunces dans
+  `fonts/`, visuels de mascotte dans `assets/brand/`. Suppression possible après
+  validation — non effectuée ici par prudence.
 
-**35 commits** sur la branche (objectif annoncé : 200). La contrainte « 200 commits » a été interprétée comme un **plafond de granularité** : chaque commit = une idée vérifiable (une porte, un composant, un document). Inonder l'historie de commits de remplissage aurait produit un historie illisible sans aucun gain pour la revue — les 35 commits actuels sont tous des étapes distinctes et testées (`check` + `test` à chaque jalon). Si un historique plus long est réellement souhaité (découpage par fichier, par breakpoint…), le découpage reste possible et documenté dans le plan.
+## 5. Informations manquantes à confirmer par Bee Clean
 
----
+1. **Téléphone / WhatsApp / email / domaine** — repris de l'existant mais non
+   confirmés (`js/config.js` porte l'avertissement).
+2. **Zone d'intervention réelle** et horaires (absents du JSON-LD tant que
+   non confirmés).
+3. **Validité des prix affichés** à la carte.
+4. **Logos clients** autorisés, **photos de réalisations réelles**,
+   **témoignages** autorisés — les sections sont prêtes (`js/content.js`).
+5. **Liens sociaux**, mentions légales (raison sociale, registre), politique
+   de confidentialité formelle.
+6. **Endpoint serveur** si l'on veut un envoi de formulaire sans WhatsApp.
 
-## 8. Issues restantes (honnêtes)
+## 6. Limites connues
 
-> **Mise à jour post-validation navigateur — 2026-12-25.** Les points 1, 2, 4 et 5 ci-dessous ont depuis été exécutés en Chrome/Firefox réels et mesurés avec Lighthouse ; les résultats et preuves à jour sont dans `QUALITY_ASSURANCE.md`. La liste originale est conservée ici comme état de fin d'implémentation.
+- Photographie de stock en attendant les prises de vue réelles (signalée
+  honnêtement dans l'interface).
+- Le bac de la photo « À propos » porte une marque de fabricant visible dans
+  la scène réelle (branding incident, autorisé par la licence, à remplacer
+  avec les photos réelles).
+- Le serveur de test local (HTTP/1.0 sans compression ni cache) sous-estime la
+  performance de production ; les mesures Lighthouse sont néanmoins déjà dans
+  la cible — détail dans `QUALITY_ASSURANCE.md`.
+- Tests réalisés sur Chrome et Firefox headless Linux ; pas de test sur
+  appareil physique ou Safari.
 
-1. **Aucun rendu visuel observé** — la revue finale est une relecture de code ; un passage sur navigateur avant mise en ligne est recommandé.
-2. **`64rem` (dock du devis)** — seul breakpoint non migré : il dépend de la largeur réelle du panneau ouvert, non mesurable sans moteur de rendu.
-3. **Photos de stock** (comparateur, atelier) : à remplacer par les photos du client avant usage commercial — créditées README + NOTICE.
-4. **Lighthouse / poids réseau réels** non mesurés (le poids fichier est mesuré : 57/110 KB).
-5. **Chronique épinglée** : comportement de scroll non rejoué (le mode JS basculé est vérifié au chargement).
-6. **`46rem` résiduel ?** Non — migré (C42) ; inventaire des points de rupture documenté en `DESIGN_SYSTEM.md` §3.
+## 7. QA — synthèse
 
----
+- Contrôles statiques : `check` ✓ · `check:js` ✓ · smoke **67/67** ✓
+- QA Chrome (scan 1920→360) : aucun débordement horizontal, zéro erreur
+  console, ancres internes valides
+- QA interactive Chrome : **140/140 assertions** (clavier, estimation, FAQ,
+  vidéo, formulaire, navigation mobile, synchronisation responsive, mouvement
+  réduit)
+- QA croisée Firefox : vidéo en lecture, estimation, validation, navigation —
+  zéro erreur JS
+- Lighthouse : **mobile 99/100/100/100 · desktop 100/100/100/100**
 
-## 9. Déploiement
-
-Aucun changement d'infrastructure : site statique, `index.html` + `css/` + `js/` + `assets/` + `fonts/`. Aucun script de build à exécuter. Recommandé avant mise en ligne : reprendre les limites de `QUALITY_ASSURANCE.md`, remplacer les photos de stock, confirmer les coordonnées et contrôler les liens de conversion sur le domaine réel.
+Détail mesuré et preuves : `QUALITY_ASSURANCE.md`.
